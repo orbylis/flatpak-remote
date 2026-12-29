@@ -8,6 +8,9 @@ one of them changes (check-upstream.py). Libraries opened at run time are picked
 Build dependencies: given the state directory of a `flatpak-builder --keep-build-dirs` build, also
 "pkgconfig:<name>" for each pkg-config dependency Meson resolved, header-only ones included. Other build systems keep
 no such record.
+Headers: with SDK_HEADERS naming the SDK's list of "<header>\t<package>" lines, also "rpm:<package>" for every package
+whose headers the compiler read, from the dependency files of the build (Ninja, CMake, Automake). That covers
+header-only libraries and any build system that keeps them; a new Fedora release of such a package rebuilds the app.
 """
 import glob
 import json
@@ -81,8 +84,56 @@ def meson_deps(state):
     return sorted(names)
 
 
+# The compiler's and C library's own headers are read by every program: their patch releases don't rebuild
+BASE_PACKAGES = ("glibc", "gcc", "libgcc", "libstdc++", "kernel-headers", "libxcrypt")
+
+
+def ninja_paths(data):
+    """The paths in a Ninja dependency log: records of a size, then either a path (NUL-padded, then a checksum) or,
+    with the size's high bit set, numbers only."""
+    if not data.startswith(b"# ninjadeps\n"):
+        return
+    offset = 16
+    while offset + 4 <= len(data):
+        size = struct.unpack_from("<I", data, offset)[0]
+        offset += 4
+        if not size & 0x80000000 and size >= 4:
+            yield data[offset:offset + size - 4].rstrip(b"\0").decode(errors="replace")
+        offset += size & 0x7FFFFFFF
+
+
+def header_deps(state, listing):
+    """"rpm:<package>" for every package that owns a header the build under <state>/build read."""
+    owners = {}
+    with open(listing) as f:
+        for line in f:
+            path, _, package = line.rstrip("\n").partition("\t")
+            if package and not package.startswith(BASE_PACKAGES):
+                owners[path] = package
+    found = set()
+    for directory, _, files in os.walk(os.path.join(state, "build")):
+        for name in files:
+            if not (name == ".ninja_deps" or name == "depend.make" or name.endswith((".d", ".Po", ".Plo"))):
+                continue
+            path = os.path.join(directory, name)
+            if os.path.islink(path) or not os.path.isfile(path):
+                continue
+            with open(path, "rb") as f:
+                data = f.read()
+            read = (ninja_paths(data) if name == ".ninja_deps"
+                    else re.findall(r"/usr/[^\s:\\]+", data.decode(errors="replace")))
+            found.update(owners[p] for p in map(os.path.normpath, read) if p in owners)
+    return sorted("rpm:" + p for p in found)
+
+
 if __name__ == "__main__":
     if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     with open(sys.argv[2], "w") as out:
-        json.dump(app_deps(sys.argv[1]) + (meson_deps(sys.argv[3]) if len(sys.argv) == 4 else []), out)
+        deps = app_deps(sys.argv[1])
+        if len(sys.argv) == 4:
+            deps += meson_deps(sys.argv[3])
+            headers = os.environ.get("SDK_HEADERS")
+            if headers and os.path.isfile(headers):
+                deps += header_deps(sys.argv[3], headers)
+        json.dump(deps, out)

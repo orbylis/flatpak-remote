@@ -3,6 +3,7 @@ import json
 import os
 import pathlib
 import shutil
+import struct
 import sys
 import tempfile
 import unittest
@@ -77,6 +78,21 @@ class AppDeps(unittest.TestCase):
         source.write_text('["libc.so.6", "pkgconfig:gtk+-3.0"]')
         publish.copy_deps(source, target)
         self.assertEqual(json.loads(target.read_text()), ["libc.so.6", "pkgconfig:gtk+-3.0"])
+
+
+class HeaderDepsTest(unittest.TestCase):
+    def test_reads_ninja_and_make_dependency_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            build = pathlib.Path(tmp, "build", "m", ".deps")
+            build.mkdir(parents=True)
+            listing = pathlib.Path(tmp, "headers")
+            listing.write_text("/usr/include/a.h\ta-devel\n/usr/include/b.h\tb-devel\n/usr/include/c.h\tglibc-devel\n")
+            build.joinpath("x.Po").write_text("x.o: x.c /usr/include/b.h \\\n /usr/include/c.h\n")
+            path = b"/usr/include/x/../a.h"
+            path += b"\0" * (-len(path) % 4)
+            build.parent.joinpath(".ninja_deps").write_bytes(
+                b"# ninjadeps\n" + struct.pack("<iI", 4, len(path) + 4) + path + struct.pack("<I", 0xffffffff))
+            self.assertEqual(app_deps.header_deps(tmp, str(listing)), ["rpm:a-devel", "rpm:b-devel"])
 
 
 if __name__ == "__main__":

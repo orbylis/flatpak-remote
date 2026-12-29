@@ -520,12 +520,12 @@ jobs:
           # Before recording: the built apps' libraries are hashed from the platform they were built against
           [ -s platform-runtime/runtime.oci.libs ] && cp platform-runtime/runtime.oci.libs state/platform-libs.json
           [ -s sdk-runtime/runtime.oci.libs ] && cp sdk-runtime/runtime.oci.libs state/sdk-libs.json
+          [ -s sdk-runtime/runtime.oci.versions ] && cp sdk-runtime/runtime.oci.versions state/runtime-versions.txt
           python3 scripts/check-upstream.py record apps-plan.json results
           [ -f state/platform-libs.json ] && git add state/platform-libs.json
           [ -f state/sdk-libs.json ] && git add state/sdk-libs.json
           git config user.name "orbylis-flatpak-bot"
           git config user.email "noreply@orbylis-desktop.invalid"
-          [ -s sdk-runtime/runtime.oci.versions ] && cp sdk-runtime/runtime.oci.versions state/runtime-versions.txt
           [ -s platform-runtime/runtime.oci.versions ] && cp platform-runtime/runtime.oci.versions state/platform-versions.txt
           [ -s rpm-bundles/i386-sonames.txt ] && cp rpm-bundles/i386-sonames.txt state/compat-i386-sonames.txt
           git add state/versions.json state/runtime-versions.txt state/platform-versions.txt state/compat-i386-sonames.txt

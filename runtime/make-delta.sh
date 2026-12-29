@@ -155,6 +155,14 @@ for name in $(grep -v '^\s*#\|^\s*$' "$here/i386-links.txt"); do
 done
 ln -sfn ../../app/lib/i386-linux-gnu "$work/root/usr/lib/i386-linux-gnu"
 
+# Which package owns each header, kept in the SDK for app builds to read (scripts/app-deps.py): an app is rebuilt when
+# Fedora releases a new build of a package whose headers it read, even one with the same version and libraries
+if [ "${RUNTIME_KIND:-}" = sdk ]; then
+    mkdir -p "$work/root/usr/share/orbylis"
+    rpm --root="$work/root" -qa --qf '[%{FILENAMES}\t%{=NAME}\n]' | { grep -P '^/usr/[^\t]*include/' || true; } \
+        | sort -u > "$work/root/usr/share/orbylis/sdk-headers"
+fi
+
 # Versions of everything in the resulting runtime (Fedora's base plus our additions): apps use them to decide whether a
 # bundled library can be replaced by Fedora's
 if [ -n "${VERSIONS_OUT:-}" ]; then

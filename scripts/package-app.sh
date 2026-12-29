@@ -31,7 +31,8 @@ if [ -x "$here/../apps/checks/$id.sh" ]; then
 fi
 
 # Which platform libraries and SDK dependencies it uses, so that only a change to one of those rebuilds it
-python3 "$here/app-deps.py" "$tmp/app/files" "$(dirname "$out")/deps-$id" ${state:+"$state"} \
+sdk=$(flatpak info --show-location "org.orbylis.Sdk//$OS_VERSION" 2>/dev/null || true)
+SDK_HEADERS=${sdk:+$sdk/files/share/orbylis/sdk-headers} python3 "$here/app-deps.py" "$tmp/app/files" "$(dirname "$out")/deps-$id" ${state:+"$state"} \
     || { echo "::warning::can't tell which libraries $id uses; any runtime change will rebuild it"; rm -f "$(dirname "$out")/deps-$id"; }
 
 # Function names into the binaries, and the debug symbols set aside for publishing (next to the image, as debug-<id>.tar).

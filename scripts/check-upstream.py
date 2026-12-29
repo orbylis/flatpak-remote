@@ -315,7 +315,7 @@ def record(state, plan, built, failed, used=None, libs=None, replaced=None):
         else:
             # A pkg-config name the SDK doesn't have is something the app's manifest builds itself
             state.setdefault("deps", {})[app_id] = {name: libs.get(name, "") for name in names
-                                                    if name in libs or not name.startswith("pkgconfig:")}
+                                                    if name in libs or not name.startswith(("pkgconfig:", "rpm:"))}
     for app_id in (failed - built) & keys.keys():
         state.setdefault("failed", {})[app_id] = {"key": keys[app_id], "fp": plan["runtime_content"]}
     state["pending"] = sorted((set(state.get("pending", [])) | keys.keys()) - built - failed)
@@ -333,6 +333,12 @@ def platform_libs():
     if libs:
         sdk = read("SDK_LIBS", "sdk-libs.json")
         libs.update({name: digest for name, digest in sdk.items() if name.startswith("pkgconfig:")})
+        # And each SDK package's version and release, for the apps that read its headers
+        versions = pathlib.Path(os.environ.get("SDK_VERSIONS") or ROOT / "state" / "runtime-versions.txt")
+        if versions.is_file():
+            for line in versions.read_text().splitlines():
+                name, _, release = line.partition(" ")
+                libs[f"rpm:{name}"] = release
     return libs
 
 
