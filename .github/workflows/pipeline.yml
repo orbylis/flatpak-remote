@@ -348,6 +348,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "lane-*", merge-multiple: true, path: apps-out}
       - uses: actions/checkout@v4
+        if: always()
         with: {repository: orbylis/orbylis-debuginfod, ref: 27.0-10, path: debuginfod, persist-credentials: false}
       - name: Push the OCI images to ghcr.io
         env:
@@ -454,6 +455,7 @@ jobs:
           ORBYLIS_SERVICE_KEY: ${{ secrets.ORBYLIS_SERVICE_KEY }}
         run: ORBYLIS_APP_ACCESS=$PWD/app-services/build/src/cli/orbylis-app-access python3 scripts/sign-service.py sign apps-plan.json upload/lane-0
       - uses: actions/checkout@v4
+        if: always()
         with: {repository: orbylis/orbylis-debuginfod, ref: 27.0-10, path: debuginfod, persist-credentials: false}
       - name: Push the OCI images to ghcr.io
         if: always()
