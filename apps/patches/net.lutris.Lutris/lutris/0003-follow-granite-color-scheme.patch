@@ -21,7 +21,7 @@ index a87f83bcd..f36f58d6b 100644
          )
  
 +    def _follow_granite(self) -> None:
-+        """Oculus Desktop: follow Granite's color-scheme setting (the system's Light/Dark switch);
++        """Orbylis Desktop: follow Granite's color-scheme setting (the system's Light/Dark switch);
 +        with no preference the system is light. Does nothing when Granite 1.0 cannot be imported."""
 +        try:
 +            import gi  # pylint: disable=import-outside-toplevel

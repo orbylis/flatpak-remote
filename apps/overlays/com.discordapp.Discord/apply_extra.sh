@@ -35,4 +35,4 @@ for model in discord/modules/discord_voice/*.tflite; do
 done
 
 # The window must carry the menu entry's name, or the Dock cannot match the two
-python3 /app/libexec/oculus-set-desktop-name.py discord/resources/app.asar com.discordapp.Discord.desktop
+python3 /app/libexec/orbylis-set-desktop-name.py discord/resources/app.asar com.discordapp.Discord.desktop

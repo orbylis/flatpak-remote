@@ -1,6 +1,6 @@
 #!/bin/bash
 # Mirror the Fedora-owned runtime extensions that our runtime still references (GL drivers, locale,
-# codecs) into our registry, so a system with only the Oculus remote can install them.
+# codecs) into our registry, so a system with only the Orbylis remote can install them.
 # Extension IDs stay org.fedoraproject.* because the runtime metadata names them.
 #   mirror-fedora.sh                (uses runtime/mirrored-extensions.txt)
 set -euo pipefail

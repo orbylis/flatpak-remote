@@ -69,7 +69,7 @@ def build(tree, ext_id, branch, out_dir, arch="x86_64"):
     labels = {
         "org.flatpak.ref": ref,
         "org.flatpak.metadata": md,
-        "org.flatpak.subject": f"Oculus {ref}",
+        "org.flatpak.subject": f"Orbylis {ref}",
         "org.flatpak.download-size": str(size),
         "org.flatpak.installed-size": str(installed),
         "org.flatpak.commit-metadata.xa.metadata": bl.commit_metadata_label(md),
@@ -79,7 +79,7 @@ def build(tree, ext_id, branch, out_dir, arch="x86_64"):
         "architecture": "amd64", "os": "linux",
         "config": {"Labels": labels},
         "rootfs": {"type": "layers", "diff_ids": [diff_id]},
-        "history": [{"created_by": "oculus nvidia gl extension"}],
+        "history": [{"created_by": "orbylis nvidia gl extension"}],
     }
     config_digest, config_size = bl.add_blob(out, json.dumps(config).encode())
     manifest = {

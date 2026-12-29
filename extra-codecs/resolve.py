@@ -84,7 +84,7 @@ def main(argv):
             elif not provs:
                 missing.add(f"nothing provides {cap}")
     if missing:
-        print("The codecs need these, which are not in the Oculus runtime:", file=sys.stderr)
+        print("The codecs need these, which are not in the Orbylis runtime:", file=sys.stderr)
         for m in sorted(missing):
             print("  " + m, file=sys.stderr)
         return 1

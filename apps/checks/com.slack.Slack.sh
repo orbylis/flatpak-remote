@@ -5,6 +5,6 @@ set -euo pipefail
 app=${1:?usage: com.slack.Slack.sh <checked-out app>}
 call='patch-electron-desktop-filename --desktop-filename com.slack.Slack --skip-integrity-check resources/app.asar'
 grep -qxF "$call" "$app/files/bin/apply_extra" || { echo "apply_extra no longer runs: $call" >&2; exit 1; }
-for file in bin/patch-electron-desktop-filename libexec/oculus-set-desktop-name.py; do
+for file in bin/patch-electron-desktop-filename libexec/orbylis-set-desktop-name.py; do
     [ -s "$app/files/$file" ] || { echo "missing: /app/$file" >&2; exit 1; }
 done

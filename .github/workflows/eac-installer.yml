@@ -31,5 +31,5 @@ jobs:
         run: |
           if [ -z "$(gh issue list --state open --label eac-installer --json number --jq '.[0].number')" ]; then
             gh label create eac-installer --color BFD4F2 --description "Epic changed its Easy Anti-Cheat setup program" 2>/dev/null || true
-            gh issue create --label eac-installer --title "Epic changed the Easy Anti-Cheat setup program" --body "$(printf '%s\n\nBump the url, size and sha256 in apps/overlays/com.epicgames.launcher.yml (module oculus-eac) and the pin in oculus-service/policy.ini, review the new program (README, "Apps with host services"), then update reviewed_services in apps/apps.yml.\n\nUntil then, installing the Epic Games Launcher fails to download it.' "$(cat result.txt)")"
+            gh issue create --label eac-installer --title "Epic changed the Easy Anti-Cheat setup program" --body "$(printf '%s\n\nBump the url, size and sha256 in apps/overlays/com.epicgames.launcher.yml (module orbylis-eac) and the pin in orbylis-service/policy.ini, review the new program (README, "Apps with host services"), then update reviewed_services in apps/apps.yml.\n\nUntil then, installing the Epic Games Launcher fails to download it.' "$(cat result.txt)")"
           fi

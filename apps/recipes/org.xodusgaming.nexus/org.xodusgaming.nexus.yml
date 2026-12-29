@@ -1,4 +1,4 @@
-# Nexus Launcher (unofficial Microsoft Store / PC Game Pass launcher), built from source on the Oculus SDK, with the
+# Nexus Launcher (unofficial Microsoft Store / PC Game Pass launcher), built from source on the Orbylis SDK, with the
 # Nexus backend built alongside it and the window Microsoft sign-in happens in (signin/). The Proton-based Nexus Runtime
 # stays a download the launcher manages.
 # To update: the two tags and commits below, the metainfo release, BACKEND_VERSION and BACKEND_SDK in native-signin.patch
@@ -7,9 +7,9 @@
 #   flatpak-cargo-generator.py <launcher>/Cargo.lock -o launcher-sources.json
 #   flatpak-cargo-generator.py <backend>/Cargo.lock -o cargo-sources.json
 app-id: org.xodusgaming.nexus
-runtime: com.oculusdesktop.Platform
+runtime: org.orbylis.Platform
 runtime-version: '27.0'
-sdk: com.oculusdesktop.Sdk
+sdk: org.orbylis.Sdk
 sdk-extensions:
   - org.fedoraproject.Sdk.Extension.rust-stable
 command: nexus-launcher
@@ -37,7 +37,7 @@ finish-args:
   - --persist=.steam
 
 add-extensions:
-  com.oculusdesktop.Platform.Compat.i386:
+  org.orbylis.Platform.Compat.i386:
     directory: lib/i386-linux-gnu
     version: '27.0'
   org.fedoraproject.Platform.GL32:
@@ -51,7 +51,7 @@ add-extensions:
     download-if: active-gl-driver
     enable-if: active-gl-driver
     autoprune-unless: active-gl-driver
-  com.oculusdesktop.Platform.openh264.i386:
+  org.orbylis.Platform.openh264.i386:
     directory: lib/i386-linux-gnu/openh264
     version: '27.0'
     add-ld-path: lib

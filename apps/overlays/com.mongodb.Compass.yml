@@ -1,2 +1,2 @@
-# Electron app, not built on the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Electron app, not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

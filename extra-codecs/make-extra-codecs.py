@@ -16,7 +16,7 @@ them. The runtime's extension point org.fedoraproject.Platform.Codecs mounts it.
 Flatpak runs apply_extra in files/extra/, and nothing outside it can be written, so the image carries links from where the
 extension point looks (files/lib, files/share) to where the files are unpacked.
 
-The stub app (com.oculusdesktop.ExtraCodecs) is what Oculus Software lists. It does nothing itself: it declares the
+The stub app (org.orbylis.ExtraCodecs) is what Orbylis Software lists. It does nothing itself: it declares the
 extension, so installing it makes Flatpak install the extension too (and removing it removes the extension).
 """
 import argparse
@@ -37,10 +37,10 @@ import xml.etree.ElementTree as ET
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 
-APP_ID = "com.oculusdesktop.ExtraCodecs"
+APP_ID = "org.orbylis.ExtraCodecs"
 EXT_ID = "org.fedoraproject.Platform.Codecs.ExtraCodecs"
-EXT32_ID = "com.oculusdesktop.Platform.Codecs.ExtraCodecs.i386"
-OPENH264_32_ID = "com.oculusdesktop.Platform.openh264.i386"
+EXT32_ID = "org.orbylis.Platform.Codecs.ExtraCodecs.i386"
+OPENH264_32_ID = "org.orbylis.Platform.openh264.i386"
 
 
 def _load(path, name):
@@ -128,11 +128,11 @@ def write_image(tree, ref, metadata, extra_labels, out_dir, created_by):
 
 
 def extension_metadata(cfg, sources, ext_id=EXT_ID):
-    # apply_extra runs in the runtime named here, so it must be one that is installed: Oculus machines have
-    # com.oculusdesktop.Platform (every app needs it), never org.fedoraproject.Platform ("runtime/org.fedoraproject.Platform/
+    # apply_extra runs in the runtime named here, so it must be one that is installed: Orbylis machines have
+    # org.orbylis.Platform (every app needs it), never org.fedoraproject.Platform ("runtime/org.fedoraproject.Platform/
     # x86_64/f45 not installed" aborted the install)
-    ref = f"com.oculusdesktop.Platform/{cfg['ARCH']}/{cfg['OS_VERSION']}"
-    sdk = f"com.oculusdesktop.Sdk/{cfg['ARCH']}/{cfg['OS_VERSION']}"
+    ref = f"org.orbylis.Platform/{cfg['ARCH']}/{cfg['OS_VERSION']}"
+    sdk = f"org.orbylis.Sdk/{cfg['ARCH']}/{cfg['OS_VERSION']}"
     lines = ["[Runtime]", f"name={ext_id}", f"runtime={ref}", f"sdk={sdk}", "", "[Extra Data]"]
     for i, s in enumerate(sources):
         suffix = "" if i == 0 else str(i)    # flatpak-builder numbers the entries after the first
@@ -145,12 +145,12 @@ def build_extension(cfg, packages, out_dir, tmp, ext_id=EXT_ID):
     sources = [{"file": f"{p['name']}.rpm", "sha256": p["sha256"], "size": int(p["size"]), "url": p["url"]}
                for p in packages]
     return build_extra_data(cfg, ext_id, f"f{cfg['FEDORA_RELEASE']}", sources, HERE / "apply_extra", out_dir, tmp,
-                            "oculus extra codecs extension", links={"lib": "extra/lib", "share": "extra/share"})
+                            "orbylis extra codecs extension", links={"lib": "extra/lib", "share": "extra/share"})
 
 
 def build_openh264(cfg, source, out_dir, tmp):
     return build_extra_data(cfg, OPENH264_32_ID, cfg["OS_VERSION"], [source], HERE / "apply_extra_openh264", out_dir,
-                            tmp, "oculus 32-bit openh264 extension", links={"lib": "extra/lib"})
+                            tmp, "orbylis 32-bit openh264 extension", links={"lib": "extra/lib"})
 
 
 def build_extra_data(cfg, ext_id, branch, sources, apply_extra, out_dir, tmp, created_by, extension_of=None,
@@ -174,7 +174,7 @@ def build_extra_data(cfg, ext_id, branch, sources, apply_extra, out_dir, tmp, cr
 
     def labels(size, installed):
         out = {
-            "org.flatpak.subject": f"Oculus {ref}",
+            "org.flatpak.subject": f"Orbylis {ref}",
             "org.flatpak.commit-metadata.xa.extra-data-sources": extra_data_label(sources),
         }
         if appdata:
@@ -190,8 +190,8 @@ def app_metadata(cfg, with_i386=False):
     return "\n".join([
         "[Application]",
         f"name={APP_ID}",
-        f"runtime=com.oculusdesktop.Platform/{arch}/{os_version}",
-        f"sdk=com.oculusdesktop.Sdk/{arch}/{os_version}",
+        f"runtime=org.orbylis.Platform/{arch}/{os_version}",
+        f"sdk=org.orbylis.Sdk/{arch}/{os_version}",
         "command=true",
         "",
         # The stub never runs. Declaring the runtime's extension by name makes Flatpak install it together with the app
@@ -219,8 +219,8 @@ def appstream_xml(cfg, has_png):
             icon.text = f"{APP_ID}.png"
     bundle = ET.SubElement(comp, "bundle", {
         "type": "flatpak",
-        "runtime": f"com.oculusdesktop.Platform/{cfg['ARCH']}/{cfg['OS_VERSION']}",
-        "sdk": f"com.oculusdesktop.Sdk/{cfg['ARCH']}/{cfg['OS_VERSION']}",
+        "runtime": f"org.orbylis.Platform/{cfg['ARCH']}/{cfg['OS_VERSION']}",
+        "sdk": f"org.orbylis.Sdk/{cfg['ARCH']}/{cfg['OS_VERSION']}",
     })
     bundle.text = f"app/{APP_ID}/{cfg['ARCH']}/stable"
     ET.indent(comp, space="  ")
@@ -255,7 +255,7 @@ def build_app(cfg, out_dir, tmp, png_64=None, png_128=None, with_i386=False):
 
     def labels(size, installed):
         out = {
-            "org.flatpak.subject": "Oculus Extra Codecs",
+            "org.flatpak.subject": "Orbylis Extra Codecs",
             "org.flatpak.commit-metadata.xa.ref": bl.commit_metadata_label(ref),
             "org.flatpak.commit-metadata.xa.download-size": be64_label(size),
             "org.flatpak.commit-metadata.xa.installed-size": be64_label(installed),
@@ -266,7 +266,7 @@ def build_app(cfg, out_dir, tmp, png_64=None, png_128=None, with_i386=False):
             out["org.freedesktop.appstream.icon-64"] = data_uri(png_64)
             out["org.freedesktop.appstream.icon-128"] = data_uri(png_128)
         return out
-    return write_image(tree, ref, metadata, labels, out_dir, "oculus extra codecs stub app")
+    return write_image(tree, ref, metadata, labels, out_dir, "orbylis extra codecs stub app")
 
 
 def main(argv):

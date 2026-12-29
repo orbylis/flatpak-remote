@@ -43,7 +43,7 @@ jobs:
         id: host
         run: |
           set -a; . ./config.env; set +a
-          v=$(skopeo inspect --no-tags docker://ghcr.io/oculus-desktop/os-image:latest | jq -r '.Labels["org.oculus.nvidia.version"] // empty')
+          v=$(skopeo inspect --no-tags docker://ghcr.io/orbylis/os-image:latest | jq -r '.Labels["org.orbylis.nvidia.version"] // empty')
           echo "OS image ships NVIDIA driver: ${v:-none}"
           echo "versions=$v" >> "$GITHUB_OUTPUT"
       - id: plan
@@ -80,7 +80,7 @@ jobs:
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y skopeo
           v="${{ matrix.version }}"
@@ -125,8 +125,8 @@ jobs:
               state["script"] = plan["script"]
           state_file.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
           PY
-          git config user.name "oculus-flatpak-bot"
-          git config user.email "noreply@oculus-desktop.invalid"
+          git config user.name "orbylis-flatpak-bot"
+          git config user.email "noreply@orbylis-desktop.invalid"
           git add state/nvidia-gl.json
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "changed=true" >> "$GITHUB_OUTPUT"

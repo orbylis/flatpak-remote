@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Point an upstream Flatpak manifest at the Oculus runtime, applying per-app overlays.
+"""Point an upstream Flatpak manifest at the Orbylis runtime, applying per-app overlays.
 
 usage: retarget-manifest.py <manifest.(yml|json)> <out.json> <os-version> [<app-id>]
 
@@ -47,13 +47,13 @@ import sys
 
 import yaml
 
-PLATFORM = "com.oculusdesktop.Platform"
-SDK = "com.oculusdesktop.Sdk"
+PLATFORM = "org.orbylis.Platform"
+SDK = "org.orbylis.Sdk"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OVERLAYS = ROOT / "apps" / "overlays"
 SHARED = OVERLAYS / "_shared"  # files several overlays use (the host-exec helper)
 SKIP = 3
-# freedesktop SDK extensions the Oculus remote has Fedora's build of (runtime/mirrored-extensions.txt). Both mount at
+# freedesktop SDK extensions the Orbylis remote has Fedora's build of (runtime/mirrored-extensions.txt). Both mount at
 # the same /usr/lib/sdk/<name>, so a manifest's append-path keeps working
 SDK_EXTENSIONS = {f"org.freedesktop.Sdk.Extension.{name}": f"org.fedoraproject.Sdk.Extension.{name}"
                   for name in (ROOT / "runtime" / "sdk-extensions.txt").read_text().split("\n")
@@ -314,7 +314,7 @@ def retarget(manifest, version):
     manifest.pop("base", None)
     manifest.pop("base-version", None)
     # Our SDK ships its other toolchains, so the freedesktop SDK extensions without a Fedora one here are dropped
-    # A manifest written for Oculus names Fedora's extensions itself: keep those
+    # A manifest written for Orbylis names Fedora's extensions itself: keep those
     wanted = [SDK_EXTENSIONS.get(e, e) for e in manifest.pop("sdk-extensions", None) or []
               if e in SDK_EXTENSIONS or e in SDK_EXTENSIONS.values()]
     if wanted:
@@ -357,7 +357,7 @@ def rpm_bundle_module(app_id, bundle_dir):
     script = ROOT / "apps" / "rpm-bundles" / f"{app_id}.sh"
     sources = [{"type": "file", "path": str(bundle_dir / r["file"])} for r in rows]
     sources.append({"type": "file", "path": str(script), "dest-filename": "unpack.sh"})
-    return {"name": "oculus-rpm-bundle", "buildsystem": "simple", "build-commands": ["bash unpack.sh"],
+    return {"name": "orbylis-rpm-bundle", "buildsystem": "simple", "build-commands": ["bash unpack.sh"],
             "sources": sources}
 
 

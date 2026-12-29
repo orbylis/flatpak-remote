@@ -1,4 +1,4 @@
-# Flathub's Zoom rebuilt on the Oculus runtime (docs/adr/0024). Upstream already has the user's machine download Zoom
+# Flathub's Zoom rebuilt on the Orbylis runtime (docs/adr/0024). Upstream already has the user's machine download Zoom
 # from Zoom's servers (extra data). retarget-manifest.py drops the Electron BaseApp; the Platform has the zypak that Zoom's
 # web view wrapper (zoom-wrapper.sh) calls.
 strict: true
@@ -15,5 +15,5 @@ metainfo:
         <p>Zoom brings video conferencing, online meetings, and group messaging into one easy-to-use application.</p>
         <p>This package is not made by Zoom. Your computer downloads Zoom's Linux app from Zoom when you install it.</p>
 
-# Not built on the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

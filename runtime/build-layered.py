@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Assemble a layered Flatpak OCI image: Fedora's runtime layer(s) unchanged, an optional Fedora Updates layer, and
-one Oculus layer.
+one Orbylis layer.
 
 usage: build-layered.py <base-oci-dir> <delta-tree> <name> <version> <out-oci-dir> [<updates-tree>]
 
   base-oci-dir  OCI layout of Fedora's runtime image (skopeo copy docker://... oci:<dir>)
   delta-tree    directory holding only the files that are new or changed relative to the base, laid out
                 like the base layer (files/...). Whiteouts are not supported (runtime layers only add or replace).
-  name          runtime ID, com.oculusdesktop.Platform or com.oculusdesktop.Sdk
+  name          runtime ID, org.orbylis.Platform or org.orbylis.Sdk
   version       runtime branch (the OS version, 27.0)
   updates-tree  Fedora's updates to the base, laid out like delta-tree; they go in a layer of their own, under ours
 
@@ -74,8 +74,8 @@ def unversioned_extensions(text):
 
 
 def retarget_metadata(text, name, version, arch="x86_64"):
-    """Rewrite the [Runtime] section's name, runtime and sdk lines for the Oculus runtime, and give Fedora's unversioned
-    extension points Fedora's branch (f45): ours is the Oculus version, which no Fedora extension is published as."""
+    """Rewrite the [Runtime] section's name, runtime and sdk lines for the Orbylis runtime, and give Fedora's unversioned
+    extension points Fedora's branch (f45): ours is the Orbylis version, which no Fedora extension is published as."""
     unversioned = unversioned_extensions(text)
     fedora = next((line.rsplit("/", 1)[1] for line in text.splitlines()
                    if line.startswith("runtime=org.fedoraproject.Platform/")), None)
@@ -87,9 +87,9 @@ def retarget_metadata(text, name, version, arch="x86_64"):
         elif section == "[Runtime]" and line.startswith("name="):
             line = f"name={name}"
         elif section == "[Runtime]" and line.startswith("runtime="):
-            line = f"runtime=com.oculusdesktop.Platform/{arch}/{version}"
+            line = f"runtime=org.orbylis.Platform/{arch}/{version}"
         elif section == "[Runtime]" and line.startswith("sdk="):
-            line = f"sdk=com.oculusdesktop.Sdk/{arch}/{version}"
+            line = f"sdk=org.orbylis.Sdk/{arch}/{version}"
         out.append(line)
         if fedora and line in unversioned:
             out.append(f"versions={fedora}")
@@ -113,7 +113,7 @@ def sdk_extension_points(text, names):
                    f"version={fedora}\nadd-ld-path=lib\nno-autodownload=true\n" for name in names)
 
 
-# The SDK extensions Oculus builds itself (qt6/, cef/): name, the file holding its branch, the key in it
+# The SDK extensions Orbylis builds itself (qt6/, cef/): name, the file holding its branch, the key in it
 OWN_SDK_EXTENSIONS = (("qt6", "qt-branch.env", "QT_BRANCH"), ("cef", "cef-branch.env", "CEF_BRANCH"))
 # Where they are mounted. /usr is read-only in a build, so the SDK has to hold these folders: Fedora's extensions sit on a
 # point with `subdirectories`, which flatpak gives a tmpfs, but these do not.
@@ -121,13 +121,13 @@ OWN_SDK_EXTENSION_DIRS = tuple(f"files/lib/sdk/{name}" for name, _, _ in OWN_SDK
 
 
 def own_sdk_extension_points(version):
-    """Extension points for the SDK extensions Oculus builds itself (qt6/, cef/), at their branch, so a manifest can
+    """Extension points for the SDK extensions Orbylis builds itself (qt6/, cef/), at their branch, so a manifest can
     list them under sdk-extensions."""
     out = ""
     for name, env, key in OWN_SDK_EXTENSIONS:
         text = (pathlib.Path(__file__).resolve().parent / env).read_text()
         branch = next(line.split("=", 1)[1].strip() for line in text.splitlines() if line.startswith(key + "="))
-        out += (f"\n[Extension com.oculusdesktop.Sdk.Extension.{name}]\ndirectory=lib/sdk/{name}\n"
+        out += (f"\n[Extension org.orbylis.Sdk.Extension.{name}]\ndirectory=lib/sdk/{name}\n"
                 f"version={version}-{branch}\nno-autodownload=true\n")
     return out
 
@@ -196,11 +196,11 @@ def build(base_dir, tree, name, version, out_dir, arch="x86_64", updates=None):
 
     base_text = base_metadata(base_dir, base_manifest["layers"])
     metadata_text = retarget_metadata(base_text, name, version, arch)
-    if name == "com.oculusdesktop.Sdk":
+    if name == "org.orbylis.Sdk":
         metadata_text += sdk_extension_points(base_text, sdk_extension_names()) + own_sdk_extension_points(version)
-    mount_points = OWN_SDK_EXTENSION_DIRS if name == "com.oculusdesktop.Sdk" else ()
+    mount_points = OWN_SDK_EXTENSION_DIRS if name == "org.orbylis.Sdk" else ()
     added = []  # (history name, diff_id) of each layer on top of the base's
-    trees = [("oculus layer", tree, metadata_text)]
+    trees = [("orbylis layer", tree, metadata_text)]
     # Fedora's updates go under our layer, which stays the same size whatever Fedora changes; none, no layer
     if updates and any(pathlib.Path(updates).rglob("*/*")):
         trees.insert(0, ("fedora updates layer", updates, None))
@@ -215,7 +215,7 @@ def build(base_dir, tree, name, version, out_dir, arch="x86_64", updates=None):
     labels = config.setdefault("config", {}).setdefault("Labels", {})
     labels["org.flatpak.ref"] = ref
     labels["org.flatpak.metadata"] = metadata_text
-    labels["org.flatpak.subject"] = f"Oculus {ref}"
+    labels["org.flatpak.subject"] = f"Orbylis {ref}"
     # Sizes now include the added layer; the commit-specific labels of the base no longer describe this image
     for key in [k for k in labels if k.startswith("org.flatpak.commit")]:
         del labels[key]

@@ -33,7 +33,7 @@ MT_CONFIG = "application/vnd.redhat.delta.config.v1+json"
 MT_TARDIFF = "application/vnd.redhat.tar-diff"
 MAGIC = b"tardf1\n\0"  # the only format Flatpak reads
 TARGET = "io.github.containers.delta.target"
-SOURCES = "com.oculusdesktop.delta.sources"  # ours: the earlier images' digests, for the next run
+SOURCES = "org.orbylis.delta.sources"  # ours: the earlier images' digests, for the next run
 KEEP = 4  # earlier images to make deltas from; each one costs a few minutes of the publishing run
 
 
@@ -209,7 +209,7 @@ def fetch(url, repository, digest, out):
     registry = urllib.parse.urlsplit(url)
     options = ["--src-tls-verify=false"] if registry.scheme == "http" else []
     if os.environ.get("GHCR_TOKEN"):
-        options.append(f"--src-creds={os.environ.get('GHCR_USER') or 'oculus-desktop'}:{os.environ['GHCR_TOKEN']}")
+        options.append(f"--src-creds={os.environ.get('GHCR_USER') or 'orbylis'}:{os.environ['GHCR_TOKEN']}")
     return subprocess.run(["skopeo", "copy", "--quiet", *options,
                            f"docker://{registry.netloc}/{repository}@{digest}", f"oci:{out}:latest"]).returncode == 0
 

@@ -1,4 +1,4 @@
-"""The Epic Games Launcher: Flathub's package on the Oculus runtime, with Epic's .deb as extra data and games through the
+"""The Epic Games Launcher: Flathub's package on the Orbylis runtime, with Epic's .deb as extra data and games through the
 shared umu and GE-Proton."""
 import pathlib
 import subprocess
@@ -52,16 +52,16 @@ class EpicTest(unittest.TestCase):
         self.assertNotIn("/app/extra", build)
         self.assertFalse(list(OVERLAY.glob("*.png")))
 
-    def test_the_extensions_are_the_oculus_ones(self):
+    def test_the_extensions_are_the_orbylis_ones(self):
         extensions = set(self.manifest["add-extensions"])
         self.assertFalse({e for e in extensions if e.startswith("org.freedesktop.")})
-        self.assertTrue({"com.oculusdesktop.Gaming.Umu", "com.oculusdesktop.Gaming.Proton-GE",
-                         "com.oculusdesktop.Platform.Compat.i386", "org.fedoraproject.Platform.GL32"} <= extensions)
+        self.assertTrue({"org.orbylis.Gaming.Umu", "org.orbylis.Gaming.Proton-GE",
+                         "org.orbylis.Platform.Compat.i386", "org.fedoraproject.Platform.GL32"} <= extensions)
 
     def test_games_use_the_shared_umu_and_proton(self):
         extensions = self.manifest["add-extensions"]
-        self.assertEqual(extensions["com.oculusdesktop.Gaming.Umu"]["directory"], "share/umu")
-        self.assertEqual(extensions["com.oculusdesktop.Gaming.Proton-GE"]["directory"], "share/proton-ge")
+        self.assertEqual(extensions["org.orbylis.Gaming.Umu"]["directory"], "share/umu")
+        self.assertEqual(extensions["org.orbylis.Gaming.Proton-GE"]["directory"], "share/proton-ge")
         build = "\n".join(self.modules()["umu"]["build-commands"])
         self.assertIn("umu=/app/share/umu/umu-run", build)
         self.assertNotIn("zipapp.tar", str(self.modules()["umu"]["sources"]))
@@ -69,13 +69,13 @@ class EpicTest(unittest.TestCase):
 
     def test_easy_anti_cheat_is_extra_data_pinned_in_the_signed_policy(self):
         import re
-        module = self.modules()["oculus-eac"]
+        module = self.modules()["orbylis-eac"]
         setup = [s for s in module["sources"] if s["type"] == "extra-data"]
         self.assertEqual(len(setup), 1)
         self.assertEqual(setup[0]["filename"], "easyanticheat_eos_setup")
         self.assertTrue(setup[0]["url"].startswith("https://modules-cdn.eac-prod.on.epicgames.com/"))
         self.assertEqual(setup[0]["size"], 3797400)
-        policy = (OVERLAY / "oculus-service" / "policy.ini").read_text()
+        policy = (OVERLAY / "orbylis-service" / "policy.ini").read_text()
         # The helper refuses any other file than the one reviewed
         pinned = re.search(r"(?m)^Arguments=install;([0-9a-f]{64});", policy).group(1)
         self.assertEqual(pinned, setup[0]["sha256"])
@@ -84,7 +84,7 @@ class EpicTest(unittest.TestCase):
         import configparser
         policy = configparser.ConfigParser(interpolation=None, delimiters=("=",), strict=False)
         policy.optionxform = str
-        policy.read(OVERLAY / "oculus-service" / "policy.ini")
+        policy.read(OVERLAY / "orbylis-service" / "policy.ini")
         self.assertEqual(policy["Manifest"]["App"], APP)
         # No service of the app: the host runs the actions at install and uninstall, and games reach Epic's over an abstract socket
         self.assertFalse([s for s in policy.sections() if s.startswith("Service ")])
@@ -101,8 +101,8 @@ class EpicTest(unittest.TestCase):
         self.assertEqual(policy["Action uninstall"]["When"], "uninstall")
 
     def test_the_service_files_are_installed_and_the_entry_is_an_overlay_service(self):
-        build = "\n".join(self.modules()["oculus-eac"]["build-commands"])
-        self.assertIn("/app/share/oculus-service/policy.ini", build)
+        build = "\n".join(self.modules()["orbylis-eac"]["build-commands"])
+        self.assertIn("/app/share/orbylis-service/policy.ini", build)
         self.assertIn("/app/libexec/eac-install", build)
         apps = {a["id"]: a for a in yaml.safe_load((ROOT / "apps" / "apps.yml").read_text())["apps"]}
         self.assertTrue(apps[APP]["host_service"] and apps[APP]["service_overlay"])
@@ -114,10 +114,10 @@ class EpicTest(unittest.TestCase):
         filesystems = {a for a in args if a.startswith("--filesystem=")}
         self.assertEqual(filesystems, {"--filesystem=~/Games:create"})
         # Only for GameProtection: the launcher asks the settings daemon to offer the kernel settings Easy Anti-Cheat needs
-        self.assertIn("--talk-name=com.oculusdesktop.AppBridge", args)
+        self.assertIn("--talk-name=org.orbylis.AppBridge", args)
         # and the service itself needs no permission: no reach to the host's folders, nor to the host's services
         self.assertEqual([a for a in args if a.startswith("--talk-name=") or a.startswith("--system-talk-name=")],
-                         ["--talk-name=com.oculusdesktop.AppBridge"])
+                         ["--talk-name=org.orbylis.AppBridge"])
         self.assertNotIn("--filesystem=xdg-data/umu:create", args)
 
     def test_it_is_not_preinstalled_and_follows_flathub(self):
@@ -134,28 +134,28 @@ class EpicTest(unittest.TestCase):
 
 class ScriptsTest(unittest.TestCase):
     def test_the_scripts_parse(self):
-        for name in ("EpicGamesLauncher", "apply_extra.sh", "oculus-service/eac-install"):
+        for name in ("EpicGamesLauncher", "apply_extra.sh", "orbylis-service/eac-install"):
             subprocess.run(["sh", "-n", str(OVERLAY / name)], check=True)
         subprocess.run(["bash", "-n", str(ROOT / "apps" / "checks" / f"{APP}.sh")], check=True)
 
     def test_the_wrapper_runs_games_through_the_shared_proton_and_the_gpu_choice(self):
         wrapper = (OVERLAY / "EpicGamesLauncher").read_text()
-        for needle in ("/app/share/proton-ge/oculus-tool", "STEAM_EXTRA_COMPAT_TOOLS_PATHS", "PROTONPATH",
-                       "oculus-gpu.env", "com.epicgames.launcher*", "umu-proton-hook --watch", "liboculus-multiarch.so",
+        for needle in ("/app/share/proton-ge/orbylis-tool", "STEAM_EXTRA_COMPAT_TOOLS_PATHS", "PROTONPATH",
+                       "orbylis-gpu.env", "com.epicgames.launcher*", "umu-proton-hook --watch", "liborbylis-multiarch.so",
                        "exec -a EpicGamesLauncher"):
             self.assertIn(needle, wrapper)
 
     def test_the_wrapper_asks_for_game_protection_and_tells_when_the_service_is_missing(self):
         wrapper = (OVERLAY / "EpicGamesLauncher").read_text()
         for needle in ("lockdown=integrity", "iommu.passthrough=0", "intel_iommu=on", "sysctl.kernel.kexec_load_disabled=1",
-                       "com.oculusdesktop.AppBridge.GameProtection", "'started'", "@easyanticheat_eos",
-                       "com.oculusdesktop.AppBridge.RunLaunchAction authorize"):
+                       "org.orbylis.AppBridge.GameProtection", "'started'", "@easyanticheat_eos",
+                       "org.orbylis.AppBridge.RunLaunchAction authorize"):
             self.assertIn(needle, wrapper)
 
     def _helper(self, args, **env):
         import os
         import tempfile
-        return subprocess.run(["sh", str(OVERLAY / "oculus-service" / "eac-install"), *args], capture_output=True,
+        return subprocess.run(["sh", str(OVERLAY / "orbylis-service" / "eac-install"), *args], capture_output=True,
                               text=True, env={"PATH": os.environ["PATH"], **env})
 
     def test_the_helper_refuses_a_setup_program_that_is_not_the_reviewed_one(self):
@@ -164,7 +164,7 @@ class ScriptsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             setup = pathlib.Path(tmp) / "easyanticheat_eos_setup"
             setup.write_bytes(b"not epic's")
-            result = self._helper(["install", "0" * 64, str(setup)], OCULUS_STORE=tmp)
+            result = self._helper(["install", "0" * 64, str(setup)], ORBYLIS_STORE=tmp)
             self.assertEqual(result.returncode, 1)
             self.assertIn("not the reviewed one", result.stderr)
             self.assertIn(hashlib.sha256(b"not epic's").hexdigest(), result.stderr)

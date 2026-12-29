@@ -17,16 +17,16 @@ done
 grep -qx 'umu=/app/share/umu/umu-run' "$files/libexec/epic-games-launcher/umu-proton-shim" \
     || { echo "the shim no longer runs the shared umu" >&2; exit 1; }
 grep -q 'umu-proton-hook --watch' "$files/bin/EpicGamesLauncher" || { echo "the wrapper no longer starts the hook" >&2; exit 1; }
-grep -q 'liboculus-multiarch.so' "$files/bin/EpicGamesLauncher" || { echo "the wrapper no longer loads the audit library" >&2; exit 1; }
-for lib in lib/liboculus-multiarch.so lib32/liboculus-multiarch.so; do
+grep -q 'liborbylis-multiarch.so' "$files/bin/EpicGamesLauncher" || { echo "the wrapper no longer loads the audit library" >&2; exit 1; }
+for lib in lib/liborbylis-multiarch.so lib32/liborbylis-multiarch.so; do
     [ -s "$files/$lib" ] || { echo "missing: /app/$lib" >&2; exit 1; }
 done
-# The Easy Anti-Cheat service (oculus-app-services): a policy and a script, no program of ours that is compiled, and the setup
+# The Easy Anti-Cheat service (orbylis-app-services): a policy and a script, no program of ours that is compiled, and the setup
 # program's sha256 is the one the extra data is downloaded against
-[ -s "$files/share/oculus-service/policy.ini" ] || { echo "missing: /app/share/oculus-service/policy.ini" >&2; exit 1; }
+[ -s "$files/share/orbylis-service/policy.ini" ] || { echo "missing: /app/share/orbylis-service/policy.ini" >&2; exit 1; }
 [ -x "$files/libexec/eac-install" ] || { echo "missing: /app/libexec/eac-install" >&2; exit 1; }
 head -c 2 "$files/libexec/eac-install" | grep -qx '#!' || { echo "eac-install is not a script" >&2; exit 1; }
-sum=$(sed -n 's/^Arguments=install;\([0-9a-f]\{64\}\);.*/\1/p' "$files/share/oculus-service/policy.ini")
+sum=$(sed -n 's/^Arguments=install;\([0-9a-f]\{64\}\);.*/\1/p' "$files/share/orbylis-service/policy.ini")
 [ -n "$sum" ] || { echo "the policy does not pin the setup program" >&2; exit 1; }
 if find "$files" -name 'easyanticheat_eos*' | grep -q .; then
     echo "Epic's Easy Anti-Cheat setup program is in the image: it is extra data" >&2

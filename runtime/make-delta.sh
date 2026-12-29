@@ -1,9 +1,9 @@
 #!/bin/bash
-# Compute the Oculus delta on top of Fedora's runtime layer.
+# Compute the Orbylis delta on top of Fedora's runtime layer.
 #   make-delta.sh <base-oci-dir> <packages-file> <out-delta-dir> <out-updates-dir>
-# Unpacks Fedora's (single) runtime layer, brings its packages up to date and installs the Oculus packages over it
+# Unpacks Fedora's (single) runtime layer, brings its packages up to date and installs the Orbylis packages over it
 # (Fedora's rpmdb is in the layer, so dnf knows what's there), and keeps just the files that are new or changed:
-# Fedora's updates in <out-updates-dir>, what Oculus adds on top of them in <out-delta-dir>.
+# Fedora's updates in <out-updates-dir>, what Orbylis adds on top of them in <out-delta-dir>.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 . "$here/../config.env"
@@ -20,10 +20,10 @@ trap 'rm -rf "$work"' EXIT
 
 repo_opts=()
 if [ -d "$pantheon_repo" ]; then
-    repo_opts=(--repofrompath="oculus-pantheon,file://$pantheon_repo" --setopt=oculus-pantheon.gpgcheck=0)
+    repo_opts=(--repofrompath="orbylis-pantheon,file://$pantheon_repo" --setopt=orbylis-pantheon.gpgcheck=0)
 fi
 
-# Take only the Oculus packages themselves. Letting dnf resolve dependencies would pull -devel packages and newer
+# Take only the Orbylis packages themselves. Letting dnf resolve dependencies would pull -devel packages and newer
 # Fedora builds into the delta (Fedora's base image can lag the repos), diverging from Fedora's runtime. Scriptlets are
 # skipped (they need a full system); dependencies are checked below instead.
 mkdir -p "$work/rpms"
@@ -33,23 +33,23 @@ dnf() { command dnf --disablerepo=fedora-cisco-openh264 "$@"; }
 dnf -y download --use-host-config --releasever="$FEDORA_RELEASE" "${repo_opts[@]}" --destdir="$work/rpms" \
     --arch="$ARCH" --arch=noarch $(grep -hv '^\s*#\|^\s*$' "$packages")
 # Fedora ships malcontent too: taking its build would silently lose subdomain blocking
-if grep -qx malcontent-libs "$packages" && ! compgen -G "$work/rpms/malcontent-libs-*.oculus*.rpm" >/dev/null; then
-    echo "malcontent-libs isn't the Oculus build (is it in the Pantheon repo yet?)" >&2
+if grep -qx malcontent-libs "$packages" && ! compgen -G "$work/rpms/malcontent-libs-*.orbylis*.rpm" >/dev/null; then
+    echo "malcontent-libs isn't the Orbylis build (is it in the Pantheon repo yet?)" >&2
     exit 1
 fi
 # Fedora ships glib2 too: taking its build would drop XDG Intents, which our apps need
-if grep -qx glib2 "$packages" && ! compgen -G "$work/rpms/glib2-[0-9]*.oculus*.rpm" >/dev/null; then
-    echo "glib2 isn't the Oculus build (is it in the Pantheon repo yet?)" >&2
+if grep -qx glib2 "$packages" && ! compgen -G "$work/rpms/glib2-[0-9]*.orbylis*.rpm" >/dev/null; then
+    echo "glib2 isn't the Orbylis build (is it in the Pantheon repo yet?)" >&2
     exit 1
 fi
 # The same for gstreamer1-plugins-base: Fedora's build brings back the NVIDIA video crash
-if grep -qx gstreamer1-plugins-base "$packages" && ! compgen -G "$work/rpms/gstreamer1-plugins-base-[0-9]*.oculus*.rpm" >/dev/null; then
-    echo "gstreamer1-plugins-base isn't the Oculus build (is it in the Pantheon repo yet?)" >&2
+if grep -qx gstreamer1-plugins-base "$packages" && ! compgen -G "$work/rpms/gstreamer1-plugins-base-[0-9]*.orbylis*.rpm" >/dev/null; then
+    echo "gstreamer1-plugins-base isn't the Orbylis build (is it in the Pantheon repo yet?)" >&2
     exit 1
 fi
 # libportal: with Fedora's build, apps crash when they destroy a window from a portal request's callback
-if grep -qx libportal "$packages" && ! compgen -G "$work/rpms/libportal-[0-9]*.oculus*.rpm" >/dev/null; then
-    echo "libportal isn't the Oculus build (is it in the Pantheon repo yet?)" >&2
+if grep -qx libportal "$packages" && ! compgen -G "$work/rpms/libportal-[0-9]*.orbylis*.rpm" >/dev/null; then
+    echo "libportal isn't the Orbylis build (is it in the Pantheon repo yet?)" >&2
     exit 1
 fi
 # rpm creates a package's users even with --noscripts, which fails in this tree (samba-common): skip that too
@@ -79,12 +79,12 @@ iconvconfig --prefix="$work/root"
         echo "warning: the update emptied /usr/${f#./}" >&2
     fi
 done
-# The updated runtime, before anything of ours: what the Oculus layer is compared with
+# The updated runtime, before anything of ours: what the Orbylis layer is compared with
 cp -a "$work/root/usr" "$work/updated"
 
 # Extra Fedora packages for this runtime kind (e.g. -devel libraries in the SDK). Resolved against the updated base's rpmdb,
 # so only what the runtime lacks is downloaded.
-fedora_list="$here/oculus-${RUNTIME_KIND:-platform}-fedora-packages.txt"
+fedora_list="$here/orbylis-${RUNTIME_KIND:-platform}-fedora-packages.txt"
 if [ -f "$fedora_list" ] && grep -qv '^\s*#\|^\s*$' "$fedora_list"; then
     dnf -y download --resolve --use-host-config --releasever="$FEDORA_RELEASE" --installroot="$work/root" \
         --arch="$ARCH" --arch=noarch \
@@ -98,7 +98,7 @@ if [ -f "$fedora_list" ] && grep -qv '^\s*#\|^\s*$' "$fedora_list"; then
     fi
 fi
 # 32-bit development packages (the SDK only), for apps that build i686 helpers with gcc -m32
-i686_list="$here/oculus-${RUNTIME_KIND:-platform}-i686-packages.txt"
+i686_list="$here/orbylis-${RUNTIME_KIND:-platform}-i686-packages.txt"
 if [ -f "$i686_list" ]; then
     dnf -y download --resolve --use-host-config --releasever="$FEDORA_RELEASE" --installroot="$work/root" \
         --arch=i686 --arch=noarch --destdir="$work/rpms" $(grep -hv '^\s*#\|^\s*$' "$i686_list")
@@ -141,7 +141,7 @@ for cache in "$work"/root/usr/share/icons/*/icon-theme.cache; do
     [ -f "$cache" ] && gtk-update-icon-cache --force --quiet "${cache%/*}"
 done
 
-# 32-bit support for apps that mount Fedora's i686 userspace (com.oculusdesktop.Platform.Compat.i386) at
+# 32-bit support for apps that mount Fedora's i686 userspace (org.orbylis.Platform.Compat.i386) at
 # /app/lib/i386-linux-gnu: those libraries have /usr/lib/<name> compiled in, so the names point there. The links dangle
 # in other apps. They are relative, so they also resolve under /run/parent.
 for name in $(grep -v '^\s*#\|^\s*$' "$here/i386-links.txt"); do

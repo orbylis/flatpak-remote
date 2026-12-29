@@ -1,4 +1,4 @@
-"""openbnet on the Oculus remote: a narrow sandbox, the shared Proton-GE and umu, and a recipe that follows upstream's head."""
+"""openbnet on the Orbylis remote: a narrow sandbox, the shared Proton-GE and umu, and a recipe that follows upstream's head."""
 import contextlib
 import io
 import json
@@ -33,15 +33,15 @@ class SandboxTest(unittest.TestCase):
 
     def test_proton_and_umu_are_the_shared_extensions(self):
         extensions = self.manifest["add-extensions"]
-        self.assertEqual(extensions["com.oculusdesktop.Gaming.Proton-GE"]["directory"], "share/proton-ge")
-        self.assertEqual(extensions["com.oculusdesktop.Gaming.Umu"]["directory"], "share/umu")
+        self.assertEqual(extensions["org.orbylis.Gaming.Proton-GE"]["directory"], "share/proton-ge")
+        self.assertEqual(extensions["org.orbylis.Gaming.Umu"]["directory"], "share/umu")
         commands = " ".join(self.manifest["cleanup-commands"])
         for directory in ("/app/share/proton-ge", "/app/share/umu"):
             self.assertIn(directory, commands)
 
     def test_games_are_given_a_proton_their_container_sees(self):
         launcher = (RECIPE / "openbnet-launcher").read_text()
-        self.assertIn('oculus-tool "$tools/GE-Proton"', launcher)
+        self.assertIn('orbylis-tool "$tools/GE-Proton"', launcher)
         self.assertNotIn("compatibilitytools.d", " ".join(self.args))
 
     def test_the_sources_it_names_exist(self):

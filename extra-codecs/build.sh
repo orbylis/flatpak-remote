@@ -24,7 +24,7 @@ repos=(--releasever="$FEDORA_RELEASE" --disablerepo='*' --enablerepo=fedora --en
        --enablerepo=rpmfusion-free --enablerepo=rpmfusion-free-updates)
 
 # The runtime's own package lists: what is (or is about to be) in the Platform
-runtime_files="$root/state/platform-versions.txt,$root/runtime/oculus-platform-fedora-packages.txt"
+runtime_files="$root/state/platform-versions.txt,$root/runtime/orbylis-platform-fedora-packages.txt"
 python3 "$here/resolve.py" "$here/packages.txt" "$runtime_files" "${repos[@]}" > "$work/resolved.json"
 # The 32-bit half resolves against what the i386 extension holds
 python3 "$root/scripts/resolve-rpm-bundle.py" resolve "$root/compat-i386/packages.txt" --arch i686 -- "${repos[0]}" \
@@ -81,8 +81,8 @@ curl -fsSL --retry 3 "$OPENH264_URL" -o "$work/openh264.bz2"
 echo "$OPENH264_SHA256  $work/openh264.bz2" | sha256sum -c --quiet
 
 # Icons: the extension's cached PNGs are rendered from the HIG-style SVGs, each size from its own drawing
-rsvg-convert -w 64 -h 64 "$here/app/com.oculusdesktop.ExtraCodecs-64.svg" -o "$work/icon-64.png"
-rsvg-convert -w 128 -h 128 "$here/app/com.oculusdesktop.ExtraCodecs.svg" -o "$work/icon-128.png"
+rsvg-convert -w 64 -h 64 "$here/app/org.orbylis.ExtraCodecs-64.svg" -o "$work/icon-64.png"
+rsvg-convert -w 128 -h 128 "$here/app/org.orbylis.ExtraCodecs.svg" -o "$work/icon-128.png"
 
 python3 "$here/make-extra-codecs.py" "$work/rpms.json" "$out" --rpms-i386 "$work/rpms-i386.json" \
     --openh264-size "$(stat -c %s "$work/openh264.bz2")" --png-64 "$work/icon-64.png" --png-128 "$work/icon-128.png"

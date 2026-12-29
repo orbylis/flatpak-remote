@@ -20,7 +20,7 @@ URL = "https://modules-cdn.eac-prod.on.epicgames.com/service/linux_x64/easyantic
 
 
 def pinned():
-    policy = (OVERLAY / "oculus-service" / "policy.ini").read_text()
+    policy = (OVERLAY / "orbylis-service" / "policy.ini").read_text()
     return re.search(r"(?m)^Arguments=install;([0-9a-f]{64});", policy).group(1)
 
 

@@ -27,8 +27,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {kind: platform, name: com.oculusdesktop.Platform}
-          - {kind: sdk, name: com.oculusdesktop.Sdk}
+          - {kind: platform, name: org.orbylis.Platform}
+          - {kind: sdk, name: org.orbylis.Sdk}
     # One writer of the _deltaindex tag at a time
     concurrency:
       group: runtime-deltas-${{ matrix.kind }}

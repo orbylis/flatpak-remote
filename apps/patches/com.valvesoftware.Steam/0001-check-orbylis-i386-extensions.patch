@@ -21,7 +21,7 @@ index aaf86a6..5264acf 100644
 -    compat_ids = ["org.freedesktop.Platform.Compat.i386"]
 -    # For each installed .GL. extension, check for its .GL32. counterpart
 -    GL_EXT_PREFIX = "org.freedesktop.Platform.GL"
-+    compat_refs = {"com.oculusdesktop.Platform.Compat.i386": runtime_branch}
++    compat_refs = {"org.orbylis.Platform.Compat.i386": runtime_branch}
 +    # NVIDIA's libraries are per driver version: each 64-bit extension needs its 32-bit one
 +    GL_EXT_PREFIX = "org.fedoraproject.Platform.GL"
      for ext_id in installed_ext_ids:

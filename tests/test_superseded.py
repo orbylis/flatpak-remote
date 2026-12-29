@@ -31,9 +31,9 @@ class SupersededTest(unittest.TestCase):
         self.assertEqual(labels["org.flatpak.commit-metadata.ostree.endoflife"], gen_index.variant_label(message))
 
     def test_software_looks_for_the_same_mark(self):
-        source = ROOT.parent / "oculus-appcenter" / "src" / "Core" / "FlatpakBackend.vala"
+        source = ROOT.parent / "orbylis-appcenter" / "src" / "Core" / "FlatpakBackend.vala"
         if not source.is_file():
-            self.skipTest("oculus-appcenter is not checked out here")
+            self.skipTest("orbylis-appcenter is not checked out here")
         self.assertIn(f'"{gen_index.KEEP_DATA_MARK}"', source.read_text())
 
     def test_label_is_a_serialized_variant(self):

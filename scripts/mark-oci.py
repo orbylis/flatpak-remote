@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Mark a built app as getting round parental controls, or as one that works on Oculus, when its overlay says so.
+"""Mark a built app as getting round parental controls, or as one that works on Orbylis, when its overlay says so.
 
 usage: mark-oci.py <app-id> <image.oci>
 
-apps/overlays/<app-id>.yml may carry `bypasses-parental-controls: true`. Oculus Software and the family service warn on
+apps/overlays/<app-id>.yml may carry `bypasses-parental-controls: true`. Orbylis Software and the family service warn on
 the AppStream value that puts in the image's `org.freedesktop.appstream.appdata` label, which is what the remote's index
 serves. It is set on the finished image because AppStream compose, run by flatpak-builder, drops <custom> values from
-the metainfo. apps/overlays/<app-id>.yml may also carry `works-on-oculus: true` for apps that don't use the system toolkit (Electron and
-Chromium apps, for example): that adds `com.oculusdesktop.works-on-oculus`, which makes Software show "Works on Oculus"
-instead of "Made for Oculus". Does nothing for other apps. Exit status 1 when the image has no AppStream data to mark.
+the metainfo. apps/overlays/<app-id>.yml may also carry `works-on-orbylis: true` for apps that don't use the system toolkit (Electron and
+Chromium apps, for example): that adds `org.orbylis.works-on-orbylis`, which makes Software show "Works on Orbylis"
+instead of "Made for Orbylis". Does nothing for other apps. Exit status 1 when the image has no AppStream data to mark.
 """
 import importlib.util
 import json
@@ -19,7 +19,7 @@ import yaml
 
 HERE = pathlib.Path(__file__).resolve().parent
 LABEL = "org.freedesktop.appstream.appdata"
-WORKS_KEY = "com.oculusdesktop.works-on-oculus"
+WORKS_KEY = "org.orbylis.works-on-orbylis"
 
 
 def retarget_app():
@@ -57,7 +57,7 @@ def main(argv):
     overlay = HERE.parent / "apps" / "overlays" / f"{argv[1]}.yml"
     config = (yaml.safe_load(overlay.read_text()) or {}) if overlay.exists() else {}
     bypasses = bool(config.get("bypasses-parental-controls"))
-    works = bool(config.get("works-on-oculus"))
+    works = bool(config.get("works-on-orbylis"))
     if bypasses or works:
         mark(argv[2], bypasses, works)
     return 0

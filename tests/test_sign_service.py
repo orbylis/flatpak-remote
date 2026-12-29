@@ -21,10 +21,10 @@ def load(name, file):
 signing = load("sign_service", "sign-service.py")
 APP = "com.example.App"
 NATIVE = {"id": APP, "native": True, "host_service": True}
-OURS = {**NATIVE, "repo": "oculus-desktop/app"}
+OURS = {**NATIVE, "repo": "orbylis/app"}
 THEIRS = {**NATIVE, "git": "https://example.com/app.git"}
 PLAIN = {"id": APP}
-TOOL = os.environ.get("OCULUS_APP_ACCESS") or shutil.which("oculus-app-access")
+TOOL = os.environ.get("ORBYLIS_APP_ACCESS") or shutil.which("orbylis-app-access")
 
 
 class AppDir(unittest.TestCase):
@@ -42,7 +42,7 @@ class AppDir(unittest.TestCase):
             f"[Context]\nshared=ipc;\n[Session Bus Policy]\n{session}\n[System Bus Policy]\n{system}\n")
 
     def policy(self):
-        service = self.app / "files" / "share" / "oculus-service"
+        service = self.app / "files" / "share" / "orbylis-service"
         service.mkdir(parents=True)
         (service / "policy.ini").write_text(
             f"[Manifest]\nApp={APP}\n[Service sync]\nType=user\nActivation=persistent\nExec=libexec/sync\n")
@@ -60,11 +60,11 @@ class OverlayService(AppDir):
 
     def setUp(self):
         super().setUp()
-        self.overlay = ROOT / "apps" / "overlays" / APP / "oculus-service"
+        self.overlay = ROOT / "apps" / "overlays" / APP / "orbylis-service"
         self.addCleanup(shutil.rmtree, ROOT / "apps" / "overlays" / APP, True)
         self.overlay.mkdir(parents=True)
         self.policy()
-        (self.overlay / "policy.ini").write_bytes((self.app / "files/share/oculus-service/policy.ini").read_bytes())
+        (self.overlay / "policy.ini").write_bytes((self.app / "files/share/orbylis-service/policy.ini").read_bytes())
         (self.overlay / "sync").write_bytes((self.app / "files/libexec/sync").read_bytes())
 
     def test_the_overlays_own_files_pass(self):
@@ -79,7 +79,7 @@ class OverlayService(AppDir):
             signing.check(APP, self.app, {"id": APP, "host_service": True, "repo": "flathub/x"})
 
     def test_a_policy_that_upstream_changed_is_refused(self):
-        (self.app / "files/share/oculus-service/policy.ini").write_text("[Manifest]\nApp=%s\n" % APP)
+        (self.app / "files/share/orbylis-service/policy.ini").write_text("[Manifest]\nApp=%s\n" % APP)
         with self.assertRaisesRegex(signing.Refused, "not the one in apps/overlays"):
             signing.check(APP, self.app, OVERLAY_APP)
 
@@ -89,7 +89,7 @@ class OverlayService(AppDir):
             signing.check(APP, self.app, OVERLAY_APP)
 
     def test_more_files_than_the_policy_are_refused(self):
-        (self.app / "files/share/oculus-service/extra.sh").write_text("x")
+        (self.app / "files/share/orbylis-service/extra.sh").write_text("x")
         with self.assertRaisesRegex(signing.Refused, "more than policy.ini"):
             signing.check(APP, self.app, OVERLAY_APP)
 
@@ -113,11 +113,11 @@ class Checks(AppDir):
 
     def test_an_app_reaches_only_its_own_services(self):
         self.policy()
-        self.metadata(f"com.oculusdesktop.Services.{APP}.sync=talk\ncom.oculusdesktop.AppSchedules=talk")
+        self.metadata(f"org.orbylis.Services.{APP}.sync=talk\ncom.orbylis.AppSchedules=talk")
         signing.check(APP, self.app, NATIVE)
-        for line in ("com.oculusdesktop.Services.com.other.App.sync=talk", "com.oculusdesktop.AppServices=talk",
-                     f"com.oculusdesktop.Services.{APP}.sync=own", "com.oculusdesktop.*=talk",
-                     "com.oculusdesktop.Services.*=talk"):
+        for line in ("org.orbylis.Services.com.other.App.sync=talk", "org.orbylis.AppServices=talk",
+                     f"org.orbylis.Services.{APP}.sync=own", "org.orbylis.*=talk",
+                     "org.orbylis.Services.*=talk"):
             self.metadata(line)
             with self.assertRaises(signing.Refused, msg=line):
                 signing.check(APP, self.app, NATIVE)
@@ -127,49 +127,49 @@ class Checks(AppDir):
 
     def test_an_app_that_asks_who_is_calling_may_talk_to_the_host(self):
         self.policy()
-        policy = self.app / "files" / "share" / "oculus-service" / "policy.ini"
+        policy = self.app / "files" / "share" / "orbylis-service" / "policy.ini"
         for line in ("IdentifyCallers=yes", "VerifyUser=yes"):
             policy.write_text(f"[Manifest]\nApp={APP}\n{line}\n")
-            self.metadata(system="com.oculusdesktop.AppFeatures=talk")
+            self.metadata(system="org.orbylis.AppFeatures=talk")
             signing.check(APP, self.app, OURS)
         # Only talking, and only where the policy asks for it
-        self.metadata(system="com.oculusdesktop.AppFeatures=own")
+        self.metadata(system="org.orbylis.AppFeatures=own")
         with self.assertRaisesRegex(signing.Refused, "may not have"):
             signing.check(APP, self.app, OURS)
         policy.write_text(f"[Manifest]\nApp={APP}\nVerifyUser=no\n")
-        self.metadata(system="com.oculusdesktop.AppFeatures=talk")
+        self.metadata(system="org.orbylis.AppFeatures=talk")
         with self.assertRaisesRegex(signing.Refused, "may not have"):
             signing.check(APP, self.app, OURS)
         # Never the service that manages what is allowed
         policy.write_text(f"[Manifest]\nApp={APP}\nVerifyUser=yes\n")
-        self.metadata(system="com.oculusdesktop.AppServices=talk")
+        self.metadata(system="org.orbylis.AppServices=talk")
         with self.assertRaisesRegex(signing.Refused, "may not have"):
             signing.check(APP, self.app, OURS)
 
     def test_an_app_with_a_panel_indicator_may_talk_to_the_panel(self):
         self.policy()
-        policy = self.app / "files" / "share" / "oculus-service" / "policy.ini"
+        policy = self.app / "files" / "share" / "orbylis-service" / "policy.ini"
         policy.write_text(f"[Manifest]\nApp={APP}\nPanelIndicator=yes\n")
-        self.metadata(f"com.oculusdesktop.PanelIndicators=talk")
+        self.metadata(f"org.orbylis.PanelIndicators=talk")
         signing.check(APP, self.app, OURS)
         # An indicator is no reason to reach what answers who is calling
-        self.metadata(system="com.oculusdesktop.AppFeatures=talk")
+        self.metadata(system="org.orbylis.AppFeatures=talk")
         with self.assertRaisesRegex(signing.Refused, "may not have"):
             signing.check(APP, self.app, OURS)
         policy.write_text(f"[Manifest]\nApp={APP}\nVerifyUser=yes\n")
-        self.metadata(f"com.oculusdesktop.PanelIndicators=talk")
+        self.metadata(f"org.orbylis.PanelIndicators=talk")
         with self.assertRaisesRegex(signing.Refused, "may not have"):
             signing.check(APP, self.app, OURS)
 
     def test_an_ordinary_app_reaches_no_services(self):
-        self.metadata(f"com.oculusdesktop.Services.{APP}.sync=talk")
+        self.metadata(f"org.orbylis.Services.{APP}.sync=talk")
         with self.assertRaises(signing.Refused):
             signing.check(APP, self.app, PLAIN)
 
     def test_only_our_own_repositories_go_unreviewed(self):
         self.assertTrue(signing.is_ours(OURS))
         for app in (THEIRS, NATIVE, {**OURS, "git": "https://example.com/x.git"},
-                    {**NATIVE, "repo": "oculus-desktop-fake/app"}, {**NATIVE, "repo": "someone/app"}, {}):
+                    {**NATIVE, "repo": "orbylis-desktop-fake/app"}, {**NATIVE, "repo": "someone/app"}, {}):
             self.assertFalse(signing.is_ours(app), app)
 
     def test_a_failed_signing_publishes_nothing(self):
@@ -181,11 +181,11 @@ class Checks(AppDir):
         self.assertFalse((self.dir / f"{APP}.oci").exists())
 
 
-@unittest.skipUnless(TOOL and shutil.which("gpg"), "needs oculus-app-access (OCULUS_APP_ACCESS) and gpg")
+@unittest.skipUnless(TOOL and shutil.which("gpg"), "needs orbylis-app-access (ORBYLIS_APP_ACCESS) and gpg")
 class Signature(AppDir):
     def test_the_signature_covers_the_policy_and_its_programs(self):
         self.policy()
-        os.environ["OCULUS_APP_ACCESS"] = TOOL
+        os.environ["ORBYLIS_APP_ACCESS"] = TOOL
         home = self.dir / "gnupg"
         home.mkdir(mode=0o700)
         gpg = ["gpg", "--homedir", str(home), "--batch", "--quiet", "--passphrase", "", "--pinentry-mode", "loopback"]
@@ -200,10 +200,10 @@ class Signature(AppDir):
         # A third party's services are signed only as reviewed
         with self.assertRaisesRegex(signing.Refused, "reviewed_services"):
             signing.add_signature(THEIRS, files, key.stdout)
-        self.assertFalse((files / "share" / "oculus-service" / "files.sig").exists())
+        self.assertFalse((files / "share" / "orbylis-service" / "files.sig").exists())
         reviewed = {**THEIRS, "reviewed_services": signing.reviewed_value(signing.listing_of(APP, files))}
         signing.add_signature(reviewed, files, key.stdout)
-        for changed in ("libexec/sync", "share/oculus-service/policy.ini"):
+        for changed in ("libexec/sync", "share/orbylis-service/policy.ini"):
             original = (files / changed).read_text()
             (files / changed).write_text(original + "# changed\n")
             with self.assertRaises(signing.Refused, msg=changed):
@@ -211,12 +211,12 @@ class Signature(AppDir):
             (files / changed).write_text(original)
 
         signing.add_signature(OURS, files, key.stdout)
-        service = files / "share" / "oculus-service"
+        service = files / "share" / "orbylis-service"
         subprocess.run(["gpgv", "--keyring", str(public), str(service / "files.sig"), str(service / "files.sha256")],
                        check=True, capture_output=True)
         subprocess.run(["sha256sum", "--check", "--quiet", str(service / "files.sha256")], cwd=files, check=True)
         listed = [line.split("  ")[1] for line in (service / "files.sha256").read_text().splitlines()]
-        self.assertEqual(listed, ["share/oculus-service/policy.ini", "libexec/sync"])
+        self.assertEqual(listed, ["share/orbylis-service/policy.ini", "libexec/sync"])
         facts = json.loads(signing.access_tool("facts", APP, files))
         self.assertFalse(facts["needs-administrator"])
 
@@ -227,16 +227,16 @@ class Requirements(AppDir):
     def setUp(self):
         super().setUp()
         self.policy()
-        os.environ["OCULUS_APP_ACCESS"] = TOOL
+        os.environ["ORBYLIS_APP_ACCESS"] = TOOL
         lists = self.dir / "provides"
         lists.mkdir()
-        os.environ["OCULUS_PROVIDES"] = str(lists)
-        self.addCleanup(os.environ.pop, "OCULUS_PROVIDES", None)
+        os.environ["ORBYLIS_PROVIDES"] = str(lists)
+        self.addCleanup(os.environ.pop, "ORBYLIS_PROVIDES", None)
         self.release = lists / "latest"
         self.release.write_text("version 27.0\nlibrary libc.so.6\nprogram /usr/bin/sh\n")
 
     def declare(self, lines):
-        path = self.app / "files" / "share" / "oculus-service" / "policy.ini"
+        path = self.app / "files" / "share" / "orbylis-service" / "policy.ini"
         path.write_text(path.read_text() + lines + "\n")
 
     def listing(self):
@@ -261,7 +261,7 @@ class Requirements(AppDir):
 
     def test_a_release_that_does_not_exist_cannot_be_checked(self):
         self.declare("MinPlatform=28.0")
-        with self.assertRaisesRegex(signing.Refused, "newer Oculus release"):
+        with self.assertRaisesRegex(signing.Refused, "newer Orbylis release"):
             self.listing()
 
     def test_compiled_programs_declare_what_they_load(self):

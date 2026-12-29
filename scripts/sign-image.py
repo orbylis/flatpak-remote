@@ -3,7 +3,7 @@
 
 usage: sign-image.py <image-name> <sha256:digest>     one image just pushed
        sign-image.py --index <url or file>            every image in an index that isn't signed yet
-The armored secret subkey is in OCULUS_SIGNING_KEY. Signatures are written to
+The armored secret subkey is in ORBYLIS_SIGNING_KEY. Signatures are written to
 state/signatures/<repository>@sha256=<hex>/signature-N, which gen-index.py serves as <pages>/sigs/.
 
 Each image is signed under two names. Flatpak should expect the registry's name, but a system install expects the
@@ -40,7 +40,7 @@ def payload(identity, digest):
     return json.dumps({"critical": {"identity": {"docker-reference": identity},
                                     "image": {"docker-manifest-digest": digest},
                                     "type": "atomic container signature"},
-                       "optional": {"creator": "oculus-flatpak-remote"}})
+                       "optional": {"creator": "orbylis-flatpak-remote"}})
 
 
 class Signer:
@@ -83,7 +83,7 @@ def index_images(source):
 
 
 def main(argv):
-    key, cfg = os.environ.get("OCULUS_SIGNING_KEY"), load_config()
+    key, cfg = os.environ.get("ORBYLIS_SIGNING_KEY"), load_config()
     if len(argv) != 3 or not key:
         print(__doc__, file=sys.stderr)
         return 2

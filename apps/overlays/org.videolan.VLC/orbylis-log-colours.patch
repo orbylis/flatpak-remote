@@ -6,7 +6,7 @@ Make the message log readable on a dark page: VLC hard-codes dark blue, blue, re
              break;
      }
  
-+    /* Oculus: VLC's log colours are made for a light page */
++    /* Orbylis: VLC's log colours are made for a light page */
 +    if( messages->palette().color( QPalette::Base ).lightness() < 128 )
 +        buf.replace( "'darkblue'", "'#8cd5ff'" ).replace( "'blue'", "'#64baff'" )
 +           .replace( "'red'", "'#ff8c82'" ).replace( "'green'", "'#9bdb4d'" );

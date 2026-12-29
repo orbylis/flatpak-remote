@@ -1,4 +1,4 @@
-# What com.oculusdesktop.Sdk.Extension.qt6 adds for building: Qt's headers, CMake files and tools. It holds these and
+# What org.orbylis.Sdk.Extension.qt6 adds for building: Qt's headers, CMake files and tools. It holds these and
 # what qt6/packages.txt resolves to. The -devel packages of other libraries are the SDK's.
 qt6-qtbase-devel
 qt6-qtbase-private-devel

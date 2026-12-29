@@ -81,7 +81,7 @@ class Qt6Test(unittest.TestCase):
         layered = load_path("build_layered_qt", ROOT / "runtime" / "build-layered.py")
         qt = env(ROOT / "runtime" / "qt-branch.env")["QT_BRANCH"]
         points = layered.own_sdk_extension_points("27.0")
-        self.assertIn("[Extension com.oculusdesktop.Sdk.Extension.qt6]", points)
+        self.assertIn("[Extension org.orbylis.Sdk.Extension.qt6]", points)
         self.assertIn("directory=lib/sdk/qt6", points)
         self.assertIn(f"version=27.0-{qt}", points)
 
@@ -91,7 +91,7 @@ class CefTest(unittest.TestCase):
         layered = load_path("build_layered_cef", ROOT / "runtime" / "build-layered.py")
         cef = env(ROOT / "runtime" / "cef-branch.env")["CEF_BRANCH"]
         points = layered.own_sdk_extension_points("27.0")
-        self.assertIn("[Extension com.oculusdesktop.Sdk.Extension.cef]\ndirectory=lib/sdk/cef\n"
+        self.assertIn("[Extension org.orbylis.Sdk.Extension.cef]\ndirectory=lib/sdk/cef\n"
                       f"version=27.0-{cef}", points)
 
 
@@ -115,7 +115,7 @@ class UmuTest(unittest.TestCase):
                 self.resolve.zipapp(bad)
 
     def test_it_is_published_under_gaming_and_listed(self):
-        self.assertIn("com.oculusdesktop.gaming.umu", gen_index.image_names(CFG))
+        self.assertIn("org.orbylis.gaming.umu", gen_index.image_names(CFG))
         self.assertIn("umu", check.EXTENSIONS)
 
 
@@ -130,10 +130,10 @@ class ProtonToolTest(unittest.TestCase):
             for name in ("toolmanifest.vdf", "compatibilitytool.vdf", "version", "proton"):
                 (extension / "extra" / name).write_text(name)
             (extension / "extra" / "proton").chmod(0o755)
-            (extension / "oculus-tool").write_bytes((ROOT / "proton-ge" / "oculus-tool").read_bytes())
+            (extension / "orbylis-tool").write_bytes((ROOT / "proton-ge" / "orbylis-tool").read_bytes())
             tool = tmp / "data" / "GE-Proton"
             for _ in range(2):  # every start of the launcher refreshes it
-                subprocess.run(["sh", str(extension / "oculus-tool"), str(tool)], check=True)
+                subprocess.run(["sh", str(extension / "orbylis-tool"), str(tool)], check=True)
             self.assertEqual((tool / "toolmanifest.vdf").read_text(), "toolmanifest.vdf")
             self.assertEqual((tool / "files").resolve(), (extension / "extra" / "files").resolve())
             self.assertIn("/run/parent/app /app", (tool / "proton").read_text())
@@ -204,12 +204,12 @@ class RebuildTest(unittest.TestCase):
     def test_every_extension_is_in_the_index(self):
         names = gen_index.image_names(CFG)
         for name in NAMES:
-            self.assertIn(f"com.oculusdesktop.platform.{name}", names)
+            self.assertIn(f"org.orbylis.platform.{name}", names)
 
     def test_the_workflow_builds_and_publishes_each(self):
         wf = (ROOT / ".github" / "workflows" / "extensions.yml").read_text()
         self.assertIn(f"ext: [{', '.join(NAMES)}, umu]", wf)
-        self.assertIn("com.oculusdesktop.$group.$name", wf)
+        self.assertIn("org.orbylis.$group.$name", wf)
 
 
 if __name__ == "__main__":

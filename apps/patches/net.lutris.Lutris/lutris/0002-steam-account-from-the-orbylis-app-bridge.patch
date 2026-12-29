@@ -7,8 +7,8 @@ index 9e50503e3..ce4ada908 100644
  
  
 +def _get_bridge_steam_user() -> list[dict[str, Any]]:
-+    """Oculus Desktop: the sandbox has no access to Steam's config/ directory, so the active
-+    account comes from the app bridge (com.oculusdesktop.AppBridge.SteamAccount), which
++    """Orbylis Desktop: the sandbox has no access to Steam's config/ directory, so the active
++    account comes from the app bridge (org.orbylis.AppBridge.SteamAccount), which
 +    answers with the public SteamID64 and persona name only."""
 +    if not os.path.exists("/.flatpak-info"):
 +        return []
@@ -19,15 +19,15 @@ index 9e50503e3..ce4ada908 100644
 +            Gio.BusType.SESSION,
 +            Gio.DBusProxyFlags.DO_NOT_LOAD_PROPERTIES | Gio.DBusProxyFlags.DO_NOT_CONNECT_SIGNALS,
 +            None,
-+            "com.oculusdesktop.AppBridge",
-+            "/com/oculusdesktop/AppBridge",
-+            "com.oculusdesktop.AppBridge",
++            "org.orbylis.AppBridge",
++            "/org/orbylis/AppBridge",
++            "org.orbylis.AppBridge",
 +            None,
 +        )
 +        result = proxy.call_sync("SteamAccount", None, Gio.DBusCallFlags.NONE, 5000, None)
 +        steamid64, persona = result.unpack()
 +    except Exception as ex:  # pylint: disable=broad-except
-+        logger.debug("No Steam account from the Oculus app bridge: %s", ex)
++        logger.debug("No Steam account from the Orbylis app bridge: %s", ex)
 +        return []
 +    if not steamid64:
 +        return []

@@ -1,8 +1,8 @@
-# Flathub's VLC rebuilt on the Oculus runtime (docs/adr/0024), with Qt 6 as Fedora's VLC instead of the KDE 5.15 runtime.
+# Flathub's VLC rebuilt on the Orbylis runtime (docs/adr/0024), with Qt 6 as Fedora's VLC instead of the KDE 5.15 runtime.
 # Permissions are Flathub's.
 #
 # Only VLC itself is built: its libraries are Fedora's (apps/rpm-bundles/org.videolan.VLC.*) or the Platform's. That leaves out
-# what must not be stored on Oculus's servers: x264, x265, a full FFmpeg and libdvdcss. FFmpeg is the Platform's, which Extra
+# what must not be stored on Orbylis's servers: x264, x265, a full FFmpeg and libdvdcss. FFmpeg is the Platform's, which Extra
 # Codecs extends with H.264 and H.265.
 strict: true
 
@@ -12,17 +12,17 @@ remove-keys:
 
 set:
   sdk-extensions:
-    - com.oculusdesktop.Sdk.Extension.qt6
+    - org.orbylis.Sdk.Extension.qt6
   add-extensions:
-    com.oculusdesktop.Platform.Qt6:
+    org.orbylis.Platform.Qt6:
       directory: extensions/qt6
       version: 27.0-6.12
       add-ld-path: lib64
       autodownload: true
       autodelete: false
   finish-args:
-    # The Oculus theme for Qt apps (Watson and Stained Glass), from the Qt extension
-    - --env=QT_QPA_PLATFORMTHEME=oculus
+    # The Orbylis theme for Qt apps (Watson and Stained Glass), from the Qt extension
+    - --env=QT_QPA_PLATFORMTHEME=orbylis
     - --env=QT_PLUGIN_PATH=/app/extensions/qt6/lib64/qt6/plugins
   build-options:
     append-path: /usr/lib/sdk/qt6/bin
@@ -161,12 +161,12 @@ modules:
       - librist.patch
       - fdk-aac2.patch
       - libidn2.patch
-      # The Oculus Qt theme draws the seek and volume sliders
-      - oculus-sliders.patch
+      # The Orbylis Qt theme draws the seek and volume sliders
+      - orbylis-sliders.patch
       # The message log's colours are readable on a dark page
-      - oculus-log-colours.patch
+      - orbylis-log-colours.patch
       # The toolbar's icons take the text's colour
-      - oculus-icons.patch
+      - orbylis-icons.patch
 
-# Qt, not the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Qt, not the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

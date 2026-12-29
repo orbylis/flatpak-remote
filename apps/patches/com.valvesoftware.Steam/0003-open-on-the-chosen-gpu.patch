@@ -8,13 +8,13 @@ Open on the GPU chosen in System Settings, however Steam was started (links, fil
  
 +def apply_chosen_gpu():
 +    # The Dock and the Applications menu choose a GPU and say for whom. Started any other way (a link, a file, a
-+    # terminal) whatever GPU variables are here are left over from the starter: use the choice oculus-settings-daemon
++    # terminal) whatever GPU variables are here are left over from the starter: use the choice orbylis-settings-daemon
 +    # wrote. A NAME=value line sets a variable, a bare NAME removes it.
-+    chosen_for = os.environ.get("OCULUS_GPU_APP", "")
-+    if chosen_for == "com.valvesoftware.Steam" or chosen_for.startswith("com.oculusdesktop.steamgame."):
++    chosen_for = os.environ.get("ORBYLIS_GPU_APP", "")
++    if chosen_for == "com.valvesoftware.Steam" or chosen_for.startswith("org.orbylis.steamgame."):
 +        return
 +    try:
-+        lines = Path(os.environ["XDG_CONFIG_HOME"], "oculus-gpu.env").read_text().splitlines()
++        lines = Path(os.environ["XDG_CONFIG_HOME"], "orbylis-gpu.env").read_text().splitlines()
 +    except (OSError, UnicodeError):
 +        return
 +    for line in lines:

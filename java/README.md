@@ -1,4 +1,4 @@
-# com.oculusdesktop.Platform.Jre<N> and .Jdk<N>
+# org.orbylis.Platform.Jre<N> and .Jdk<N>
 
 Eclipse **Temurin 8, 17, 21 and 25**, each as a JRE (with AWT/Swing for game launchers) and as a JDK, from Adoptium's Fedora 45
 repository: Fedora itself has only Java 25 and 27, and Minecraft needs 8, 17 or 21 depending on its version. General: any app
@@ -10,7 +10,7 @@ The extension's root is the Java home, so mount it wherever `JAVA_HOME` should b
 
 ```yaml
 add-extensions:
-  com.oculusdesktop.Platform.Jre21:
+  org.orbylis.Platform.Jre21:
     directory: jvm/temurin-21
     version: "27.0"
     autodownload: true

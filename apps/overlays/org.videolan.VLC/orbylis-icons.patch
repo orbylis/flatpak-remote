@@ -13,12 +13,12 @@ Applies on top of oculus-sliders.patch.
 +#include <QPainter>
 +#include <QPalette>
 +
-+/* Oculus: VLC's toolbar pictures are a fixed grey. Under the desktop's theme they take the colour of the text, as
++/* Orbylis: VLC's toolbar pictures are a fixed grey. Under the desktop's theme they take the colour of the text, as
 + * the desktop's own symbolic icons do, and follow the theme when it changes */
-+class OculusIconEngine : public QIconEngine
++class OrbylisIconEngine : public QIconEngine
 +{
 +public:
-+    explicit OculusIconEngine( const QString &path ) : source( path ), path( path ) {}
++    explicit OrbylisIconEngine( const QString &path ) : source( path ), path( path ) {}
 +    QPixmap pixmap( const QSize &size, QIcon::Mode mode, QIcon::State state ) override
 +    {
 +        QPixmap tinted = source.pixmap( size, QIcon::Normal, state );
@@ -34,7 +34,7 @@ Applies on top of oculus-sliders.patch.
 +        QPixmap drawn = pixmap( rect.size() * ratio, mode, state );
 +        painter->drawPixmap( rect, drawn );
 +    }
-+    QIconEngine *clone() const override { return new OculusIconEngine( path ); }
++    QIconEngine *clone() const override { return new OrbylisIconEngine( path ); }
 +private:
 +    QIcon source;
 +    QString path;
@@ -42,8 +42,8 @@ Applies on top of oculus-sliders.patch.
 +
 +static inline QIcon toolbarIcon( const QString &path )
 +{
-+    if( qgetenv( "QT_QPA_PLATFORMTHEME" ) == "oculus" && path.startsWith( ":/toolbar/" ) )
-+        return QIcon( new OculusIconEngine( path ) );
++    if( qgetenv( "QT_QPA_PLATFORMTHEME" ) == "orbylis" && path.startsWith( ":/toolbar/" ) )
++        return QIcon( new OrbylisIconEngine( path ) );
 +    return QIcon( path );
 +}
  

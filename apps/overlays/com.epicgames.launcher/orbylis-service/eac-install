@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run as root by oculus-app-services (policy.ini). Epic's Easy Anti-Cheat setup program installs itself and then is the
+# Run as root by orbylis-app-services (policy.ini). Epic's Easy Anti-Cheat setup program installs itself and then is the
 # service, so this only checks that it is the file that was reviewed and runs it. Never run from anywhere else.
 #
 #   install SHA256 SETUP   check SETUP against SHA256, install the service for every game and let everyone with an account use it
@@ -22,7 +22,7 @@ install)
     expected=$2 setup=$3
     [ -f "$setup" ] && [ ! -h "$setup" ] || { echo "the setup program was not downloaded: $setup" >&2; exit 1; }
     # What is hashed is what is run: one copy, in a folder only root can change
-    work=$(mktemp -d "${OCULUS_STORE:?}/eac.XXXXXX")
+    work=$(mktemp -d "${ORBYLIS_STORE:?}/eac.XXXXXX")
     trap 'rm -rf "$work"' EXIT
     cp -- "$setup" "$work/EasyAntiCheat_EOS_Setup"
     chmod 700 "$work/EasyAntiCheat_EOS_Setup"

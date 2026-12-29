@@ -1,4 +1,4 @@
-# Fedora packages that make up com.oculusdesktop.Platform.Wine (x86_64; the i686 half is wine/packages-i386.txt).
+# Fedora packages that make up org.orbylis.Platform.Wine (x86_64; the i686 half is wine/packages-i386.txt).
 # Their dependencies are added by scripts/resolve-rpm-bundle.py, minus what the Platform already holds.
 @noarch
 

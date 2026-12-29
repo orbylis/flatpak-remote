@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run the Mono extension's tree in a Fedora container as Oculus apps will: mounted at /app/extensions/mono, with no Mono in /usr
+# Run the Mono extension's tree in a Fedora container as Orbylis apps will: mounted at /app/extensions/mono, with no Mono in /usr
 # (the libraries Mono links to are installed, as the Platform provides them).
 #   smoke-test.sh <tree>        <tree> is what EXT_TREE_OUT=<dir> mono/build.sh made
 # Needs host podman.

@@ -7,7 +7,7 @@ index fa1b69cc2..6639b09b2 100644
      @property
      def game_path(self):
 -        if shutil.which("flatpak-spawn"):
-+        if shutil.which("flatpak-spawn") or shutil.which("oculus-flatpak"):
++        if shutil.which("flatpak-spawn") or shutil.which("orbylis-flatpak"):
              return "/"
          install_type, application, arch, fcommand, branch = (
              self.game_config.get(key, "") for key in ("install_type", "appid", "arch", "fcommand", "branch")
@@ -25,8 +25,8 @@ index 057979e98..c35d85037 100644
      In the case where Lutris is a Flatpak, we use flatpak-spawn.
      """
 -    return shutil.which("flatpak-spawn") or shutil.which("flatpak")
-+    # Oculus Desktop: the sandbox bridge (com.oculusdesktop.AppBridge) instead of flatpak-spawn --host
-+    return shutil.which("oculus-flatpak") or shutil.which("flatpak-spawn") or shutil.which("flatpak")
++    # Orbylis Desktop: the sandbox bridge (org.orbylis.AppBridge) instead of flatpak-spawn --host
++    return shutil.which("orbylis-flatpak") or shutil.which("flatpak-spawn") or shutil.which("flatpak")
  
  
  def is_installed() -> bool:
@@ -34,7 +34,7 @@ index 057979e98..c35d85037 100644
      exe = get_executable()
      if not exe:
          raise UnavailableRunnerError(_("Flatpak is not installed"))
-+    if os.path.basename(exe) == "oculus-flatpak":
++    if os.path.basename(exe) == "orbylis-flatpak":
 +        return [exe]
      if "flatpak-spawn" in exe:
          return [exe, "--host", "flatpak"]

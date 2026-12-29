@@ -18,10 +18,10 @@ packages() { grep -hv '^\s*#\|^\s*$' "$@" | tr -d '!' | sort -u; }
 query() { dnf -q repoquery --disablerepo=fedora-cisco-openh264 --releasever="$FEDORA_RELEASE" --latest-limit=1 --queryformat '%{name}-%{evr}.%{arch}\n' "$@"; }
 
 {
-    extra=$(packages "$here"/oculus-*-fedora-packages.txt)
+    extra=$(packages "$here"/orbylis-*-fedora-packages.txt)
     query --arch=x86_64 --arch=noarch $extra
     query --arch=x86_64 --arch=noarch --recursive --providers-of=requires $extra
-    query --arch=i686 $(packages "$here"/oculus-*-i686-packages.txt)
+    query --arch=i686 $(packages "$here"/orbylis-*-i686-packages.txt)
     for base in flatpak-runtime flatpak-sdk; do
         mkdir -p "$work/$base"
         skopeo copy "docker://registry.fedoraproject.org/f$FEDORA_RELEASE/$base:latest" "oci:$work/$base/oci:latest" >&2

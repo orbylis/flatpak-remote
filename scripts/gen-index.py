@@ -5,7 +5,7 @@ usage: gen-index.py <out-dir>
 Reads every image name from apps/apps.yml, the apps recorded as built in state/versions.json (this is where the
 third-party apps live), the runtime, and runtime/mirrored-extensions.txt, inspects
 each with skopeo, and writes <out-dir>/index/static in the format the Flatpak client expects
-(the same shape Fedora's registry serves). Also writes oculus.flatpakrepo, and copies state/signatures to
+(the same shape Fedora's registry serves). Also writes orbylis.flatpakrepo, and copies state/signatures to
 <out-dir>/sigs. When signing/enforce exists the remote file makes clients check signatures, and an image whose
 newest build isn't signed yet keeps its previously published entry.
 """
@@ -45,7 +45,7 @@ def nvidia_gl_image(version, bits=64):
 
 def image_names(cfg):
     # The 32-bit userspace extension (compat-i386/)
-    names = ["com.oculusdesktop.Platform", "com.oculusdesktop.Sdk", "com.oculusdesktop.Platform.Compat.i386"]
+    names = ["org.orbylis.Platform", "org.orbylis.Sdk", "org.orbylis.Platform.Compat.i386"]
     for app in yaml.safe_load((ROOT / "apps" / "apps.yml").read_text())["apps"]:
         names.append(app["id"])
     state_file = ROOT / "state" / "versions.json"
@@ -60,30 +60,30 @@ def image_names(cfg):
     if nvidia_state.exists():
         for version in json.loads(nvidia_state.read_text()).get("versions", []):
             names += [nvidia_gl_image(version), nvidia_gl_image(version, bits=32)]
-    # Opt-in Extra Codecs: the stub app Oculus Software lists and its extra-data extension (extra-codecs/, published when built)
-    names += ["com.oculusdesktop.ExtraCodecs", "extra-codecs-ext", "extra-codecs-i386-ext", "openh264-i386-ext"]
-    # The Android images of com.oculusdesktop.Android (android-images/, published when built)
-    names += [f"com.oculusdesktop.Android.Images.{variant}" for variant in ("Vanilla", "Gapps", "Vendor")]
-    names.append("com.oculusdesktop.Android.Nvidia")
-    # Fedora's Firefox and Chromium on the Oculus runtime (apps/fedora-apps.txt, .github/workflows/fedora-apps.yml; published when built)
+    # Opt-in Extra Codecs: the stub app Orbylis Software lists and its extra-data extension (extra-codecs/, published when built)
+    names += ["org.orbylis.ExtraCodecs", "extra-codecs-ext", "extra-codecs-i386-ext", "openh264-i386-ext"]
+    # The Android images of org.orbylis.Android (android-images/, published when built)
+    names += [f"org.orbylis.Android.Images.{variant}" for variant in ("Vanilla", "Gapps", "Vendor")]
+    names.append("org.orbylis.Android.Nvidia")
+    # Fedora's Firefox and Chromium on the Orbylis runtime (apps/fedora-apps.txt, .github/workflows/fedora-apps.yml; published when built)
     for line in (ROOT / "apps" / "fedora-apps.txt").read_text().splitlines():
         if line.strip() and not line.startswith("#"):
             names.append(line.split()[1])
     # The Wine, Mono, VLC, GTK 2, Qt 6, CEF and Java extensions that apps declare under add-extensions (published when built).
-    names += [f"com.oculusdesktop.Platform.{name}" for name in ("Wine", "Mono", "Vlc", "Gtk2", "Qt6", "Cef")]
-    names += [f"com.oculusdesktop.Sdk.Extension.{name}" for name in ("qt6", "cef")]
-    names += [f"com.oculusdesktop.Platform.{kind}{n}" for kind in ("Jre", "Jdk") for n in (8, 17, 21, 25)]
+    names += [f"org.orbylis.Platform.{name}" for name in ("Wine", "Mono", "Vlc", "Gtk2", "Qt6", "Cef")]
+    names += [f"org.orbylis.Sdk.Extension.{name}" for name in ("qt6", "cef")]
+    names += [f"org.orbylis.Platform.{kind}{n}" for kind in ("Jre", "Jdk") for n in (8, 17, 21, 25)]
     # The Proton-GE and umu that the game launchers share (proton-ge/, umu/; published when built). proton-ge-ext is the
     # last image of the Steam-only add-on, listed so installs of it are moved across (apps/superseded.yml)
-    names += ["com.oculusdesktop.Gaming.Proton-GE", "com.oculusdesktop.Gaming.Umu", "proton-ge-ext"]
+    names += ["org.orbylis.Gaming.Proton-GE", "org.orbylis.Gaming.Umu", "proton-ge-ext"]
     # The last image of elementary's Mail under its own ID, listed so installs of it are moved across (apps/superseded.yml)
     names.append("io.elementary.mail")
     # Apps in excluded.yml are delisted even though their images are still in the registry
     excluded = yaml.safe_load((ROOT / "apps" / "excluded.yml").read_text()).get("excluded") or []
     gone = {n.lower() for n in excluded}
     names = [n for n in names if n.lower() not in gone]
-    # The Oculus runtime, SDK and Extra Codecs first; apps now share the com.oculusdesktop. prefix, so they sort with the rest
-    first = {"com.oculusdesktop.extracodecs", "com.oculusdesktop.platform", "com.oculusdesktop.sdk"}
+    # The Orbylis runtime, SDK and Extra Codecs first; apps now share the org.orbylis. prefix, so they sort with the rest
+    first = {"org.orbylis.extracodecs", "org.orbylis.platform", "org.orbylis.sdk"}
     return sorted({n.lower() for n in names}, key=lambda n: (n not in first, n))
 
 
@@ -124,7 +124,7 @@ def variant_label(text):
     return base64.b64encode(text.encode() + b"\0\0s").decode()
 
 
-# Ends the end-of-life message of a rename whose saved data stays behind; Oculus Software looks for it
+# Ends the end-of-life message of a rename whose saved data stays behind; Orbylis Software looks for it
 KEEP_DATA_MARK = "(saved data is not carried over)"
 
 
@@ -179,7 +179,7 @@ def unlisted_replacements(results, superseded):
 def repo_file(cfg, root=ROOT):
     text = REPO_FILE.format(pages=cfg["PAGES_URL"])
     if (root / "signing" / "enforce").exists():
-        key = base64.b64encode((root / "signing" / "oculus.gpg").read_bytes()).decode()
+        key = base64.b64encode((root / "signing" / "orbylis.gpg").read_bytes()).decode()
         text += f"GPGKey={key}\nSignatureLookaside={cfg['PAGES_URL']}/sigs\n"
     return text
 
@@ -218,11 +218,11 @@ def build_index(cfg, names, inspect=skopeo_inspect):
 
 
 REPO_FILE = """[Flatpak Repo]
-Title=Oculus Apps
+Title=Orbylis Apps
 Url=oci+{pages}
-Homepage=https://github.com/oculus-desktop
-Comment=Apps curated for Oculus Desktop
-Description=Apps curated and built for Oculus Desktop
+Homepage=https://github.com/orbylis
+Comment=Apps curated for Orbylis Desktop
+Description=Apps curated and built for Orbylis Desktop
 """
 
 
@@ -241,7 +241,7 @@ def main(argv):
         print(f"::warning::{new} says it replaces {old}: check it, then add it to apps/superseded.yml", file=sys.stderr)
     (out / "index").mkdir(parents=True, exist_ok=True)
     (out / "index" / "static").write_text(json.dumps(index, indent=1))
-    (out / "oculus.flatpakrepo").write_text(repo_file(cfg))
+    (out / "orbylis.flatpakrepo").write_text(repo_file(cfg))
     signatures = ROOT / "state" / "signatures"
     if signatures.is_dir():
         shutil.copytree(signatures, out / "sigs", dirs_exist_ok=True)

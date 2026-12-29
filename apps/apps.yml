@@ -1,4 +1,4 @@
-# Curated allowlist for the Oculus Flatpak remote. Third-party apps are built from here, and from elementary's
+# Curated allowlist for the Orbylis Flatpak remote. Third-party apps are built from here, and from elementary's
 # reviewed apps (excluded.yml).
 #
 #   id:        Flatpak app ID
@@ -7,79 +7,79 @@
 #   manifest:  manifest path inside the repo
 #   ref:       "release" builds the latest GitHub release (with `git`, the highest version tag such as v1.2.0), or
 #              give a branch name to track it
-#   default:   true = preinstalled on a fresh Oculus image (os-image preinstall.list)
-#   native:    true = the app originated at Oculus (not from elementary): its ID and metadata are used as they
+#   default:   true = preinstalled on a fresh Orbylis image (os-image preinstall.list)
+#   native:    true = the app originated at Orbylis (not from elementary): its ID and metadata are used as they
 #              are, with no rebranding or ID renaming (scripts/prepare-app.sh)
-#   host_service: true = installs its own services on the computer (share/oculus-service). Needs native: true (Oculus's
+#   host_service: true = installs its own services on the computer (share/orbylis-service). Needs native: true (Orbylis's
 #              own apps and direct submissions, not AppCenter rebuilds), or service_overlay: true.
-#   service_overlay: true = an upstream rebuild whose service files are ours: apps/overlays/<id>/oculus-service/. Upstream
-#              itself must not ship share/oculus-service; the policy is always reviewed (reviewed_services). Built by itself and signed with the service
+#   service_overlay: true = an upstream rebuild whose service files are ours: apps/overlays/<id>/orbylis-service/. Upstream
+#              itself must not ship share/orbylis-service; the policy is always reviewed (reviewed_services). Built by itself and signed with the service
 #              key. A third party also needs
 #   reviewed_services: the hash of the policy and programs that were reviewed (README, "Apps with host services")
 #   upstream:  owner/name of the program a recipe builds, when it has no releases to pin by hand: its head on
 #              `upstream_ref` (a branch) is built by apps/recipes/<id>/prepare.sh
 #   notes:     why it is here / what is patched
 #
-# Apps must be free to install (Oculus has no payments). They may be open source or proprietary, but the packaging
+# Apps must be free to install (Orbylis has no payments). They may be open source or proprietary, but the packaging
 # recipe (manifest and the files it uses) must be public and under an open-source license. Apps whose binaries we may
 # not redistribute use extra-data. Open-source apps that elementary sells are shipped free (scripts/package-app.sh).
-# Apps that Oculus ships as RPMs (Files, Terminal, ...) are not listed.
+# Apps that Orbylis ships as RPMs (Files, Terminal, ...) are not listed.
 apps:
-  - {id: com.oculusdesktop.calculator, repo: oculus-desktop/oculus-calculator, manifest: com.oculusdesktop.calculator.yml, ref: main, default: true}
-  - {id: com.oculusdesktop.calendar,   repo: oculus-desktop/oculus-calendar,   manifest: com.oculusdesktop.calendar.yml,   ref: main, default: true, file_exec: true}
-  - {id: com.oculusdesktop.camera,     repo: oculus-desktop/oculus-camera,     manifest: com.oculusdesktop.camera.yml,     ref: main, default: true}
-  - {id: com.oculusdesktop.capnet-assist, repo: oculus-desktop/oculus-capnet-assist, manifest: com.oculusdesktop.capnet-assist.yml, ref: master, default: true}
-  # Originated as elementary Code (GTK 4 port of the 8.4.0 base), with developer integration; maintained by Oculus, never built from upstream.
-  # Tracks main: every merge to oculus-code main dispatches `app-updated` (its ci.yml) and rebuilds this app.
-  - {id: com.oculusdesktop.code,       repo: oculus-desktop/oculus-code, manifest: com.oculusdesktop.code.yml, ref: main, default: true,
-     notes: "Originated as elementary Code, maintained by Oculus (host git/terminal, LSP, project tasks); tracks main"}
-  # Oculus Mail: originated as elementary Mail, now on GTK 4 and Granite 9, with Ask carried in the repo. Replaces
+  - {id: org.orbylis.calculator, repo: orbylis/orbylis-calculator, manifest: org.orbylis.calculator.yml, ref: main, default: true}
+  - {id: org.orbylis.calendar,   repo: orbylis/orbylis-calendar,   manifest: org.orbylis.calendar.yml,   ref: main, default: true, file_exec: true}
+  - {id: org.orbylis.camera,     repo: orbylis/orbylis-camera,     manifest: org.orbylis.camera.yml,     ref: main, default: true}
+  - {id: org.orbylis.capnet-assist, repo: orbylis/orbylis-capnet-assist, manifest: org.orbylis.capnet-assist.yml, ref: master, default: true}
+  # Originated as elementary Code (GTK 4 port of the 8.4.0 base), with developer integration; maintained by Orbylis, never built from upstream.
+  # Tracks main: every merge to orbylis-code main dispatches `app-updated` (its ci.yml) and rebuilds this app.
+  - {id: org.orbylis.code,       repo: orbylis/orbylis-code, manifest: org.orbylis.code.yml, ref: main, default: true,
+     notes: "Originated as elementary Code, maintained by Orbylis (host git/terminal, LSP, project tasks); tracks main"}
+  # Orbylis Mail: originated as elementary Mail, now on GTK 4 and Granite 9, with Ask carried in the repo. Replaces
   # io.elementary.mail (apps/superseded.yml). Tracks main: a green merge dispatches `app-updated` and rebuilds it.
-  - {id: com.oculusdesktop.mail, repo: oculus-desktop/oculus-mail, manifest: com.oculusdesktop.mail.yml, ref: main, default: true, native: true,
-     notes: "Oculus Mail: from elementary Mail, on Granite 9 with Ask for the local model"}
-  - {id: com.oculusdesktop.maps,      repo: oculus-desktop/oculus-maps,       manifest: com.oculusdesktop.maps.yml,       ref: main, default: true}
-  - {id: com.oculusdesktop.music,      repo: oculus-desktop/oculus-music,      manifest: com.oculusdesktop.music.yml,      ref: main, default: true, file_exec: true}
-  - {id: com.oculusdesktop.screenshot, repo: oculus-desktop/oculus-screenshot, manifest: com.oculusdesktop.screenshot.yml, ref: main, default: true}
-  - {id: com.oculusdesktop.tasks,      repo: oculus-desktop/oculus-tasks,      manifest: com.oculusdesktop.tasks.json,     ref: main, default: true}
-  - {id: com.oculusdesktop.videos,     repo: oculus-desktop/oculus-videos,     manifest: com.oculusdesktop.videos.yml,     ref: main, default: true, file_exec: true}
-  # Archives, the archive tool: our own, over Fedora's 7zip, unar, brotli and lzop (apps/rpm-bundles/com.oculusdesktop.archives.*)
-  - {id: com.oculusdesktop.archives,   repo: oculus-desktop/oculus-archives, manifest: com.oculusdesktop.archives.yml, ref: main, default: true,
+  - {id: org.orbylis.mail, repo: orbylis/orbylis-mail, manifest: org.orbylis.mail.yml, ref: main, default: true, native: true,
+     notes: "Orbylis Mail: from elementary Mail, on Granite 9 with Ask for the local model"}
+  - {id: org.orbylis.maps,      repo: orbylis/orbylis-maps,       manifest: org.orbylis.maps.yml,       ref: main, default: true}
+  - {id: org.orbylis.music,      repo: orbylis/orbylis-music,      manifest: org.orbylis.music.yml,      ref: main, default: true, file_exec: true}
+  - {id: org.orbylis.screenshot, repo: orbylis/orbylis-screenshot, manifest: org.orbylis.screenshot.yml, ref: main, default: true}
+  - {id: org.orbylis.tasks,      repo: orbylis/orbylis-tasks,      manifest: org.orbylis.tasks.json,     ref: main, default: true}
+  - {id: org.orbylis.videos,     repo: orbylis/orbylis-videos,     manifest: org.orbylis.videos.yml,     ref: main, default: true, file_exec: true}
+  # Archives, the archive tool: our own, over Fedora's 7zip, unar, brotli and lzop (apps/rpm-bundles/org.orbylis.archives.*)
+  - {id: org.orbylis.archives,   repo: orbylis/orbylis-archives, manifest: org.orbylis.archives.yml, ref: main, default: true,
      native: true, rpm_bundle: true}
-  # Oculus Photos: originated as elementary Photos, now on GTK 4 and Granite 9 (docs ADR 0053). Tracks main.
-  - {id: com.oculusdesktop.photos,     repo: oculus-desktop/oculus-photos, manifest: com.oculusdesktop.photos.yml, ref: main, default: true,
-     native: true, file_exec: true, notes: "Oculus Photos: from elementary Photos, on GTK 4 and Granite 9"}
+  # Orbylis Photos: originated as elementary Photos, now on GTK 4 and Granite 9 (docs ADR 0053). Tracks main.
+  - {id: org.orbylis.photos,     repo: orbylis/orbylis-photos, manifest: org.orbylis.photos.yml, ref: main, default: true,
+     native: true, file_exec: true, notes: "Orbylis Photos: from elementary Photos, on GTK 4 and Granite 9"}
   # Fonts, the font manager: our own. Replaces elementary's build of GNOME Font Viewer.
-  - {id: com.oculusdesktop.fonts,      repo: oculus-desktop/oculus-fonts, manifest: com.oculusdesktop.fonts.yml, ref: main, default: true,
+  - {id: org.orbylis.fonts,      repo: orbylis/orbylis-fonts, manifest: org.orbylis.fonts.yml, ref: main, default: true,
      native: true}
-  # Strata, snapshots of the home folder: our own. Ships services the computer installs (oculus-app-services).
-  - {id: com.oculusdesktop.strata,     repo: oculus-desktop/oculus-strata, manifest: com.oculusdesktop.strata.yml, ref: main,
+  # Strata, snapshots of the home folder: our own. Ships services the computer installs (orbylis-app-services).
+  - {id: org.orbylis.strata,     repo: orbylis/orbylis-strata, manifest: org.orbylis.strata.yml, ref: main,
      native: true, host_service: true}
-  # Android apps (Waydroid): our own. Its setup service (oculus-app-services) installs the image extensions
-  # (android-images/) and switches the container the OS image provides (oculus-android), so it only works on Oculus.
-  - {id: com.oculusdesktop.Android,    repo: oculus-desktop/oculus-android, manifest: com.oculusdesktop.Android.yml, ref: main, default: false,
+  # Android apps (Waydroid): our own. Its setup service (orbylis-app-services) installs the image extensions
+  # (android-images/) and switches the container the OS image provides (orbylis-android), so it only works on Orbylis.
+  - {id: org.orbylis.Android,    repo: orbylis/orbylis-android, manifest: org.orbylis.Android.yml, ref: main, default: false,
      native: true, host_service: true}
-  # Mauborgne, two-factor passcodes (its Oculus edition, on Granite). Replaces the AppCenter build, which could not be
+  # Mauborgne, two-factor passcodes (its Orbylis edition, on Granite). Replaces the AppCenter build, which could not be
   # rebuilt. Asks the computer which app is calling and to confirm the person (app features, among them keeping a vault key; no programs of its own).
   # Pinned to a tag: move it, and review the policy again, for a new version.
-  - {id: io.github.jhaygood86.mauborgne, repo: jhaygood86/mauborgne, manifest: io.github.jhaygood86.mauborgne.oculus.yml,
-     ref: oculus-27.0-6, default: false, native: true, host_service: true, reviewed_services: 552839e83c3c48468d8e871be9248fdffd98d522763a680c8439e4632d127ec3}
+  - {id: io.github.jhaygood86.mauborgne, repo: jhaygood86/mauborgne, manifest: io.github.jhaygood86.mauborgne.orbylis.yml,
+     ref: orbylis-27.0-6, default: false, native: true, host_service: true, reviewed_services: 552839e83c3c48468d8e871be9248fdffd98d522763a680c8439e4632d127ec3}
   # Lookout, GitHub and Azure DevOps panel indicators. Its git, for checking out a repository, is Fedora's
   # (apps/rpm-bundles/io.github.jhaygood86.lookout.*).
   - {id: io.github.jhaygood86.lookout, repo: jhaygood86/lookout, manifest: io.github.jhaygood86.lookout.yml, ref: release,
      default: false, native: true, rpm_bundle: true, host_service: true, reviewed_services: 9bcd7cd147dc8d321dc211abe23fa7270792def5b5ef55a02458e29965cea10c}
   # Containers, a Podman manager: our own. Talks to the person's rootless Podman socket; not preinstalled until it has run on real hardware.
-  - {id: com.oculusdesktop.containers, repo: oculus-desktop/oculus-containers, manifest: com.oculusdesktop.containers.yml, ref: main,
+  - {id: org.orbylis.containers, repo: orbylis/orbylis-containers, manifest: org.orbylis.containers.yml, ref: main,
      default: false, native: true}
-  # Oculus Web: originated as GNOME Web (Epiphany), now on Granite 9 and the Oculus Platform, with elementary's patches, the
+  # Orbylis Web: originated as GNOME Web (Epiphany), now on Granite 9 and the Orbylis Platform, with elementary's patches, the
   # parental-control blocked page, activity history and the Ask pane carried in the repo. Replaces org.gnome.Epiphany
-  # (apps/superseded.yml). Tracks main: a merge dispatches `app-updated` (flatpak-dispatch.yml in oculus-web) and rebuilds it.
-  - {id: com.oculusdesktop.web, repo: oculus-desktop/oculus-web, manifest: com.oculusdesktop.web.yml, ref: main, default: true, native: true,
-     notes: "Oculus Web: from Epiphany, on Granite 9 with an Ask pane for the local model"}
+  # (apps/superseded.yml). Tracks main: a merge dispatches `app-updated` (flatpak-dispatch.yml in orbylis-web) and rebuilds it.
+  - {id: org.orbylis.web, repo: orbylis/orbylis-web, manifest: org.orbylis.web.yml, ref: main, default: true, native: true,
+     notes: "Orbylis Web: from Epiphany, on Granite 9 with an Ask pane for the local model"}
   # GNOME apps elementary preinstalls (elementary/default-settings flatpak/appcenter.preinstall)
   - {id: org.gnome.Papers,         repo: elementary/papers,     manifest: org.gnome.papers.json,        ref: main,    default: true, file_exec: true,
      notes: "document viewer; elementary's manifest has no releases, so it tracks main"}
   # Claude (desktop app + Code tab), taken from FlatPark's package. Proprietary: the app is Flatpak extra-data, downloaded
-  # from Anthropic on the user's machine (Oculus stores nothing). Downstream overlay + patch make commands run on the host
+  # from Anthropic on the user's machine (Orbylis stores nothing). Downstream overlay + patch make commands run on the host
   # (see apps/overlays/com.anthropic.ClaudeDesktop.yml). `path` limits rebuilds to commits in that registry directory.
   - {id: com.anthropic.ClaudeDesktop, repo: flatpark/flatpark,
      manifest: registry/com.anthropic.ClaudeDesktop/com.anthropic.ClaudeDesktop.yml, path: registry/com.anthropic.ClaudeDesktop,
@@ -91,87 +91,87 @@ apps:
      manifest: registry/com.google.AntigravityIDE/com.google.AntigravityIDE.yml, path: registry/com.google.AntigravityIDE,
      ref: main, default: false,
      notes: "proprietary extra-data; terminal and git run on the host via flatpak-spawn"}
-  # Oculus-native virtual machine manager (QEMU/KVM, Windows 11 appliance). QEMU, swtpm and virtiofsd run on the host
-  # through oculus-machines-run (os-image), so this Flatpak only works on Oculus.
-  - {id: com.oculusdesktop.machines, repo: oculus-desktop/oculus-machines, manifest: com.oculusdesktop.machines.yml, ref: main, default: false, native: true,
-     notes: "Oculus-native VM manager; host QEMU via flatpak-spawn --host; tracks main"}
+  # Orbylis-native virtual machine manager (QEMU/KVM, Windows 11 appliance). QEMU, swtpm and virtiofsd run on the host
+  # through orbylis-machines-run (os-image), so this Flatpak only works on Orbylis.
+  - {id: org.orbylis.machines, repo: orbylis/orbylis-machines, manifest: org.orbylis.machines.yml, ref: main, default: false, native: true,
+     notes: "Orbylis-native VM manager; host QEMU via flatpak-spawn --host; tracks main"}
   # Quill: native Granite word processor over the WordCraft (MIT OR Apache-2.0) Rust engine via a C-ABI shim.
   # Opens, edits, saves and exports documents. Early software, so not preinstalled. Tracks main: a merge dispatches
-  # `app-updated` (flatpak-dispatch.yml in oculus-quill) and rebuilds it; the engine builds offline from the repo's cargo-sources.json.
-  - {id: com.oculusdesktop.quill, repo: oculus-desktop/oculus-quill, manifest: com.oculusdesktop.quill.yml, ref: main, default: false, native: true,
-     notes: "Oculus-native word processor; Rust engine built with cargo from the rust-stable SDK extension"}
+  # `app-updated` (flatpak-dispatch.yml in orbylis-quill) and rebuilds it; the engine builds offline from the repo's cargo-sources.json.
+  - {id: org.orbylis.quill, repo: orbylis/orbylis-quill, manifest: org.orbylis.quill.yml, ref: main, default: false, native: true,
+     notes: "Orbylis-native word processor; Rust engine built with cargo from the rust-stable SDK extension"}
   # Cellmere: native Granite spreadsheet over the GridCraft (MIT OR Apache-2.0) Rust engine, with VBA macros from
   # tiny-vba. Opens and saves Excel files. Early software, so not preinstalled. Tracks main: a merge dispatches
-  # `app-updated` (flatpak-dispatch.yml in oculus-cellmere) and rebuilds it; the engine builds offline from the repo's cargo-sources.json.
-  - {id: com.oculusdesktop.cellmere, repo: oculus-desktop/oculus-cellmere, manifest: com.oculusdesktop.cellmere.yml, ref: main, default: false, native: true,
-     notes: "Oculus-native spreadsheet; Rust engine built with cargo from the rust-stable SDK extension"}
+  # `app-updated` (flatpak-dispatch.yml in orbylis-cellmere) and rebuilds it; the engine builds offline from the repo's cargo-sources.json.
+  - {id: org.orbylis.cellmere, repo: orbylis/orbylis-cellmere, manifest: org.orbylis.cellmere.yml, ref: main, default: false, native: true,
+     notes: "Orbylis-native spreadsheet; Rust engine built with cargo from the rust-stable SDK extension"}
   # Lectern: native Granite presentation app over the DeckCraft (MIT OR Apache-2.0) Rust engine via a C-ABI shim.
   # Opens, edits, saves and presents PowerPoint presentations. Early software, so not preinstalled. Tracks main: a merge
-  # dispatches `app-updated` (flatpak-dispatch.yml in oculus-lectern) and rebuilds it; the engine builds offline from the
+  # dispatches `app-updated` (flatpak-dispatch.yml in orbylis-lectern) and rebuilds it; the engine builds offline from the
   # repo's cargo-sources.json.
-  - {id: com.oculusdesktop.lectern, repo: oculus-desktop/oculus-lectern, manifest: com.oculusdesktop.lectern.yml, ref: main, default: false, native: true,
-     notes: "Oculus-native presentation app; Rust engine built with cargo from the rust-stable SDK extension"}
+  - {id: org.orbylis.lectern, repo: orbylis/orbylis-lectern, manifest: org.orbylis.lectern.yml, ref: main, default: false, native: true,
+     notes: "Orbylis-native presentation app; Rust engine built with cargo from the rust-stable SDK extension"}
   # Marquee: native Granite YouTube client that follows parental controls; yt-dlp and Deno are fetched by the app into
   # its own data, not shipped. Not preinstalled. Tracks main: a merge dispatches `app-updated` (flatpak-dispatch.yml in
-  # oculus-marquee).
-  - {id: com.oculusdesktop.Marquee, repo: oculus-desktop/oculus-marquee, manifest: com.oculusdesktop.Marquee.yml, ref: main, default: false, native: true,
-     notes: "Oculus-native YouTube client with parental controls; records watched videos in the activity history"}
+  # orbylis-marquee).
+  - {id: org.orbylis.Marquee, repo: orbylis/orbylis-marquee, manifest: org.orbylis.Marquee.yml, ref: main, default: false, native: true,
+     notes: "Orbylis-native YouTube client with parental controls; records watched videos in the activity history"}
   # AI creative apps (ADR 0039). They start only while AI is turned on (Settings, AI) and make everything with the model
   # service on this computer; each tracks main and rebuilds on a merge (flatpak-dispatch.yml in its repo). Not preinstalled.
-  - {id: com.oculusdesktop.Drift, repo: oculus-desktop/oculus-drift, manifest: com.oculusdesktop.Drift.yml, ref: main, default: false, native: true,
+  - {id: org.orbylis.Drift, repo: orbylis/orbylis-drift, manifest: org.orbylis.Drift.yml, ref: main, default: false, native: true,
      notes: "Drift: endless music in a mood you pick, made on this computer"}
-  - {id: com.oculusdesktop.Atelier, repo: oculus-desktop/oculus-atelier, manifest: com.oculusdesktop.Atelier.yml, ref: main, default: false, native: true,
+  - {id: org.orbylis.Atelier, repo: orbylis/orbylis-atelier, manifest: org.orbylis.Atelier.yml, ref: main, default: false, native: true,
      notes: "Atelier: pictures from a description, made on this computer"}
-  - {id: com.oculusdesktop.Cabinet, repo: oculus-desktop/oculus-cabinet, manifest: com.oculusdesktop.Cabinet.yml, ref: main, default: false, native: true,
+  - {id: org.orbylis.Cabinet, repo: orbylis/orbylis-cabinet, manifest: org.orbylis.Cabinet.yml, ref: main, default: false, native: true,
      notes: "Cabinet: small games, and an AI agent that makes new ones"}
-  # Lighting, the app for RGB lights; its service and settings page are in the image (oculus-lighting, docs/adr/0022).
-  - {id: com.oculusdesktop.Lighting, repo: oculus-desktop/oculus-lighting, manifest: com.oculusdesktop.Lighting.yml, ref: main, default: false, native: true,
+  # Lighting, the app for RGB lights; its service and settings page are in the image (orbylis-lighting, docs/adr/0022).
+  - {id: org.orbylis.Lighting, repo: orbylis/orbylis-lighting, manifest: org.orbylis.Lighting.yml, ref: main, default: false, native: true,
      notes: "colors and effects for keyboard and computer lights"}
-  # Steam (Valve), taken from Flathub's package and rebuilt on the Oculus runtime; tracks Flathub's stable branch
+  # Steam (Valve), taken from Flathub's package and rebuilt on the Orbylis runtime; tracks Flathub's stable branch
   # (see apps/overlays/com.valvesoftware.Steam.yml and docs/adr/0014). Valve's files are extra-data.
   - {id: com.valvesoftware.Steam, repo: flathub/com.valvesoftware.Steam, manifest: com.valvesoftware.Steam.yml,
      ref: master, default: false, rpm_bundle: true,
-     notes: "proprietary extra-data; 32-bit userspace from the Oculus i386 extension"}
+     notes: "proprietary extra-data; 32-bit userspace from the Orbylis i386 extension"}
   # WiVRn, the OpenXR streaming server for Meta Quest and other standalone headsets, from Flathub's package, server only
   # (see apps/overlays/io.github.wivrn.wivrn.yml and docs/adr/0046). Its protocol has to match the headset app's exactly.
   - {id: io.github.wivrn.wivrn, repo: flathub/io.github.wivrn.wivrn, manifest: io.github.wivrn.wivrn.yml,
      ref: master, default: false, host_service: true, service_overlay: true, reviewed_services: 13c8eb445a1cba7615891c4357fa2283b50501be50d860c3c8df90f9223443e1,
      notes: "VR streaming server; set up in System Settings > VR Headset"}
-  # Discord, taken from Flathub's package and rebuilt on the Oculus runtime; the user's machine downloads Discord itself
+  # Discord, taken from Flathub's package and rebuilt on the Orbylis runtime; the user's machine downloads Discord itself
   # (see apps/overlays/com.discordapp.Discord.yml and docs/adr/0019). Still the Electron client: Discord's Rust client has
   # no Linux release.
   - {id: com.discordapp.Discord, repo: flathub/com.discordapp.Discord, manifest: com.discordapp.Discord.yaml,
      ref: master, default: false,
      notes: "proprietary extra-data"}
-  # Lutris, taken from Flathub's package and rebuilt on the Oculus runtime with a tighter sandbox: no home folder, no
+  # Lutris, taken from Flathub's package and rebuilt on the Orbylis runtime with a tighter sandbox: no home folder, no
   # Flatpak portal; terminals and other Flatpak apps go through narrow bridge services (apps/overlays/net.lutris.Lutris.yml and
-  # docs/adr/0015). Wine, Java and Mono come from Oculus extensions. Not preinstalled.
+  # docs/adr/0015). Wine, Java and Mono come from Orbylis extensions. Not preinstalled.
   - {id: net.lutris.Lutris, repo: flathub/net.lutris.Lutris, manifest: net.lutris.Lutris.yml,
      ref: master, default: false, rpm_bundle: true,
-     notes: "game launcher; sandbox narrowed, 32-bit userspace and Wine/Java/Mono from Oculus extensions"}
+     notes: "game launcher; sandbox narrowed, 32-bit userspace and Wine/Java/Mono from Orbylis extensions"}
   # Sequeler (SQL client), otherwise built as an elementary-reviewed app pinned to a reviewed commit. Listed here so that libgda comes
   # from Fedora's packages (apps/rpm-bundles/io.github.ellie_commons.sequeler.*) instead of being built with PostgreSQL and MariaDB
   # from source, and so it can carry downstream patches (AWS SSM tunnels, apps/patches/io.github.ellie_commons.sequeler/).
   - {id: io.github.ellie_commons.sequeler, repo: ellie-commons/sequeler, manifest: io.github.ellie_commons.sequeler.yml,
      ref: release, default: false, rpm_bundle: true,
-     notes: "SQL client; libgda and its providers from Fedora's packages; AWS SSM tunnels through the Oculus tunnel bridge"}
-  # Flatpak Builder, for people writing apps (the developer guides on oculusdesktop.com). Our own recipe in this
+     notes: "SQL client; libgda and its providers from Fedora's packages; AWS SSM tunnels through the Orbylis tunnel bridge"}
+  # Flatpak Builder, for people writing apps (the developer guides on orbylis.org). Our own recipe in this
   # repository over Fedora's packages.
-  - {id: org.flatpak.Builder, repo: oculus-desktop/flatpak-remote, manifest: apps/recipes/org.flatpak.Builder/org.flatpak.Builder.yml,
+  - {id: org.flatpak.Builder, repo: orbylis/flatpak-remote, manifest: apps/recipes/org.flatpak.Builder/org.flatpak.Builder.yml,
      path: apps/recipes/org.flatpak.Builder, ref: main, default: false, native: true, rpm_bundle: true,
-     notes: "developer tool; Fedora packages on the Oculus SDK"}
+     notes: "developer tool; Fedora packages on the Orbylis SDK"}
   # Nexus Launcher, an unofficial launcher for Microsoft Store and PC Game Pass games: our own recipe in this repository,
   # building the launcher and its backend from source.
-  - {id: org.xodusgaming.nexus, repo: oculus-desktop/flatpak-remote, manifest: apps/recipes/org.xodusgaming.nexus/org.xodusgaming.nexus.yml,
+  - {id: org.xodusgaming.nexus, repo: orbylis/flatpak-remote, manifest: apps/recipes/org.xodusgaming.nexus/org.xodusgaming.nexus.yml,
      path: apps/recipes/org.xodusgaming.nexus, ref: main, default: false, native: true, rpm_bundle: true,
-     notes: "game launcher; built from source on the Oculus SDK"}
+     notes: "game launcher; built from source on the Orbylis SDK"}
   # openbnet, GloriousEggroll's Battle.net launcher (docs/adr/0033): our recipe, upstream's source. Upstream has no releases,
   # so every new commit on `upstream_ref` is built (the recipe's prepare.sh), as is every change to the recipe.
-  - {id: io.github.gloriouseggroll.openbnet, repo: oculus-desktop/flatpak-remote,
+  - {id: io.github.gloriouseggroll.openbnet, repo: orbylis/flatpak-remote,
      manifest: apps/recipes/io.github.gloriouseggroll.openbnet/io.github.gloriouseggroll.openbnet.yml,
      path: apps/recipes/io.github.gloriouseggroll.openbnet, ref: main, upstream: GloriousEggroll/openbnet, upstream_ref: main,
-     default: false, native: true, rpm_bundle: true, notes: "Battle.net launcher; built from source on the Oculus SDK"}
-  # Spotify, Slack and Google Chrome, taken from Flathub's packages and rebuilt on the Oculus runtime (docs/adr/0024). Each
+     default: false, native: true, rpm_bundle: true, notes: "Battle.net launcher; built from source on the Orbylis SDK"}
+  # Spotify, Slack and Google Chrome, taken from Flathub's packages and rebuilt on the Orbylis runtime (docs/adr/0024). Each
   # is rebuilt when Flathub's master moves; the user's machine downloads the program from its maker (extra data).
   - {id: com.spotify.Client, repo: flathub/com.spotify.Client, manifest: com.spotify.Client.json,
      ref: master, default: false, notes: "proprietary extra-data"}
@@ -179,27 +179,27 @@ apps:
      ref: master, default: false, notes: "proprietary extra-data"}
   - {id: com.google.Chrome, repo: flathub/com.google.Chrome, manifest: com.google.Chrome.yaml,
      ref: master, default: false, notes: "proprietary extra-data; warns supervised accounts, policy bound by flatpak run"}
-  # The Epic Games Launcher, taken from Flathub's package and rebuilt on the Oculus runtime (see
+  # The Epic Games Launcher, taken from Flathub's package and rebuilt on the Orbylis runtime (see
   # apps/overlays/com.epicgames.launcher.yml and docs/adr/0036). The user's machine downloads Epic's .deb; games run
   # through the shared umu and GE-Proton (docs/adr/0033).
   # Its Easy Anti-Cheat service (Fortnite) is an app service the overlay adds (docs/adr/0039-easy-anti-cheat.md).
   - {id: com.epicgames.launcher, repo: flathub/com.epicgames.launcher, manifest: com.epicgames.launcher.yml,
-     ref: master, default: false, host_service: true, service_overlay: true, reviewed_services: d179d784db300537a4d7c50663d2157e1e7278c6c06335f72b7978c606e98bc7, notes: "proprietary extra-data; x86_64 only; 32-bit userspace from the Oculus i386 extension"}
+     ref: master, default: false, host_service: true, service_overlay: true, reviewed_services: d179d784db300537a4d7c50663d2157e1e7278c6c06335f72b7978c606e98bc7, notes: "proprietary extra-data; x86_64 only; 32-bit userspace from the Orbylis i386 extension"}
   - {id: us.zoom.Zoom, repo: flathub/us.zoom.Zoom, manifest: us.zoom.Zoom.json,
      ref: master, default: false, notes: "proprietary extra-data; x86_64 only"}
-  # MongoDB Compass, taken from Flathub's package and rebuilt on the Oculus runtime (docs/adr/0024). Rebuilt when Flathub's
+  # MongoDB Compass, taken from Flathub's package and rebuilt on the Orbylis runtime (docs/adr/0024). Rebuilt when Flathub's
   # master moves. Not extra data: Flathub's build unpacks MongoDB's release tarball (SSPL-1.0, free to redistribute) into the image.
   - {id: com.mongodb.Compass, repo: flathub/com.mongodb.Compass, manifest: com.mongodb.Compass.json,
      ref: master, default: false, notes: "MongoDB GUI; the release tarball is built into the image; x86_64 only"}
-  # TigerVNC's viewer, taken from Flathub's package and rebuilt on the Oculus runtime (docs/adr/0024) with FLTK and PAM from
+  # TigerVNC's viewer, taken from Flathub's package and rebuilt on the Orbylis runtime (docs/adr/0024) with FLTK and PAM from
   # Fedora (apps/rpm-bundles/org.tigervnc.vncviewer.*). Rebuilt when Flathub's master moves or those packages change.
   - {id: org.tigervnc.vncviewer, repo: flathub/org.tigervnc.vncviewer, manifest: org.tigervnc.vncviewer.yml,
      ref: master, default: false, rpm_bundle: true, notes: "VNC viewer built from source; FLTK and PAM from Fedora"}
-  # Quadra (runs the macOS Roblox Player and Studio through Rosemary), taken from Flathub's package and rebuilt on the Oculus
+  # Quadra (runs the macOS Roblox Player and Studio through Rosemary), taken from Flathub's package and rebuilt on the Orbylis
   # runtime. Not preinstalled. The app downloads Rosemary and Roblox itself (see apps/overlays/org.quadrahq.Quadra.yml).
   - {id: org.quadrahq.Quadra, repo: flathub/org.quadrahq.Quadra, manifest: org.quadrahq.Quadra.yml,
      ref: master, default: false, notes: "Roblox launcher; discrete GPU by default"}
-  # VLC, taken from Flathub's package and rebuilt on the Oculus runtime (docs/adr/0024) with Qt 6 from our extension and
+  # VLC, taken from Flathub's package and rebuilt on the Orbylis runtime (docs/adr/0024) with Qt 6 from our extension and
   # Fedora's libraries (apps/rpm-bundles/org.videolan.VLC.*), without the patent-encumbered codecs. Not preinstalled.
   - {id: org.videolan.VLC, repo: flathub/org.videolan.VLC, manifest: org.videolan.VLC.yaml,
      ref: master, default: false, rpm_bundle: true, notes: "VLC built from source on Qt 6; libraries from Fedora"}

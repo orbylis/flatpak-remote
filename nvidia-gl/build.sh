@@ -5,12 +5,12 @@
 # Flatpak mounts GL extensions whose name ends in the host's active driver ("nvidia-620-70-10" for kernel module 620.70.10)
 # into the sandbox, but only when its version matches the host's driver exactly. The runtime's extension point
 # [Extension org.fedoraproject.Platform.GL] (versions=f<N>, subdirectories=true, download-if=active-gl-driver) then installs
-# it automatically on NVIDIA machines. Fedora ships no such extension, so the Oculus remote publishes one per driver version.
+# it automatically on NVIDIA machines. Fedora ships no such extension, so the Orbylis remote publishes one per driver version.
 #
 # Runs in a Fedora container (fedora:$FEDORA_RELEASE) with dnf, cpio, rpm, binutils and python3:
 #   build.sh <driver-version> <out-dir.oci> [<out-32bit-dir.oci>]
 # With a third argument it also builds org.fedoraproject.Platform.GL32.nvidia-<version>, the 32-bit libraries, which
-# 32-bit apps (Steam) mount beside Oculus's i386 extension. It holds libraries only: the 64-bit extension's loader
+# 32-bit apps (Steam) mount beside Orbylis's i386 extension. It holds libraries only: the 64-bit extension's loader
 # manifests name bare sonames, so they serve 32-bit processes too, and a second copy could list the GPU twice.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)

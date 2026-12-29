@@ -57,10 +57,10 @@ def build_app(app, work, out, env, deadline, runner=run, clock=time.monotonic):
     source = app.get("git") or app["repo"]
     if step([str(ROOT / "scripts" / "prepare-app.sh"), app["id"], source, app["manifest"], app["sha"], str(src)]) == SKIPPED:
         return False
-    manifest = src / (src / ".oculus-manifest-path").read_text().strip()
+    manifest = src / (src / ".orbylis-manifest-path").read_text().strip()
     # --keep-build-dirs: Meson's records stay for app-deps.py
     step(["xvfb-run", "--auto-servernum", "flatpak-builder", f"--repo={work / 'repo'}", "--disable-rofiles-fuse",
-          "--install-deps-from=oculus", "--force-clean", "--keep-build-dirs", "--default-branch=stable", "--arch=x86_64",
+          "--install-deps-from=orbylis", "--force-clean", "--keep-build-dirs", "--default-branch=stable", "--arch=x86_64",
           f"--state-dir={work / 'state'}", str(work / "build"), str(manifest)])
     package = [str(ROOT / "scripts" / "package-app.sh"), str(work / "repo"), app["id"], str(out / f"{app['id']}.oci"),
                str(work / "state")]

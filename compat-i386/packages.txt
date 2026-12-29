@@ -1,4 +1,4 @@
-# Fedora i686 packages that make up com.oculusdesktop.Platform.Compat.i386 (their i686 dependencies are added by
+# Fedora i686 packages that make up org.orbylis.Platform.Compat.i386 (their i686 dependencies are added by
 # scripts/resolve-rpm-bundle.py): the 32-bit counterpart of freedesktop's Compat.i386 plus its Mesa GL32.
 
 # C library

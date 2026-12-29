@@ -1,7 +1,7 @@
 #!/bin/bash
 # Checks on the built Chrome, run by package-app.sh with the checked-out app (files/, metadata).
 #  - the launcher chrome.sh ends with is there, and runs Chrome through zypak
-#  - chrome.sh still reads policy where `flatpak run` binds it (packages/specs/oculus-flatpak), and goes on when it can't
+#  - chrome.sh still reads policy where `flatpak run` binds it (packages/specs/orbylis-flatpak), and goes on when it can't
 #    link this computer's policies into the read-only bind
 set -euo pipefail
 app=${1:?usage: com.google.Chrome.sh <checked-out app>}

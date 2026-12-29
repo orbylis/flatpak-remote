@@ -26,8 +26,8 @@ jobs:
     environment:
       name: github-pages
     env:
-      # Set when the Oculus GitHub App secrets are available to this repository
-      CAN_NOTIFY: ${{ secrets.OCULUS_APP_ID != '' }}
+      # Set when the Orbylis GitHub App secrets are available to this repository
+      CAN_NOTIFY: ${{ secrets.ORBYLIS_APP_ID != '' }}
     steps:
       # main as it is now, not the commit that started the run: the jobs before this one commit state and signatures
       - uses: actions/checkout@v4
@@ -52,13 +52,13 @@ jobs:
         continue-on-error: true
         uses: actions/create-github-app-token@v1
         with:
-          app-id: ${{ secrets.OCULUS_APP_ID }}
-          private-key: ${{ secrets.OCULUS_APP_PRIVATE_KEY }}
-          owner: oculus-desktop
+          app-id: ${{ secrets.ORBYLIS_APP_ID }}
+          private-key: ${{ secrets.ORBYLIS_APP_PRIVATE_KEY }}
+          owner: orbylis
           repositories: website
       - name: Tell the website the catalog changed
         if: steps.app.outcome == 'success'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-        run: gh api repos/oculus-desktop/website/dispatches -f event_type=catalog-updated
+        run: gh api repos/orbylis/website/dispatches -f event_type=catalog-updated

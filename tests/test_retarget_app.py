@@ -69,7 +69,7 @@ class RetargetAppTest(unittest.TestCase):
         config = json.loads(bl.blob_path(tmp / "out", manifest["config"]["digest"]).read_text())
         return base_layer, manifest, config["config"]["Labels"]
 
-    def test_app_runs_on_the_oculus_runtime_and_fedoras_layer_is_untouched(self):
+    def test_app_runs_on_the_orbylis_runtime_and_fedoras_layer_is_untouched(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = pathlib.Path(tmp)
             base_layer, manifest, labels = self.retarget(tmp)
@@ -77,8 +77,8 @@ class RetargetAppTest(unittest.TestCase):
             self.assertEqual(len(manifest["layers"]), 2)
             meta = labels["org.flatpak.metadata"]
             self.assertIn("name=org.mozilla.firefox", meta)
-            self.assertIn("runtime=com.oculusdesktop.Platform/x86_64/27.0", meta)
-            self.assertIn("sdk=com.oculusdesktop.Sdk/x86_64/27.0", meta)
+            self.assertIn("runtime=org.orbylis.Platform/x86_64/27.0", meta)
+            self.assertIn("sdk=org.orbylis.Sdk/x86_64/27.0", meta)
             self.assertIn("shared=ipc;network;", meta)                       # permissions are Fedora's
             self.assertIn("[Extension org.mozilla.firefox.Locale]", meta)
             self.assertEqual(labels["org.flatpak.ref"], "app/org.mozilla.firefox/x86_64/stable")
@@ -107,11 +107,11 @@ class RetargetAppTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             _, _, labels = self.retarget(pathlib.Path(tmp))
             values = ET.fromstring(labels["org.freedesktop.appstream.appdata"]).findall(
-                ".//custom/value[@key='com.oculusdesktop.bypasses-parental-controls']")
+                ".//custom/value[@key='org.orbylis.bypasses-parental-controls']")
             self.assertEqual([v.text for v in values], ["web"])
             bundle = ET.fromstring(labels["org.freedesktop.appstream.appdata"]).find(".//bundle")
-            self.assertEqual(bundle.get("runtime"), "com.oculusdesktop.Platform/x86_64/27.0")
-            self.assertEqual(bundle.get("sdk"), "com.oculusdesktop.Sdk/x86_64/27.0")
+            self.assertEqual(bundle.get("runtime"), "org.orbylis.Platform/x86_64/27.0")
+            self.assertEqual(bundle.get("sdk"), "org.orbylis.Sdk/x86_64/27.0")
             again = ra.mark_appdata(labels["org.freedesktop.appstream.appdata"])
             self.assertEqual(again.count("bypasses-parental-controls"), 1)
 
@@ -125,8 +125,8 @@ class RetargetAppTest(unittest.TestCase):
                 appdata = labels["org.freedesktop.appstream.appdata"]
                 self.assertNotIn("bypasses-parental-controls", appdata)
                 self.assertNotIn("<custom", appdata)
-                self.assertIn('runtime="com.oculusdesktop.Platform/x86_64/27.0"', appdata)
-                self.assertIn("runtime=com.oculusdesktop.Platform/x86_64/27.0", labels["org.flatpak.metadata"])
+                self.assertIn('runtime="org.orbylis.Platform/x86_64/27.0"', appdata)
+                self.assertIn("runtime=org.orbylis.Platform/x86_64/27.0", labels["org.flatpak.metadata"])
 
     def test_a_translation_extension_is_copied_unchanged(self):
         locale = "[Runtime]\nname=org.libreoffice.LibreOffice.Locale\nruntime=org.fedoraproject.Platform/x86_64/f45\n"
@@ -148,7 +148,7 @@ class RetargetAppTest(unittest.TestCase):
     def test_every_listed_app_is_accounted_for_and_browsers_have_a_flatpak_policy_entry(self):
         listed = [line.split()[1] for line in (ROOT / "apps" / "fedora-apps.txt").read_text().splitlines()
                   if line.strip() and not line.startswith("#")]
-        patch = (ROOT.parent / "packages" / "specs" / "oculus-flatpak" / "oculus-flatpak-browser-policy.patch").read_text()
+        patch = (ROOT.parent / "packages" / "specs" / "orbylis-flatpak" / "orbylis-flatpak-browser-policy.patch").read_text()
         for app_id in ra.PLACEHOLDERS:
             self.assertIn(f'"{app_id}"', patch)
         self.assertEqual(sorted(listed), sorted([*ra.PLACEHOLDERS, *ra.NO_POLICY, *ra.EXTENSIONS]))

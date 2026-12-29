@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build com.oculusdesktop.Platform.Compat.i386, the 32-bit userspace for Oculus apps, from Fedora's i686 RPMs.
+# Build org.orbylis.Platform.Compat.i386, the 32-bit userspace for Orbylis apps, from Fedora's i686 RPMs.
 #
 # It is mounted at /app/lib/i386-linux-gnu by apps that declare it (as freedesktop's Compat.i386 is); the runtime's
 # /usr/lib links (runtime/i386-links.txt) lead there. So the tree is Fedora's /usr/lib, plus the Vulkan manifests.
@@ -67,5 +67,5 @@ python3 "$root/scripts/check-elf-deps.py" --elf32 "$tree"
 
 find "$tree" -name '*.so*' -printf '%f\n' | LC_ALL=C sort -u > "$out.sonames"
 
-python3 "$root/nvidia-gl/make-extension.py" "$tree" com.oculusdesktop.Platform.Compat.i386 "$OS_VERSION" "$out"
-echo "built com.oculusdesktop.Platform.Compat.i386 ($(du -sh "$tree" | cut -f1) installed)"
+python3 "$root/nvidia-gl/make-extension.py" "$tree" org.orbylis.Platform.Compat.i386 "$OS_VERSION" "$out"
+echo "built org.orbylis.Platform.Compat.i386 ($(du -sh "$tree" | cut -f1) installed)"

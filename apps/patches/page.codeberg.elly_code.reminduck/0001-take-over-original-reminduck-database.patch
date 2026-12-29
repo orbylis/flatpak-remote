@@ -6,7 +6,7 @@ index c35bc31..7bc08b6 100644
          db.exec (query);
      }
  
-+    // Oculus: com.github.matfantinel.reminduck was renamed to this app and Flatpak moves its data folder here, but it
++    // Orbylis: com.github.matfantinel.reminduck was renamed to this app and Flatpak moves its data folder here, but it
 +    // kept the database deeper down. Take that one over, unless this app already has reminders of its own.
 +    private void migrate_original_database () {
 +        var old_file = File.new_for_path (

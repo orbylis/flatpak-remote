@@ -1,6 +1,6 @@
 #!/bin/bash
 # Point the recipe at one upstream commit: write it into the manifest, vendor that commit's crates and name it in the
-# metainfo so Oculus Software sees an update. Run by scripts/prepare-app.sh, from this repository, never from upstream's.
+# metainfo so Orbylis Software sees an update. Run by scripts/prepare-app.sh, from this repository, never from upstream's.
 #   UPSTREAM_COMMIT=<sha> prepare.sh <checkout of flatpak-remote to edit>
 set -euo pipefail
 id=io.github.gloriouseggroll.openbnet

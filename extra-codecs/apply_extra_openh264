@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs when Flatpak installs com.oculusdesktop.Platform.openh264.i386, with Cisco's download (the extra data) in the
+# Runs when Flatpak installs org.orbylis.Platform.openh264.i386, with Cisco's download (the extra data) in the
 # current directory, the extension's files/extra/ (the image links files/lib there).
 set -e
 mkdir -p lib

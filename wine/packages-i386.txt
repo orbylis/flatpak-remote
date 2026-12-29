@@ -1,4 +1,4 @@
-# The 32-bit half of com.oculusdesktop.Platform.Wine (i686). Resolved minus what Compat.i386 holds.
+# The 32-bit half of org.orbylis.Platform.Wine (i686). Resolved minus what Compat.i386 holds.
 wine-core
 wine-cms
 wine-ldap

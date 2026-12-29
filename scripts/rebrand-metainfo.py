@@ -1,32 +1,32 @@
 #!/usr/bin/env python3
-"""Rebrand the AppStream metadata of an elementary app that Oculus Desktop rebuilds.
+"""Rebrand the AppStream metadata of an elementary app that Orbylis Desktop rebuilds.
 
 usage: rebrand-metainfo.py <source-dir>
 
 Rewrites every *.metainfo.xml(.in) / *.appdata.xml(.in) below <source-dir>/data (or the whole tree when there is no
-data/ directory): the developer is the Oculus Desktop Project, links point at oculusdesktop.com and the central issue
+data/ directory): the developer is the Orbylis Desktop Project, links point at orbylis.org and the central issue
 tracker, donation/translate links and elementary issue links are dropped, and one "Based on upstream work" credit is
-kept. Screenshots hosted by elementary show elementary OS, so they are dropped until Oculus ones exist. Idempotent.
+kept. Screenshots hosted by elementary show elementary OS, so they are dropped until Orbylis ones exist. Idempotent.
 """
 import os
 import re
 import sys
 
 CREDIT = "<p>Based on upstream work by elementary, Inc.</p>"
-TRACKER = "https://github.com/oculus-desktop/os-image/issues"
+TRACKER = "https://github.com/orbylis/issues/issues"
 
 
 def transform(text):
     t = text
     t = re.sub(r'^[ \t]*<url type="(donation|translate)">[^<]*</url>\n', '', t, flags=re.M)
     t = re.sub(r'^[ \t]*<update_contact>[^<]*elementary[^<]*</update_contact>\n', '', t, flags=re.M)
-    t = re.sub(r'(<url type="homepage">)[^<]*elementary[^<]*(</url>)', r'\1https://oculusdesktop.com/\2', t)
-    t = re.sub(r'(<url type="help">)[^<]*elementary[^<]*(</url>)', r'\1https://oculusdesktop.com/help\2', t)
+    t = re.sub(r'(<url type="homepage">)[^<]*elementary[^<]*(</url>)', r'\1https://orbylis.org/\2', t)
+    t = re.sub(r'(<url type="help">)[^<]*elementary[^<]*(</url>)', r'\1https://orbylis.org/help\2', t)
     t = re.sub(r'(<url type="bugtracker">)[^<]*(</url>)', rf'\1{TRACKER}\2', t)
     t = re.sub(r'<issue url="[^"]*elementary[^"]*">', '<issue>', t)
-    t = t.replace('<developer id="org.elementaryos">', '<developer id="com.oculusdesktop">')
-    t = t.replace('<name>elementary, Inc.</name>', '<name>Oculus Desktop Project</name>')
-    t = t.replace('<project_group>elementary</project_group>', '<project_group>Oculus Desktop</project_group>')
+    t = t.replace('<developer id="org.elementaryos">', '<developer id="org.orbylis">')
+    t = t.replace('<name>elementary, Inc.</name>', '<name>Orbylis Desktop Project</name>')
+    t = t.replace('<project_group>elementary</project_group>', '<project_group>Orbylis Desktop</project_group>')
     # Screenshots show elementary OS: drop them (the whole block when none is left)
     t = re.sub(r'\n[ \t]*<screenshot(?:\s[^>]*)?>(?:(?!</screenshot>).)*?https://[^<]*elementary[^<]*(?:(?!</screenshot>).)*?</screenshot>',
                '', t, flags=re.S)

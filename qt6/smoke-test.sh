@@ -31,7 +31,7 @@ int main(int argc, char **argv) {
     QApplication app(argc, argv);
     QPushButton button(QStringLiteral("hello"));
     button.show();
-    return QApplication::style()->name() == QStringLiteral("oculus") && !button.grab().isNull() ? 0 : 1;
+    return QApplication::style()->name() == QStringLiteral("orbylis") && !button.grab().isNull() ? 0 : 1;
 }
 CPP
 cat > main.cpp <<CPP
@@ -47,6 +47,6 @@ CMAKE_PREFIX_PATH=/usr/lib/sdk/qt6 LD_LIBRARY_PATH=/usr/lib/sdk/qt6/lib64 cmake 
 LD_LIBRARY_PATH=/usr/lib/sdk/qt6/lib64 cmake --build build >/dev/null
 rm -rf /usr/lib/sdk/qt6
 LD_LIBRARY_PATH=/app/extensions/qt6/lib64 QT_PLUGIN_PATH=/app/extensions/qt6/lib64/qt6/plugins QT_QPA_PLATFORM=offscreen ./build/smoke
-LD_LIBRARY_PATH=/app/extensions/qt6/lib64 QT_PLUGIN_PATH=/app/extensions/qt6/lib64/qt6/plugins QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME=oculus ./build/themed
+LD_LIBRARY_PATH=/app/extensions/qt6/lib64 QT_PLUGIN_PATH=/app/extensions/qt6/lib64/qt6/plugins QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME=orbylis ./build/themed
 echo SMOKE TEST PASSED
 '

@@ -8,4 +8,4 @@ id=$2
 shift 2
 [ "${1:-}" != --skip-integrity-check ] || shift
 [ $# -eq 1 ] || { echo "$0: unknown arguments: $*" >&2; exit 2; }
-exec python3 /app/libexec/oculus-set-desktop-name.py "$1" "${id%.desktop}.desktop"
+exec python3 /app/libexec/orbylis-set-desktop-name.py "$1" "${id%.desktop}.desktop"

@@ -1,4 +1,4 @@
-# Fedora packages that make up com.oculusdesktop.Platform.Vlc (x86_64). Their dependencies are added by scripts/resolve-rpm-bundle.py,
+# Fedora packages that make up org.orbylis.Platform.Vlc (x86_64). Their dependencies are added by scripts/resolve-rpm-bundle.py,
 # minus what the Platform already holds.
 
 # libvlc and libvlccore. Not vlc (the player): game launchers use the library.

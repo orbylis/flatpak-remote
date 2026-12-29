@@ -4,8 +4,8 @@ index 97fb623b..f01d6462 100755
 +++ b/registry/com.anthropic.ClaudeDesktop/claude-desktop-wrapper
 @@ -29,2 +29,6 @@ fi
  
-+# Oculus: run the Code tab's shell, terminal and git on the host instead of in this sandbox. Prints nothing (so the
-+# app keeps its own sandboxed shell) when the portal permission is missing or OCULUS_CLAUDE_SANDBOXED=1.
-+eval "$(/app/libexec/oculus-host-exec setup)"
++# Orbylis: run the Code tab's shell, terminal and git on the host instead of in this sandbox. Prints nothing (so the
++# app keeps its own sandboxed shell) when the portal permission is missing or ORBYLIS_CLAUDE_SANDBOXED=1.
++eval "$(/app/libexec/orbylis-host-exec setup)"
 +
  cd /app/extra/claude-desktop

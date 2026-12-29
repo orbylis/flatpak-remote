@@ -28,7 +28,7 @@ class DeltaDocumentsTest(unittest.TestCase):
 
     def test_earlier_images_are_kept_newest_first(self):
         published = {"annotations": {"io.github.containers.delta.target": "v4",
-                                     "com.oculusdesktop.delta.sources": "v3,v2,v1"}}
+                                     "org.orbylis.delta.sources": "v3,v2,v1"}}
         self.assertEqual(publish_deltas.source_digests("v5", ["v4"], published), ["v4", "v3", "v2", "v1"])
         self.assertEqual(publish_deltas.source_digests("v6", ["v5"], published), ["v5", "v4", "v3", "v2"])
 

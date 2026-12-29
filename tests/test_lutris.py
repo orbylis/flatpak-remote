@@ -1,4 +1,4 @@
-"""Lutris on the Oculus remote (docs/adr/0015): the retargeted manifest keeps the narrowed sandbox, the shims talk to the
+"""Lutris on the Orbylis remote (docs/adr/0015): the retargeted manifest keeps the narrowed sandbox, the shims talk to the
 bridges, and Flathub changing its permissions cannot widen the app unnoticed."""
 import copy
 import json
@@ -21,7 +21,7 @@ PYTHON_FROM_FEDORA = ("python-evdev", "python-yaml", "python-magic", "python-lxm
                       "python-setproctitle", "python-protobuf", "soupsieve", "beautifulsoup4", "python-moddb", "python-requests",
                       "python-six", "python-xlib", "python-ninja", "python-meson", "python-flit-core", "maturin", "python-dbus")
 OVERLAY = ROOT / "apps" / "overlays" / f"{APP}.yml"
-SHIM = ROOT / "apps" / "overlays" / APP / "oculus-bridge-shim"
+SHIM = ROOT / "apps" / "overlays" / APP / "orbylis-bridge-shim"
 PATCHES = sorted((ROOT / "apps" / "patches" / APP / "lutris").glob("*.patch"))
 contract_check = load("check_contract", "check-contract.py")
 resolve = load("resolve_rpm_bundle", "resolve-rpm-bundle.py")
@@ -33,7 +33,7 @@ FILESYSTEMS = {
     "xdg-run/gamescope-0:ro", "~/.config/MangoHud:ro", "~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps:ro",
     "xdg-run/app/com.discordapp.Discord:create", "xdg-run/app/com.discordapp.DiscordCanary:create",
 }
-BRIDGES = {"com.oculusdesktop.terminal.Launcher", "com.oculusdesktop.AppBridge"}
+BRIDGES = {"org.orbylis.terminal.Launcher", "org.orbylis.AppBridge"}
 TALK_NAMES = BRIDGES | {"org.gnome.Mutter.DisplayConfig", "org.kde.StatusNotifierWatcher"}
 
 
@@ -108,7 +108,7 @@ class SandboxTest(unittest.TestCase):
     def test_only_the_two_bridge_names(self):
         names = set(finish_args(self.manifest, "--talk-name="))
         self.assertEqual(names, TALK_NAMES)
-        self.assertEqual({n for n in names if n.startswith("com.oculusdesktop.")}, BRIDGES)
+        self.assertEqual({n for n in names if n.startswith("org.orbylis.")}, BRIDGES)
 
     def test_no_app_owns_a_bus_name_it_could_hijack(self):
         self.assertFalse(finish_args(self.manifest, "--own-name="))
@@ -120,47 +120,47 @@ class RetargetTest(unittest.TestCase):
         self.manifest = retargeted()
         self.names = {m["name"] for m in retarget.walk_modules(self.manifest["modules"])}
 
-    def test_oculus_runtime_and_a_command_that_loads_the_audit_library(self):
-        self.assertEqual((self.manifest["runtime"], self.manifest["sdk"]), ("com.oculusdesktop.Platform", "com.oculusdesktop.Sdk"))
+    def test_orbylis_runtime_and_a_command_that_loads_the_audit_library(self):
+        self.assertEqual((self.manifest["runtime"], self.manifest["sdk"]), ("org.orbylis.Platform", "org.orbylis.Sdk"))
         self.assertNotIn("base", self.manifest)
         self.assertNotIn("inherit-extensions", self.manifest)
-        self.assertEqual(self.manifest["command"], "oculus-lutris")
+        self.assertEqual(self.manifest["command"], "orbylis-lutris")
         self.assertFalse([a for a in self.manifest["finish-args"] if "LD_AUDIT" in a])
 
     def test_extensions(self):
         ext = self.manifest["add-extensions"]
-        for name in ("com.oculusdesktop.Platform.Compat.i386", "org.fedoraproject.Platform.GL32",
-                     "com.oculusdesktop.Platform.openh264.i386", "com.oculusdesktop.Platform.Codecs.ExtraCodecs.i386",
-                     "com.oculusdesktop.Platform.Wine", "com.oculusdesktop.Platform.Jre8", "com.oculusdesktop.Platform.Jre17",
-                     "com.oculusdesktop.Platform.Jre21", "com.oculusdesktop.Platform.Jre25"):
+        for name in ("org.orbylis.Platform.Compat.i386", "org.fedoraproject.Platform.GL32",
+                     "org.orbylis.Platform.openh264.i386", "org.orbylis.Platform.Codecs.ExtraCodecs.i386",
+                     "org.orbylis.Platform.Wine", "org.orbylis.Platform.Jre8", "org.orbylis.Platform.Jre17",
+                     "org.orbylis.Platform.Jre21", "org.orbylis.Platform.Jre25"):
             self.assertIn(name, ext)
         self.assertEqual([n for n in ext if n.startswith("org.freedesktop.") or n.startswith("org.gtk.")], [])
-        self.assertEqual(ext["com.oculusdesktop.Platform.Wine"]["version"], "27.0")
+        self.assertEqual(ext["org.orbylis.Platform.Wine"]["version"], "27.0")
 
     def test_proton_and_umu_are_the_shared_extensions(self):
         ext = self.manifest["add-extensions"]
-        self.assertEqual(ext["com.oculusdesktop.Gaming.Proton-GE"]["directory"], "share/proton-ge")
-        self.assertEqual(ext["com.oculusdesktop.Gaming.Umu"]["directory"], "share/umu")
+        self.assertEqual(ext["org.orbylis.Gaming.Proton-GE"]["directory"], "share/proton-ge")
+        self.assertEqual(ext["org.orbylis.Gaming.Umu"]["directory"], "share/umu")
         commands = " ".join(self.manifest["cleanup-commands"])
         for directory in ("/app/share/proton-ge", "/app/share/umu"):
             self.assertIn(directory, commands)
         # Games start in a container that has /app elsewhere: the tool they are given is in the app's own data
-        launcher = (ROOT / "apps/overlays/net.lutris.Lutris/oculus-lutris").read_text()
-        self.assertIn('oculus-tool "$tools/GE-Proton"', launcher)
+        launcher = (ROOT / "apps/overlays/net.lutris.Lutris/orbylis-lutris").read_text()
+        self.assertIn('orbylis-tool "$tools/GE-Proton"', launcher)
 
     def test_extension_mount_points_are_made_after_cleanup(self):
         """cleanup removes empty directories, and /app is read-only when the app runs"""
         commands = " ".join(self.manifest["cleanup-commands"])
-        mounts = {"com.oculusdesktop.Platform.Wine": "extensions/wine", "com.oculusdesktop.Platform.Mono": "extensions/mono",
-                  "com.oculusdesktop.Platform.Vlc": "extensions/vlc", "com.oculusdesktop.Platform.Gtk2": "extensions/gtk2",
-                  **{f"com.oculusdesktop.Platform.Jre{n}": f"extensions/java/lib/jvm/temurin-{n}" for n in (8, 17, 21, 25)}}
+        mounts = {"org.orbylis.Platform.Wine": "extensions/wine", "org.orbylis.Platform.Mono": "extensions/mono",
+                  "org.orbylis.Platform.Vlc": "extensions/vlc", "org.orbylis.Platform.Gtk2": "extensions/gtk2",
+                  **{f"org.orbylis.Platform.Jre{n}": f"extensions/java/lib/jvm/temurin-{n}" for n in (8, 17, 21, 25)}}
         for ext, directory in mounts.items():
             self.assertEqual(self.manifest["add-extensions"][ext]["directory"], directory)
         for directory in mounts.values():
             self.assertIn(f"/app/{directory}", commands)
         # Their libraries are found through the extension (add-ld-path), not an LD_LIBRARY_PATH
         for ext in ("Mono", "Vlc", "Gtk2"):
-            self.assertEqual(self.manifest["add-extensions"][f"com.oculusdesktop.Platform.{ext}"]["add-ld-path"], "lib64")
+            self.assertEqual(self.manifest["add-extensions"][f"org.orbylis.Platform.{ext}"]["add-ld-path"], "lib64")
 
     def test_environment_finds_the_extensions(self):
         env = dict(a.split("=", 1) for a in finish_args(self.manifest, "--env="))
@@ -208,7 +208,7 @@ class RetargetTest(unittest.TestCase):
 
     def test_libbz2_keeps_its_old_name(self):
         """Programs built against Flathub's bzip2 ask for libbz2.so.1.0; the Platform has libbz2.so.1"""
-        commands = " ".join(next(m for m in self.manifest["modules"] if m["name"] == "oculus-integration")["build-commands"])
+        commands = " ".join(next(m for m in self.manifest["modules"] if m["name"] == "orbylis-integration")["build-commands"])
         self.assertIn("/app/lib/libbz2.so.1.0", commands)
 
     def test_the_tools_that_replace_removed_modules_are_in_the_rpm_bundle(self):
@@ -324,11 +324,11 @@ FAKE_SERVICE = textwrap.dedent('''
 
     LOG = os.environ["FAKE_LOG"]
     XML = """<node>
-      <interface name="com.oculusdesktop.terminal.Launcher">
+      <interface name="org.orbylis.terminal.Launcher">
         <method name="RunInApp"><arg type="as" name="argv" direction="in"/><arg type="u" name="handle" direction="out"/></method>
         <signal name="Exited"><arg type="u"/><arg type="i"/></signal>
       </interface>
-      <interface name="com.oculusdesktop.AppBridge">
+      <interface name="org.orbylis.AppBridge">
         <method name="ListApps"><arg type="a(sssss)" direction="out"/></method>
         <method name="Run"><arg type="s" direction="in"/><arg type="a{sv}" direction="in"/><arg type="as" direction="in"/>
           <arg type="u" direction="out"/></method>
@@ -336,8 +336,8 @@ FAKE_SERVICE = textwrap.dedent('''
         <method name="Install"><arg type="s" direction="in"/></method>
         <signal name="Exited"><arg type="u"/><arg type="i"/></signal>
       </interface></node>"""
-    TERMINAL = ("com.oculusdesktop.terminal.Launcher", "/com/oculusdesktop/terminal/Launcher")
-    BRIDGE = ("com.oculusdesktop.AppBridge", "/com/oculusdesktop/AppBridge")
+    TERMINAL = ("org.orbylis.terminal.Launcher", "/org/orbylis/terminal/Launcher")
+    BRIDGE = ("org.orbylis.AppBridge", "/org/orbylis/AppBridge")
     nodes = Gio.DBusNodeInfo.new_for_xml(XML)
     state = {"handle": 0}
 
@@ -394,18 +394,18 @@ DRIVER = textwrap.dedent('''
             os.symlink(shim, link)
         return subprocess.run([sys.executable, link, *args], capture_output=True, text=True, env=env)
     out = {}
-    out["list"] = run("oculus-flatpak", "list", "--columns=name,application,version,branch,arch,origin,installation").stdout
-    out["run"] = run("oculus-flatpak", "run", "--arch=x86_64", "--branch=stable", "--filesystem=/tmp:rw", "org.example.Game", "--fullscreen", "a b").returncode
-    out["run-status"] = run("oculus-flatpak", "run", "org.example.Fails").returncode
-    out["command"] = run("oculus-flatpak", "run", "--command=sh", "org.example.Game").returncode
-    out["uninstall"] = run("oculus-flatpak", "uninstall", "org.example.Game").returncode
-    out["install"] = run("oculus-flatpak", "install", "--user", "flathub", "org.example.Game").returncode
+    out["list"] = run("orbylis-flatpak", "list", "--columns=name,application,version,branch,arch,origin,installation").stdout
+    out["run"] = run("orbylis-flatpak", "run", "--arch=x86_64", "--branch=stable", "--filesystem=/tmp:rw", "org.example.Game", "--fullscreen", "a b").returncode
+    out["run-status"] = run("orbylis-flatpak", "run", "org.example.Fails").returncode
+    out["command"] = run("orbylis-flatpak", "run", "--command=sh", "org.example.Game").returncode
+    out["uninstall"] = run("orbylis-flatpak", "uninstall", "org.example.Game").returncode
+    out["install"] = run("orbylis-flatpak", "install", "--user", "flathub", "org.example.Game").returncode
     out["terminal"] = run("pantheon-terminal", "-e", "/tmp/script.sh").returncode
     out["terminal-status"] = run("pantheon-terminal", "-e", "/tmp/fail").returncode
     service.kill()
     # With no service on the bus the shims answer 127
     out["absent-terminal"] = run("pantheon-terminal", "-e", "/tmp/script.sh").returncode
-    out["absent-flatpak"] = run("oculus-flatpak", "run", "org.example.Game").returncode
+    out["absent-flatpak"] = run("orbylis-flatpak", "run", "org.example.Game").returncode
     print(json.dumps(out))
 ''')
 
@@ -431,7 +431,7 @@ class ShimTest(unittest.TestCase):
         env = {**os.environ, "FAKE_LOG": str(tmp / "log"), "FAKE_SERVICE": str(tmp / "service.py"),
                "SHIM": str(SHIM), "LINKS": str(tmp / "links"),
                "XDG_RUNTIME_DIR": str(tmp / "runtime"), "XDG_DATA_HOME": str(tmp / "data")}
-        # No activatable services: where the Oculus services are installed (an Oculus Desktop machine), the private bus
+        # No activatable services: where the Orbylis services are installed (an Orbylis Desktop machine), the private bus
         # would otherwise start the real ones, and "no service" could not be tested
         (tmp / "bus.conf").write_text(
             '<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" '
@@ -488,13 +488,13 @@ class ShimTest(unittest.TestCase):
 
 class OverlayFilesTest(unittest.TestCase):
     def test_launcher_loads_the_audit_library_for_itself_only(self):
-        text = (ROOT / "apps" / "overlays" / APP / "oculus-lutris").read_text()
-        self.assertIn("liboculus-multiarch.so", text)
-        self.assertIn("OCULUS_MULTIARCH_AUDIT", text)
+        text = (ROOT / "apps" / "overlays" / APP / "orbylis-lutris").read_text()
+        self.assertIn("liborbylis-multiarch.so", text)
+        self.assertIn("ORBYLIS_MULTIARCH_AUDIT", text)
 
     def test_launcher_points_umu_at_the_apps_data_folder(self):
         """with the real path of the data folder, as the container Umu starts looks it up; one already set is kept"""
-        script = ROOT / "apps" / "overlays" / APP / "oculus-lutris"
+        script = ROOT / "apps" / "overlays" / APP / "orbylis-lutris"
         with tempfile.TemporaryDirectory() as tmp:
             real = pathlib.Path(tmp, "real", "data")
             real.mkdir(parents=True)
@@ -504,7 +504,7 @@ class OverlayFilesTest(unittest.TestCase):
             lutris.parent.mkdir()
             lutris.write_text('#!/bin/sh\necho "${UMU_FOLDERS_PATH-unset}"\n')
             lutris.chmod(0o755)
-            env = {"PATH": f"{lutris.parent}:/usr/bin:/bin", "OCULUS_MULTIARCH_AUDIT": "0"}
+            env = {"PATH": f"{lutris.parent}:/usr/bin:/bin", "ORBYLIS_MULTIARCH_AUDIT": "0"}
 
             def run(**extra):
                 done = subprocess.run(["sh", str(script)], env={**env, **extra}, capture_output=True, text=True, check=True)
@@ -522,8 +522,8 @@ class OverlayFilesTest(unittest.TestCase):
         self.assertIn("multiarch-audit.c", OVERLAY.read_text())
 
     def test_shell_scripts_parse(self):
-        for script in (ROOT / "apps" / "overlays" / APP / "oculus-lutris", ROOT / "apps" / "rpm-bundles" / f"{APP}.sh"):
-            subprocess.run(["sh" if script.name == "oculus-lutris" else "bash", "-n", str(script)], check=True)
+        for script in (ROOT / "apps" / "overlays" / APP / "orbylis-lutris", ROOT / "apps" / "rpm-bundles" / f"{APP}.sh"):
+            subprocess.run(["sh" if script.name == "orbylis-lutris" else "bash", "-n", str(script)], check=True)
 
 
 if __name__ == "__main__":

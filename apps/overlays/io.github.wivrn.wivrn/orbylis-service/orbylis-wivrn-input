@@ -10,9 +10,9 @@ import struct
 
 from gi.repository import Gio, GLib
 
-NAME = 'com.oculusdesktop.Services.io.github.wivrn.wivrn.input'
-PATH = '/com/oculusdesktop/Input'
-XML = '''<node><interface name="com.oculusdesktop.Services.io.github.wivrn.wivrn.input">
+NAME = 'org.orbylis.Services.io.github.wivrn.wivrn.input'
+PATH = '/org/orbylis/Input'
+XML = '''<node><interface name="org.orbylis.Services.io.github.wivrn.wivrn.input">
 <method name="Open"><arg type="s" name="kind" direction="in"/><arg type="h" name="device" direction="out"/></method>
 </interface></node>'''
 
@@ -97,8 +97,8 @@ def main():
             invocation.return_dbus_error('org.freedesktop.DBus.Error.InvalidArgs', 'No such device')
             return
         try:
-            connection.call_sync('com.oculusdesktop.AppServices', '/com/oculusdesktop/AppServices',
-                                 'com.oculusdesktop.AppServices', 'CheckCaller',
+            connection.call_sync('org.orbylis.AppServices', '/org/orbylis/AppServices',
+                                 'org.orbylis.AppServices', 'CheckCaller',
                                  GLib.Variant('(ss)', (sender, 'input')), None, Gio.DBusCallFlags.NONE, 30000, None)
             fd = create(kind)
         except GLib.Error as e:

@@ -1,15 +1,15 @@
-# com.oculusdesktop.Platform.Mono
+# org.orbylis.Platform.Mono
 
 Fedora 45's **Mono** (`mono-core` 6.14, with the class libraries Fedora splits into `mono-data`, `mono-web`, `mono-winforms`,
 `mono-wcf`, `mono-mvc` and `libgdiplus`), for apps that start .NET Framework programs natively (Lutris's FreeSO, tools that
 ship a `.exe` for Mono). General: any app declares it. It is the real Mono runtime, not Wine Mono (that is Wine's .NET
-replacement inside a prefix, in `com.oculusdesktop.Platform.Wine`).
+replacement inside a prefix, in `org.orbylis.Platform.Wine`).
 
 ## Using it
 
 ```yaml
 add-extensions:
-  com.oculusdesktop.Platform.Mono:
+  org.orbylis.Platform.Mono:
     directory: extensions/mono
     version: "27.0"
     add-ld-path: lib64

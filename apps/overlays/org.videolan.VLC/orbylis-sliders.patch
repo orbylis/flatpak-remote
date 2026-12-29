@@ -7,8 +7,8 @@ VLC's own painting, which follows none of them.
          layout->addWidget( volMuteLabel );
      }
  
-+    /* Oculus: the platform theme's slider, not VLC's painted triangle */
-+    if( qgetenv( "QT_QPA_PLATFORMTHEME" ) == "oculus" )
++    /* Orbylis: the platform theme's slider, not VLC's painted triangle */
++    if( qgetenv( "QT_QPA_PLATFORMTHEME" ) == "orbylis" )
 +        b_shiny = false;
 +
      /* Slider creation: shiny or clean */
@@ -22,8 +22,8 @@ VLC's own painting, which follows none of them.
  SeekSlider::SeekSlider( intf_thread_t *p_intf, Qt::Orientation q, QWidget *_parent, bool _static )
 -          : QSlider( q, _parent ), p_intf( p_intf ), b_classic( _static ), animLoading( NULL )
 +          : QSlider( q, _parent ), p_intf( p_intf ),
-+            /* Oculus: the platform theme draws the slider, as it draws the desktop's own */
-+            b_classic( _static || qgetenv( "QT_QPA_PLATFORMTHEME" ) == "oculus" ), animLoading( NULL )
++            /* Orbylis: the platform theme draws the slider, as it draws the desktop's own */
++            b_classic( _static || qgetenv( "QT_QPA_PLATFORMTHEME" ) == "orbylis" ), animLoading( NULL )
  {
      isSliding = false;
      isJumping = false;

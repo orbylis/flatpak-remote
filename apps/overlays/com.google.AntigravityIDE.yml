@@ -1,4 +1,4 @@
-# Antigravity IDE (Electron, VS Code based), FlatPark's package built on the Oculus runtime. See README, "Antigravity IDE".
+# Antigravity IDE (Electron, VS Code based), FlatPark's package built on the Orbylis runtime. See README, "Antigravity IDE".
 #
 # Same recipe as Claude (com.anthropic.ClaudeDesktop.yml) without Cowork: the Platform's zypak replaces the Electron BaseApp, and the
 # integrated terminal and git run on the host.
@@ -21,23 +21,23 @@ add-modules:
           - exec rm -r "$@"
   # Shell, terminal and git on the host: one helper, three names (see the script's header). The script is shared with
   # other apps (apps/overlays/_shared/) and found there by retarget-manifest.py.
-  - name: oculus-host-exec
+  - name: orbylis-host-exec
     buildsystem: simple
     build-commands:
-      - install -Dm755 oculus-host-exec /app/libexec/oculus-host-exec
-      - ln -s ../libexec/oculus-host-exec /app/bin/oculus-host-bash
-      - ln -s ../libexec/oculus-host-exec /app/bin/oculus-host-zsh
-      - ln -s ../libexec/oculus-host-exec /app/bin/git
+      - install -Dm755 orbylis-host-exec /app/libexec/orbylis-host-exec
+      - ln -s ../libexec/orbylis-host-exec /app/bin/orbylis-host-bash
+      - ln -s ../libexec/orbylis-host-exec /app/bin/orbylis-host-zsh
+      - ln -s ../libexec/orbylis-host-exec /app/bin/git
     sources:
       - type: file
-        path: oculus-host-exec
+        path: orbylis-host-exec
 
 # Upstream's description is written for FlatPark's own build (Freedesktop SDK, host access opt-in). scripts/edit-metainfo.py
 # replaces those blocks; a rule that stops matching fails the build.
 metainfo:
   description:
     - match: "This Flatpak uses the Freedesktop SDK"
-      with: "<p>This build runs on the Oculus Desktop runtime. Only the launcher differs from the community package: it starts the integrated terminal and git on your system, not in the sandbox.</p>"
+      with: "<p>This build runs on the Orbylis Desktop runtime. Only the launcher differs from the community package: it starts the integrated terminal and git on your system, not in the sandbox.</p>"
     - match: "Permissions: by default this package grants"
       with: |
         <p>Permissions: this package grants home directory access (the agents work on your project files), network, display, GPU, notifications and keyring access, and the right to run commands on your system through the Flatpak portal. That last permission means the integrated terminal, git and anything the agents run have your full access: the app is not really sandboxed. To run them in the sandbox instead (no git there):</p>
@@ -47,5 +47,5 @@ metainfo:
     - match: "Host command execution:"
       with: ""
 
-# Not built on the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

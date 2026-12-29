@@ -1,11 +1,11 @@
-# Apps never built for the Oculus remote, and delisted if they already were. Developers ask for this with an issue.
+# Apps never built for the Orbylis remote, and delisted if they already were. Developers ask for this with an issue.
 # include_reviewed: also build every third-party app elementary reviewed for its AppCenter
 # (github.com/elementary/appcenter-reviews), pinned to the reviewed commit.
 include_reviewed: true
 # Paid apps without an open-source license are also skipped at build time (scripts/package-app.sh).
 excluded:
   # Stamp: abandoned, 2026-12-28
-  - com.oculusdesktop.stamp
+  - org.orbylis.stamp
   # Installs .deb packages; makes no sense on an immutable bootc image
   - com.github.donadigo.eddy
   # Unboxing, under all its IDs: installs .deb packages too

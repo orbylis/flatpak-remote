@@ -38,11 +38,11 @@ class ChromeTest(unittest.TestCase):
             config = json.loads(bl.blob_path(image, digest).read_text())["config"]["digest"]
             appdata = json.loads(bl.blob_path(image, config).read_text())["config"]["Labels"]
             values = ET.fromstring(appdata["org.freedesktop.appstream.appdata"]).findall(
-                ".//custom/value[@key='com.oculusdesktop.bypasses-parental-controls']")
+                ".//custom/value[@key='org.orbylis.bypasses-parental-controls']")
             self.assertEqual([v.text for v in values], ["web"])
 
-    def test_the_built_image_says_it_works_on_oculus(self):
-        # Chrome doesn't use the system toolkit, so Software shows "Works on Oculus" instead of "Made for Oculus"
+    def test_the_built_image_says_it_works_on_orbylis(self):
+        # Chrome doesn't use the system toolkit, so Software shows "Works on Orbylis" instead of "Made for Orbylis"
         with tempfile.TemporaryDirectory() as tmp:
             image = pathlib.Path(tmp) / "image.oci"
             make_image(image)
@@ -52,14 +52,14 @@ class ChromeTest(unittest.TestCase):
             config = json.loads(bl.blob_path(image, digest).read_text())["config"]["digest"]
             appdata = json.loads(bl.blob_path(image, config).read_text())["config"]["Labels"]
             values = ET.fromstring(appdata["org.freedesktop.appstream.appdata"]).findall(
-                ".//custom/value[@key='com.oculusdesktop.works-on-oculus']")
+                ".//custom/value[@key='org.orbylis.works-on-orbylis']")
             self.assertEqual([v.text for v in values], ["true"])
 
     def test_other_apps_are_left_alone(self):
-        self.assertEqual(mark_oci.main(["", "com.oculusdesktop.calculator", "/nonexistent"]), 0)
+        self.assertEqual(mark_oci.main(["", "org.orbylis.calculator", "/nonexistent"]), 0)
 
     def test_flatpak_binds_a_policy_for_it(self):
-        patch = (ROOT.parent / "packages" / "specs" / "oculus-flatpak" / "oculus-flatpak-browser-policy.patch")
+        patch = (ROOT.parent / "packages" / "specs" / "orbylis-flatpak" / "orbylis-flatpak-browser-policy.patch")
         if patch.is_file():
             self.assertIn(f'"{APP}"', patch.read_text())
 

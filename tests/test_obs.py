@@ -44,7 +44,7 @@ class ObsTest(unittest.TestCase):
         return retarget.build(upstream(), "27.0", APP)[0]
 
     def test_nothing_prebuilt_is_unpacked(self):
-        self.assertEqual([m["name"] for m in self.build()["modules"]], ["obs", "obs-vkcapture", "oculus-launcher"])
+        self.assertEqual([m["name"] for m in self.build()["modules"]], ["obs", "obs-vkcapture", "orbylis-launcher"])
 
     def test_the_build_options_replace_upstreams(self):
         obs = self.build()["modules"][0]
@@ -59,10 +59,10 @@ class ObsTest(unittest.TestCase):
     def test_qt_and_cef_come_from_the_extensions(self):
         manifest = self.build()
         self.assertEqual(manifest["sdk-extensions"],
-                         ["com.oculusdesktop.Sdk.Extension.qt6", "com.oculusdesktop.Sdk.Extension.cef"])
+                         ["org.orbylis.Sdk.Extension.qt6", "org.orbylis.Sdk.Extension.cef"])
         self.assertEqual(set(manifest["add-extensions"]), {
-            "org.freedesktop.LinuxAudio.Plugins", "com.oculusdesktop.Platform.Qt6", "com.oculusdesktop.Platform.Cef"})
-        self.assertIn("--env=QT_QPA_PLATFORMTHEME=oculus", manifest["finish-args"])
+            "org.freedesktop.LinuxAudio.Plugins", "org.orbylis.Platform.Qt6", "org.orbylis.Platform.Cef"})
+        self.assertIn("--env=QT_QPA_PLATFORMTHEME=orbylis", manifest["finish-args"])
 
     def test_openh264_stands_in_for_x264(self):
         overlay = yaml.safe_load((ROOT / "apps" / "overlays" / f"{APP}.yml").read_text())
@@ -70,13 +70,13 @@ class ObsTest(unittest.TestCase):
         self.assertIn("SIMPLE_ENCODER_OPENH264", (OVERLAY / "openh264-fallback.patch").read_text())
 
     def test_the_system_theme_follows_the_desktop(self):
-        self.assertIn("&QGuiApplication::paletteChanged", (OVERLAY / "oculus-theme.patch").read_text())
+        self.assertIn("&QGuiApplication::paletteChanged", (OVERLAY / "orbylis-theme.patch").read_text())
 
     def test_the_patches_and_launcher_are_there(self):
         overlay = yaml.safe_load((ROOT / "apps" / "overlays" / f"{APP}.yml").read_text())
         for patch in overlay["modules"]["obs"]["patches"]:
             self.assertTrue((OVERLAY / patch).is_file(), patch)
-        launcher = (OVERLAY / "obs-oculus.sh").read_text()
+        launcher = (OVERLAY / "obs-orbylis.sh").read_text()
         self.assertIn("ZYPAK_CEF_LIBRARY_PATH=/app/extensions/cef/lib64/libcef.so", launcher)
         self.assertIn("ZYPAK_ZYGOTE_STRATEGY_SPAWN=0", launcher)
 

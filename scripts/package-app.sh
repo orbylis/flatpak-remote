@@ -2,7 +2,7 @@
 # Turn flatpak-builder's repo into an OCI bundle, skipping paid apps that are not open source.
 #   package-app.sh <repo dir> <app-id> <out.oci> [<flatpak-builder state dir>]
 # An app that asks for payment (x-appcenter-stripe / x-appcenter-suggested-price) is still shipped when its metainfo
-# declares an open-source project_license: Oculus gives it away free and links to the developer's donation page.
+# declares an open-source project_license: Orbylis gives it away free and links to the developer's donation page.
 # Exit 3 = the app is paid and not verifiably open source, so it was skipped.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)

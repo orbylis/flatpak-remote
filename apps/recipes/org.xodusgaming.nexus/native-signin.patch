@@ -1,4 +1,4 @@
-Oculus Desktop: the Nexus launcher in a Flatpak (see apps/recipes/org.xodusgaming.nexus). The backend is built into the
+Orbylis Desktop: the Nexus launcher in a Flatpak (see apps/recipes/org.xodusgaming.nexus). The backend is built into the
 app, updates come with it, Microsoft sign-in runs in nexus-signin (WebKitGTK), and shortcuts start the Flatpak.
 
 diff --git a/src/app.rs b/src/app.rs
@@ -10,7 +10,7 @@ index 95041d7..fe44c9b 100644
      // App::new selects a backend; the Wayland/X11 identity is applied on show.
      slint::set_xdg_app_id(crate::platform::guide_shortcut::APP_ID)?;
 -    if crate::app_paths::APPIMAGE && !isolated && crate::app_paths::shortcut_entry().is_ok() {
-+    if !crate::oculus::packaged() && crate::app_paths::APPIMAGE && !isolated && crate::app_paths::shortcut_entry().is_ok() {
++    if !crate::orbylis::packaged() && crate::app_paths::APPIMAGE && !isolated && crate::app_paths::shortcut_entry().is_ok() {
          if let Err(error) = crate::platform::guide_shortcut::ensure_desktop_entry() {
              eprintln!("[nexus] Could not register the AppImage icon: {}",error.kind());
          }
@@ -22,7 +22,7 @@ index 7f92d28..4e4b363 100644
      }
      let bad =
          || invalid("Save the Nexus AppImage to a permanent location before creating shortcuts");
-+    if crate::oculus::packaged() {
++    if crate::orbylis::packaged() {
 +        // Written by nexus-launcher.sh; the same path inside the sandbox and on the host
 +        return Ok(selected_data_home().join("nexus-host-launch"));
 +    }
@@ -81,7 +81,7 @@ index ac3dc17..99a5f00 100644
 +    let mut install_root=crate::core_game_libraries::default_path(&libraries).ok_or_else(||invalid("Default library is unavailable"))?.to_owned();
      let completed=library_setup || settings["firstRunCompleted"]==true
          || directory.as_ref().map(|d|setup_completed(d,owner)).transpose()?.unwrap_or(false);
-+    if !completed && crate::oculus::packaged() {
++    if !completed && crate::orbylis::packaged() {
 +        let games=std::env::var_os("HOME").map(|home|PathBuf::from(home).join("Games/Xodus Nexus")).filter(|path|path.is_dir());
 +        if let Some(games)=games.as_ref().and_then(|path|path.to_str()) {install_root=games.to_owned();}
 +    }
@@ -96,7 +96,7 @@ index 2ed92cf..f8dccfd 100644
      launcher: &str,
      mut read: impl FnMut(&str, u64) -> io::Result<Vec<u8>>,
  ) -> io::Result<Option<Reviewed>> {
-+    if crate::oculus::packaged() { return Ok(None); }
++    if crate::orbylis::packaged() { return Ok(None); }
      let raw = read(LIST, LIST_CAP)?;
      let list: Vec<Value> =
          serde_json::from_slice(&raw).map_err(|_| invalid("Invalid GitHub backend release list"))?;
@@ -104,7 +104,7 @@ index 2ed92cf..f8dccfd 100644
  pub(crate) fn plan(current:Option<&str>,read:impl FnMut(&str,u64)->io::Result<Vec<u8>>)->(Value,Option<InstallTarget>) {
      let mut row=json!({"id":"backend","component":"backend","label":"Nexus Backend","state":"deferred","currentVersion":current});
      if !cfg!(all(target_os="linux",target_arch="x86_64")) {row["reason"]="This system does not support the native backend release.".into();return (row,None);}
-+    if crate::oculus::packaged() {row["state"]="unchanged".into();row["reason"]=crate::oculus::UPDATES.into();return (row,None);}
++    if crate::orbylis::packaged() {row["state"]="unchanged".into();row["reason"]=crate::orbylis::UPDATES.into();return (row,None);}
      let result=lookup(env!("CARGO_PKG_VERSION"),read);
      let mut target=None;
      let reason=match result{
@@ -144,7 +144,7 @@ index 753ccbe..8d1194b 100644
      mut read: impl FnMut(&str, u64) -> io::Result<Vec<u8>>,
  ) -> io::Result<Option<InstallTarget>> {
 -    if !cfg!(all(target_os = "linux", target_arch = "x86_64")) {
-+    if crate::oculus::packaged() || !cfg!(all(target_os = "linux", target_arch = "x86_64")) {
++    if crate::orbylis::packaged() || !cfg!(all(target_os = "linux", target_arch = "x86_64")) {
          return Ok(None);
      }
      let bytes = read(LIST, 2_000_000)?;
@@ -153,8 +153,8 @@ index 753ccbe..8d1194b 100644
          }
      };
 -    row["reason"] = message.into();
-+    row["reason"] = if crate::oculus::packaged() { crate::oculus::UPDATES } else { message }.into();
-+    if crate::oculus::packaged() { row["state"] = "unchanged".into(); }
++    row["reason"] = if crate::orbylis::packaged() { crate::orbylis::UPDATES } else { message }.into();
++    if crate::orbylis::packaged() { row["state"] = "unchanged".into(); }
      (row, target)
  }
  pub(crate) fn stage(
@@ -176,11 +176,11 @@ index 5376bab..8b494e6 100644
  pub(crate) fn can_offer()->bool {
      (std::env::var_os("DISPLAY").is_some()||std::env::var_os("WAYLAND_DISPLAY").is_some())
 -        && crate::core_login_browser::any_supported()
-+        && (crate::oculus::can_sign_in() || crate::core_login_browser::any_supported())
++        && (crate::orbylis::can_sign_in() || crate::core_login_browser::any_supported())
  }
  pub(crate) fn available(profile:&Path)->bool {
 -    can_offer() && backend_available() && crate::core_login_browser::resolve(profile).is_ok()
-+    can_offer() && backend_available() && (crate::oculus::packaged() || crate::core_login_browser::resolve(profile).is_ok())
++    can_offer() && backend_available() && (crate::orbylis::packaged() || crate::core_login_browser::resolve(profile).is_ok())
  }
  pub(crate) fn backend_available()->bool {
      !crate::app_paths::APPIMAGE || crate::core_managed_backend::versions().is_ok_and(|v|v.is_some())
@@ -210,7 +210,7 @@ index 5376bab..8b494e6 100644
 -    let display=["DISPLAY","WAYLAND_DISPLAY","XAUTHORITY","XDG_RUNTIME_DIR","DBUS_SESSION_BUS_ADDRESS"].into_iter()
 -        .filter_map(|key|std::env::var(key).ok().map(|value|(key.to_owned(),value))).collect();
 -    let view=BrowserView::new(scratch.path().to_owned(),display,browser);
-+    let view=crate::oculus::SigninView::new();
++    let view=crate::orbylis::SigninView::new();
      let mut attempt=Attempt::new(signer,view);
      let _=tx.send(Event::Note("Waiting for Microsoft. Complete sign-in in the Nexus browser window."));
      let deadline=Instant::now()+Duration::from_secs(600);
@@ -222,7 +222,7 @@ index ff0e758..6b9ede1 100644
      package(&root, &pointer.active, owner).map(Some)
  }
  pub(crate) fn initialize(profile: &Path) {
-+    if crate::oculus::packaged() { return; }
++    if crate::orbylis::packaged() { return; }
      let selection = capture(profile).map_err(|e| e.to_string());
      if crate::app_paths::APPIMAGE && matches!(selection, Ok(None)) {
          return;
@@ -231,7 +231,7 @@ index ff0e758..6b9ede1 100644
  }
  pub(crate) fn needs_first_install() -> bool {
 -    crate::app_paths::APPIMAGE && SESSION.get().is_none()
-+    !crate::oculus::packaged() && crate::app_paths::APPIMAGE && SESSION.get().is_none()
++    !crate::orbylis::packaged() && crate::app_paths::APPIMAGE && SESSION.get().is_none()
  }
  pub(crate) struct FirstInstall {
      cancel: std::sync::Arc<AtomicBool>,
@@ -239,8 +239,8 @@ index ff0e758..6b9ede1 100644
      }
  }
  pub(crate) fn versions() -> io::Result<Option<(&'static str, &'static str)>> {
-+    if crate::oculus::packaged() {
-+        return Ok(Some((crate::oculus::BACKEND_VERSION, crate::oculus::BACKEND_SDK)));
++    if crate::orbylis::packaged() {
++        return Ok(Some((crate::orbylis::BACKEND_VERSION, crate::orbylis::BACKEND_SDK)));
 +    }
      Ok(selected()?.map(|p| (p.receipt.version.as_str(), p.receipt.sdk.as_str())))
  }
@@ -249,8 +249,8 @@ index ff0e758..6b9ede1 100644
  }
  
  pub(crate) fn member(name: &str, owner: u32) -> io::Result<Option<File>> {
-+    if crate::oculus::packaged() {
-+        return crate::oculus::backend_member(name).map(Some);
++    if crate::orbylis::packaged() {
++        return crate::orbylis::backend_member(name).map(Some);
 +    }
      let Some(p) = selected()? else {
          return Ok(None);
@@ -287,7 +287,7 @@ index 03dc7b7..d2a5a48 100644
          .filter(|p| p.is_absolute())
          .ok_or_else(|| invalid("Desktop HOME is unavailable."))?;
      match kind {
-+        "applications" if crate::oculus::packaged() => crate::oculus::host_data_home()
++        "applications" if crate::orbylis::packaged() => crate::orbylis::host_data_home()
 +            .map(|data| data.join("applications"))
 +            .ok_or_else(|| invalid("Desktop application directory unavailable")),
          "applications" => Ok(std::env::var_os("XDG_DATA_HOME")
@@ -301,17 +301,17 @@ index e2ca9d2..1014b03 100644
  mod core_auth_protocol;
  
  mod core_login;
-+mod oculus;
++mod orbylis;
  mod core_login_browser;
  // The hosted Xodus protocol uses a dedicated Chromium process, never Electron.
  mod core_browser_pipe;
-diff --git a/src/oculus.rs b/src/oculus.rs
+diff --git a/src/orbylis.rs b/src/orbylis.rs
 new file mode 100644
 index 0000000..7176322
 --- /dev/null
-+++ b/src/oculus.rs
++++ b/src/orbylis.rs
 @@ -0,0 +1,257 @@
-+//! Oculus Desktop's Flatpak: what differs from the AppImage. The backend is built into the app, updates come with the
++//! Orbylis Desktop's Flatpak: what differs from the AppImage. The backend is built into the app, updates come with the
 +//! app, and Microsoft sign-in runs in our own WebKitGTK window (nexus-signin), as no installed browser can be driven
 +//! from inside the sandbox.
 +use std::{collections::BTreeMap, fs::File, io::{self, BufRead, BufReader, Read, Write}, path::PathBuf,
@@ -577,7 +577,7 @@ index 7eb7c4e..5ee3687 100644
                  }
                  use ksni::blocking::TrayMethods as _;
 -                match tray.spawn() {
-+                match tray.disable_dbus_name(crate::oculus::packaged()).spawn() {
++                match tray.disable_dbus_name(crate::orbylis::packaged()).spawn() {
                      Ok(handle) => {
                          let _ = status_tx.send(TrayCapability::Published);
                          // Serve D-Bus on this worker for the process lifetime.
@@ -589,7 +589,7 @@ index 9d654c8..ff962b5 100644
      crate::core_login::forward_display(&mut command);
      crate::app_paths::forward_core(&mut command);
      crate::core::forward_trash_home(&mut command);
-+    crate::oculus::forward_sandbox(&mut command);
++    crate::orbylis::forward_sandbox(&mut command);
      let mut child = command.spawn().map_err(|error| WireError::Io(error.to_string()))?;
      let stdin = child.stdin.take().ok_or_else(|| WireError::Io("no stdin pipe".into()))?;
      let stdout = child.stdout.take().ok_or_else(|| WireError::Io("no stdout pipe".into()))?;

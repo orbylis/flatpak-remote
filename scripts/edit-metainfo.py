@@ -9,8 +9,8 @@ The overlay (apps/overlays/<app-id>.yml) may carry
       - {match: "text", with: "<p>new</p>"}     replace the <p> or <ul> block of <description> that contains `match`
       - {match: "text", with: ""}               delete it
 `with` may hold several blocks. A rule that matches no block (or more than one) is an error, so an upstream rewrite of
-the text fails the build instead of leaving a description that is wrong for the Oculus build. Used where the upstream text
-describes the Flatpak as upstream builds it (SDK, permissions) and the Oculus build differs. Does nothing without a
+the text fails the build instead of leaving a description that is wrong for the Orbylis build. Used where the upstream text
+describes the Flatpak as upstream builds it (SDK, permissions) and the Orbylis build differs. Does nothing without a
 `metainfo` key. Exit status 0 on success, 1 when a rule does not apply.
 """
 import pathlib

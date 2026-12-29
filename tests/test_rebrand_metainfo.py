@@ -46,7 +46,7 @@ class RebrandMetainfoTest(unittest.TestCase):
         out = rebrand.transform(SAMPLE)
         for needle in ("elementary.io", "elementaryos", "l10n.", "githubusercontent.com/elementary", "issues/1\""):
             self.assertNotIn(needle, out)
-        self.assertIn("Oculus Desktop Project", out)
+        self.assertIn("Orbylis Desktop Project", out)
         self.assertIn(rebrand.TRACKER, out)
         self.assertNotIn("<screenshots>", out)
         self.assertIn("Fix a thing", out)

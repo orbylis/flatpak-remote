@@ -21,7 +21,7 @@ class SlackTest(unittest.TestCase):
     def test_extra_data_stays_and_the_base_app_is_dropped(self):
         manifest = retarget.build(slack(), "27.0", SLACK)[0]
         self.assertNotIn("base", manifest)
-        self.assertEqual([m["name"] for m in manifest["modules"]], ["oculus-desktop-name", "slack"])
+        self.assertEqual([m["name"] for m in manifest["modules"]], ["orbylis-desktop-name", "slack"])
         self.assertEqual(manifest["modules"][1]["sources"], slack()["modules"][0]["sources"])
 
     def test_the_stand_in_refuses_a_call_it_does_not_know(self):
@@ -59,8 +59,8 @@ class TrayLibraryTest(unittest.TestCase):
     """libayatana-appindicator is in the Platform and the SDK, so apps do not build or bundle their own"""
 
     def test_the_platform_and_the_sdk_have_it(self):
-        self.assertIn("libayatana-appindicator-gtk3", package_lines("oculus-platform-fedora-packages.txt"))
-        sdk = package_lines("oculus-sdk-fedora-packages.txt")
+        self.assertIn("libayatana-appindicator-gtk3", package_lines("orbylis-platform-fedora-packages.txt"))
+        sdk = package_lines("orbylis-sdk-fedora-packages.txt")
         self.assertLessEqual({"libayatana-appindicator-gtk3", "libayatana-appindicator-gtk3-devel"}, sdk)
 
     def test_spotify_does_not_build_its_own(self):

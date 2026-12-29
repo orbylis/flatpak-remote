@@ -1,6 +1,6 @@
-# Claude (desktop app and Code tab), FlatPark's package built on the Oculus runtime. See README, "Claude".
+# Claude (desktop app and Code tab), FlatPark's package built on the Orbylis runtime. See README, "Claude".
 #
-# Upstream builds on org.freedesktop.Sdk with the Electron BaseApp. retarget-manifest.py already moves it to the Oculus
+# Upstream builds on org.freedesktop.Sdk with the Electron BaseApp. retarget-manifest.py already moves it to the Orbylis
 # Platform and drops `base`; the Platform has what the BaseApp provided (zypak, which the launcher runs the app through),
 # and this overlay makes the app run its shell, terminal and git on the host.
 #
@@ -16,7 +16,7 @@ set:
     # shell snapshots) is shared with host runs of Claude Code.
     - --filesystem=home
     # Cowork (Claude's tasks in a QEMU VM). The launcher only enables it when /dev/kvm exists and the host has QEMU,
-    # UEFI firmware and virtiofsd (the Oculus image does). Together with the portal permission above these are the
+    # UEFI firmware and virtiofsd (the Orbylis image does). Together with the portal permission above these are the
     # three overrides upstream's COWORK.md asks users to add by hand.
     - --device=all
     - --filesystem=host-os:ro
@@ -34,16 +34,16 @@ add-modules:
           - exec rm -r "$@"
   # Shell, terminal and git on the host: one helper, three names (see the script's header). The script is shared with
   # other apps (apps/overlays/_shared/) and found there by retarget-manifest.py.
-  - name: oculus-host-exec
+  - name: orbylis-host-exec
     buildsystem: simple
     build-commands:
-      - install -Dm755 oculus-host-exec /app/libexec/oculus-host-exec
-      - ln -s ../libexec/oculus-host-exec /app/bin/oculus-host-bash
-      - ln -s ../libexec/oculus-host-exec /app/bin/oculus-host-zsh
-      - ln -s ../libexec/oculus-host-exec /app/bin/git
+      - install -Dm755 orbylis-host-exec /app/libexec/orbylis-host-exec
+      - ln -s ../libexec/orbylis-host-exec /app/bin/orbylis-host-bash
+      - ln -s ../libexec/orbylis-host-exec /app/bin/orbylis-host-zsh
+      - ln -s ../libexec/orbylis-host-exec /app/bin/git
     sources:
       - type: file
-        path: oculus-host-exec
+        path: orbylis-host-exec
 
 # Upstream's description is written for FlatPark's own build (no home access, Cowork and host git opt-in, git from the
 # Freedesktop SDK). scripts/edit-metainfo.py replaces those blocks; a rule that stops matching fails the build.
@@ -56,7 +56,7 @@ metainfo:
           <li><code>flatpak override --user --no-talk-name=org.freedesktop.Flatpak com.anthropic.ClaudeDesktop</code></li>
         </ul>
     - match: "Cowork is off by default."
-      with: "<p>Cowork runs tasks in a QEMU virtual machine and is on out of the box here: it needs QEMU, UEFI firmware (OVMF), virtiofsd and bubblewrap on your system (Oculus Desktop has them), and the app gets your devices and a read-only view of your system's files. To turn it off (the host shell stays): <code>flatpak override --user --nodevice=all --nofilesystem=host-os com.anthropic.ClaudeDesktop</code></p>"
+      with: "<p>Cowork runs tasks in a QEMU virtual machine and is on out of the box here: it needs QEMU, UEFI firmware (OVMF), virtiofsd and bubblewrap on your system (Orbylis Desktop has them), and the app gets your devices and a read-only view of your system's files. To turn it off (the host shell stays): <code>flatpak override --user --nodevice=all --nofilesystem=host-os com.anthropic.ClaudeDesktop</code></p>"
     - match: "Enable Cowork:"
       with: ""
     - match: "With those overrides on, and only then"
@@ -64,5 +64,5 @@ metainfo:
     - match: "git comes from the Freedesktop SDK"
       with: "<p>git is your system's: the sandbox has none, so the app's git calls run on your system through the Flatpak portal. Your identity, credential helpers (gh, libsecret) and SSH agent apply as in your own terminal.</p>"
 
-# Not built on the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

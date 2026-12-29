@@ -1,9 +1,9 @@
-# Flatpak Builder as an app, so developers get it from Oculus Apps with one `flatpak install`. Same ID, command and
+# Flatpak Builder as an app, so developers get it from Orbylis Apps with one `flatpak install`. Same ID, command and
 # permissions as Flathub's org.flatpak.Builder; the programs are Fedora's packages (apps/rpm-bundles/).
 app-id: org.flatpak.Builder
-runtime: com.oculusdesktop.Platform
+runtime: org.orbylis.Platform
 runtime-version: '27.0'
-sdk: com.oculusdesktop.Sdk
+sdk: org.orbylis.Sdk
 command: flatpak-builder-wrapper
 separate-locales: false
 

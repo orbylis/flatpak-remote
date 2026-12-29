@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build com.oculusdesktop.Gaming.Proton-GE, the GloriousEggroll Proton that Steam, Lutris and openbnet share.
+"""Build org.orbylis.Gaming.Proton-GE, the GloriousEggroll Proton that Steam, Lutris and openbnet share.
 
 usage: build.py <out-dir>
 Follows GloriousEggroll's latest release. The release is downloaded here only to check it against its published sha512 and
@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-EXT_ID = "com.oculusdesktop.Gaming.Proton-GE"
+EXT_ID = "org.orbylis.Gaming.Proton-GE"
 BRANCH = "stable"
 REPO = "GloriousEggroll/proton-ge-custom"
 LATEST = f"https://api.github.com/repos/{REPO}/releases/latest"
@@ -79,7 +79,7 @@ def published_sha512(url):
 
 
 def appstream(tag, date):
-    """The add-on's AppStream catalog entry for Oculus Software, with the release it installs."""
+    """The add-on's AppStream catalog entry for Orbylis Software, with the release it installs."""
     component = ET.parse(HERE / f"{EXT_ID}.metainfo.xml").getroot()
     releases = ET.SubElement(component, "releases")
     ET.SubElement(releases, "release", {"version": tag.removeprefix("GE-Proton"), "date": date})
@@ -100,18 +100,18 @@ def main(argv):
     sha256, size = measure(url, published_sha512(checksum))
     source = {"file": "proton-ge.tar.gz", "url": url, "sha256": sha256, "size": size}
     cfg = codecs.load_config()
-    platform = f"runtime/com.oculusdesktop.Platform/{cfg['ARCH']}/{cfg['OS_VERSION']}"
+    platform = f"runtime/org.orbylis.Platform/{cfg['ARCH']}/{cfg['OS_VERSION']}"
     with tempfile.TemporaryDirectory() as tmp:
         # An extension of the Platform, not of one app: it must install on a computer without Steam
         codecs.build_extra_data(cfg, EXT_ID, BRANCH, [source], HERE / "apply_extra", out / "ext.oci", tmp,
-                                "oculus proton-ge", extension_of=platform,
+                                "orbylis proton-ge", extension_of=platform,
                                 appdata=appstream(tag, release["published_at"][:10]),
                                 # Steam looks for this at the top of the extension; it points on into extra/ (apply_extra)
                                 links={"compatibilitytool.vdf": "extra/compatibilitytool.vdf"},
                                 # for launchers that start games with umu
-                                scripts={"oculus-tool": HERE / "oculus-tool"})
+                                scripts={"orbylis-tool": HERE / "orbylis-tool"})
     h = hashlib.sha256(json.dumps(source, sort_keys=True).encode())
-    for path in (HERE / "apply_extra", HERE / "oculus-tool", HERE / "build.py", HERE / f"{EXT_ID}.metainfo.xml", ROOT / "config.env"):
+    for path in (HERE / "apply_extra", HERE / "orbylis-tool", HERE / "build.py", HERE / f"{EXT_ID}.metainfo.xml", ROOT / "config.env"):
         h.update(path.read_bytes())
     (out / "fingerprint").write_text(h.hexdigest()[:16] + "\n")
     print(f"built {EXT_ID} from {url}", file=sys.stderr)

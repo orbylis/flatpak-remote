@@ -1,4 +1,4 @@
-# Fedora packages that make up com.oculusdesktop.Platform.Gtk2 (x86_64). Their dependencies are added by scripts/resolve-rpm-bundle.py,
+# Fedora packages that make up org.orbylis.Platform.Gtk2 (x86_64). Their dependencies are added by scripts/resolve-rpm-bundle.py,
 # minus what the Platform already holds.
 
 # GTK 2, for prebuilt Electron apps and proprietary launchers that Lutris starts. Not gtk2-devel.

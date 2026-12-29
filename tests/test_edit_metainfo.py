@@ -28,8 +28,8 @@ SAMPLE = """<component>
 
 class EditDescriptionTest(unittest.TestCase):
     def test_replaces_the_block_that_contains_the_match(self):
-        out = em.edit_description(SAMPLE, [{"match": "Freedesktop SDK", "with": "<p>Oculus runtime.</p>"}])
-        self.assertIn("    <p>Oculus runtime.</p>\n", out)
+        out = em.edit_description(SAMPLE, [{"match": "Freedesktop SDK", "with": "<p>Orbylis runtime.</p>"}])
+        self.assertIn("    <p>Orbylis runtime.</p>\n", out)
         self.assertNotIn("Freedesktop", out)
         self.assertIn("<p>Intro.</p>", out)
         self.assertIn("<url>u</url>", out)

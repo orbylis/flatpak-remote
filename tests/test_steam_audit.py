@@ -26,8 +26,8 @@ class MultiarchAuditTest(unittest.TestCase):
             def gcc(*args):
                 subprocess.run(["gcc", *map(str, args)], check=True)
 
-            gcc("-shared", "-fPIC", "-o", hidden / "liboculustest.so", tmp / "lib.c")
-            gcc("-o", tmp / "main", tmp / "main.c", "-L", hidden, "-loculustest")
+            gcc("-shared", "-fPIC", "-o", hidden / "liborbylistest.so", tmp / "lib.c")
+            gcc("-o", tmp / "main", tmp / "main.c", "-L", hidden, "-lorbylistest")
             gcc("-Wall", "-Werror", "-shared", "-fPIC", f'-DLIBRARY_DIR="{hidden}"', "-o", tmp / "audit.so", SOURCE)
 
             env = {k: v for k, v in os.environ.items() if k not in ("LD_LIBRARY_PATH", "LD_AUDIT")}

@@ -2,10 +2,10 @@
 # Starts Lutris. Loads the multiarch audit library (apps/overlays/_shared/multiarch-audit.c) for Lutris and everything it
 # starts: without it, no Proton game starts after the first pressure-vessel container has run (see docs/adr/0014).
 # Set here, not in the app's permissions, so a second instance of the sandbox (the terminal bridge's) is untouched.
-# OCULUS_MULTIARCH_AUDIT=0 turns it off.
-if [ "${OCULUS_MULTIARCH_AUDIT:-1}" != 0 ]; then
+# ORBYLIS_MULTIARCH_AUDIT=0 turns it off.
+if [ "${ORBYLIS_MULTIARCH_AUDIT:-1}" != 0 ]; then
     # $LIB is the dynamic loader's, not the shell's
-    LD_AUDIT='/app/links/$LIB/liboculus-multiarch.so'"${LD_AUDIT:+:$LD_AUDIT}"
+    LD_AUDIT='/app/links/$LIB/liborbylis-multiarch.so'"${LD_AUDIT:+:$LD_AUDIT}"
     export LD_AUDIT
 fi
 # Umu keeps its runtime and the Proton builds it downloads under $UMU_FOLDERS_PATH (umu/ and Steam/compatibilitytools.d/). Left
@@ -17,16 +17,16 @@ if [ -z "${UMU_FOLDERS_PATH:-}" ] && [ -n "${XDG_DATA_HOME:-}" ]; then
 fi
 # GE-Proton shared with other launchers. Games start inside Steam's container, where the app's files are at another path, so
 # the tool they are given is a folder in the app's own data (made by the extension, docs/adr/0033).
-if [ -x /app/share/proton-ge/oculus-tool ] && [ -n "${XDG_DATA_HOME:-}" ]; then
-    tools=$(readlink -f "$XDG_DATA_HOME")/oculus-proton
-    /app/share/proton-ge/oculus-tool "$tools/GE-Proton" &&
+if [ -x /app/share/proton-ge/orbylis-tool ] && [ -n "${XDG_DATA_HOME:-}" ]; then
+    tools=$(readlink -f "$XDG_DATA_HOME")/orbylis-proton
+    /app/share/proton-ge/orbylis-tool "$tools/GE-Proton" &&
         export STEAM_EXTRA_COMPAT_TOOLS_PATHS="$tools${STEAM_EXTRA_COMPAT_TOOLS_PATHS:+:$STEAM_EXTRA_COMPAT_TOOLS_PATHS}"
 fi
-# The GPU. The Dock and the Applications menu choose one and say for whom (OCULUS_GPU_APP). Started any other way (a link,
-# a file, a terminal) whatever GPU variables are here are left over from the starter: use the choice oculus-settings-daemon
+# The GPU. The Dock and the Applications menu choose one and say for whom (ORBYLIS_GPU_APP). Started any other way (a link,
+# a file, a terminal) whatever GPU variables are here are left over from the starter: use the choice orbylis-settings-daemon
 # wrote. A NAME=value line sets a variable, a bare NAME removes it.
-gpu_choice=${XDG_CONFIG_HOME:-}/oculus-gpu.env
-case ${OCULUS_GPU_APP:-} in
+gpu_choice=${XDG_CONFIG_HOME:-}/orbylis-gpu.env
+case ${ORBYLIS_GPU_APP:-} in
     net.lutris.*) ;;
     *)
         if [ -r "$gpu_choice" ]; then

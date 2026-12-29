@@ -52,7 +52,7 @@ def make_image(root, metadata):
 
 
 class RetargetExtensionTest(unittest.TestCase):
-    def test_extra_data_extension_runs_in_the_oculus_runtime(self):
+    def test_extra_data_extension_runs_in_the_orbylis_runtime(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = pathlib.Path(tmp)
             base_layer = make_image(tmp / "src", OPENH264)
@@ -65,8 +65,8 @@ class RetargetExtensionTest(unittest.TestCase):
             labels = config["config"]["Labels"]
             meta = labels["org.flatpak.metadata"]
             self.assertIn("name=org.fedoraproject.Platform.Codecs.openh264", meta)  # the extension keeps its name
-            self.assertIn("runtime=com.oculusdesktop.Platform/x86_64/27.0", meta)
-            self.assertIn("sdk=com.oculusdesktop.Sdk/x86_64/27.0", meta)
+            self.assertIn("runtime=org.orbylis.Platform/x86_64/27.0", meta)
+            self.assertIn("sdk=org.orbylis.Sdk/x86_64/27.0", meta)
             self.assertIn("[Extra Data]", meta)
             self.assertEqual(base64.b64decode(labels["org.flatpak.commit-metadata.xa.metadata"]), meta.encode() + b"\0\0s")
             self.assertEqual(labels["org.flatpak.commit-metadata.xa.extra-data-sources"], "keep-me")

@@ -112,32 +112,32 @@
   "com.manexim.home": "3342e88301109815bd0714b7150490afeac29e89:0084ed480be4",
   "com.mongodb.Compass": "14f2533d7d25600e8d6463e892350ab333dd025a:ea7a7fbc52ad",
   "com.obsproject.Studio": "f2aa9ce69caa7239ef26660b5889de4f53d9880e:20e14f2f291d:1479eb066d659368",
-  "com.oculusdesktop.Android": "a549f6be732675c1901cb3d07e3fb99d06a083f3:3b2f7f4a78bd",
-  "com.oculusdesktop.Atelier": "84f07ad96acabf3af71f14be0a767924529db568:07055b06b2fa",
-  "com.oculusdesktop.Cabinet": "6dfbdbe08bb2afb04e548ce6b701115e3a57b4a6:07055b06b2fa",
-  "com.oculusdesktop.Drift": "ec8b06343fe8d009da53253ff9312696ce5a5172:07055b06b2fa",
-  "com.oculusdesktop.Lighting": "47f0424c861fe104383b3d272b446d520b1a6cbc:07055b06b2fa",
-  "com.oculusdesktop.Marquee": "436a5d5ad5c670774e94b6b2fa2a2054c2dfa901:07055b06b2fa",
-  "com.oculusdesktop.archives": "65a047c2a1ed9005b6e2a7a2e2fd03f0d0f96ff2:db6cf38583ef:eb511ca0f6894344",
-  "com.oculusdesktop.calculator": "08c2caa38508fda046530e69eb5e6b11e2292393:0084ed480be4",
-  "com.oculusdesktop.calendar": "7aec852b8468de16e97a70f9659ebb940d45e882:8c897d8baf9f",
-  "com.oculusdesktop.camera": "0f92c02238d75584094f7e6b319719c93f676da2:ecf6916dc1f4",
-  "com.oculusdesktop.capnet-assist": "75117f3a6ba52a137e42e137a45038885ee11151:0084ed480be4",
-  "com.oculusdesktop.cellmere": "9d5fb90a7b506ef47fe2e29c9f98c3eb67b2516e:07055b06b2fa",
-  "com.oculusdesktop.code": "13fcec552dd40dc0c2defaf329533708cb7e3495:ccd031661152",
-  "com.oculusdesktop.containers": "582a09d7c6bbedb757ca5e84c9a5e7bebbba43c9:07055b06b2fa",
-  "com.oculusdesktop.fonts": "40f77148b57ec69eb04721fc4418bed64259172c:07055b06b2fa",
-  "com.oculusdesktop.lectern": "944d1f71be4185431295c0cf637caa053fdc50ec:07055b06b2fa",
-  "com.oculusdesktop.mail": "83eb932e2c4c2f687f1d1cf047f83c9dfd7537e8:07055b06b2fa",
-  "com.oculusdesktop.maps": "30e12aa067d32a018a4c3f7c027084a2ff89073c:0041435a116a",
-  "com.oculusdesktop.music": "4872ce74afc183305e8bd232691e720f26dcad61:257032a4a6aa",
-  "com.oculusdesktop.photos": "32b3f7def4da917fa3ad054903e2c8c6c9ccdebf:26580542de5d",
-  "com.oculusdesktop.quill": "991e8578b3ecb7beb7518c3ba36ddc5a1cd680bb:07055b06b2fa",
-  "com.oculusdesktop.screenshot": "dd38d033988ad473c67b5a1840268017b666de20:0084ed480be4",
-  "com.oculusdesktop.strata": "83798a0272d9d6ed862f41e837d6bc5b6e834360:3b2f7f4a78bd",
-  "com.oculusdesktop.tasks": "66de9fcad9ced705c77a8998fc53e7e7bc23180e:751c27b43851",
-  "com.oculusdesktop.videos": "c1c19321c6a318e33649926e76f751b4544fc835:8bf47fb73d14",
-  "com.oculusdesktop.web": "656acab865317113fed8c7d6e1533d5f5a660ee3:07055b06b2fa",
+  "org.orbylis.Android": "a549f6be732675c1901cb3d07e3fb99d06a083f3:3b2f7f4a78bd",
+  "org.orbylis.Atelier": "84f07ad96acabf3af71f14be0a767924529db568:07055b06b2fa",
+  "org.orbylis.Cabinet": "6dfbdbe08bb2afb04e548ce6b701115e3a57b4a6:07055b06b2fa",
+  "org.orbylis.Drift": "ec8b06343fe8d009da53253ff9312696ce5a5172:07055b06b2fa",
+  "org.orbylis.Lighting": "47f0424c861fe104383b3d272b446d520b1a6cbc:07055b06b2fa",
+  "org.orbylis.Marquee": "436a5d5ad5c670774e94b6b2fa2a2054c2dfa901:07055b06b2fa",
+  "org.orbylis.archives": "65a047c2a1ed9005b6e2a7a2e2fd03f0d0f96ff2:db6cf38583ef:eb511ca0f6894344",
+  "org.orbylis.calculator": "08c2caa38508fda046530e69eb5e6b11e2292393:0084ed480be4",
+  "org.orbylis.calendar": "7aec852b8468de16e97a70f9659ebb940d45e882:8c897d8baf9f",
+  "org.orbylis.camera": "0f92c02238d75584094f7e6b319719c93f676da2:ecf6916dc1f4",
+  "org.orbylis.capnet-assist": "75117f3a6ba52a137e42e137a45038885ee11151:0084ed480be4",
+  "org.orbylis.cellmere": "9d5fb90a7b506ef47fe2e29c9f98c3eb67b2516e:07055b06b2fa",
+  "org.orbylis.code": "13fcec552dd40dc0c2defaf329533708cb7e3495:ccd031661152",
+  "org.orbylis.containers": "582a09d7c6bbedb757ca5e84c9a5e7bebbba43c9:07055b06b2fa",
+  "org.orbylis.fonts": "40f77148b57ec69eb04721fc4418bed64259172c:07055b06b2fa",
+  "org.orbylis.lectern": "944d1f71be4185431295c0cf637caa053fdc50ec:07055b06b2fa",
+  "org.orbylis.mail": "83eb932e2c4c2f687f1d1cf047f83c9dfd7537e8:07055b06b2fa",
+  "org.orbylis.maps": "30e12aa067d32a018a4c3f7c027084a2ff89073c:0041435a116a",
+  "org.orbylis.music": "4872ce74afc183305e8bd232691e720f26dcad61:257032a4a6aa",
+  "org.orbylis.photos": "32b3f7def4da917fa3ad054903e2c8c6c9ccdebf:26580542de5d",
+  "org.orbylis.quill": "991e8578b3ecb7beb7518c3ba36ddc5a1cd680bb:07055b06b2fa",
+  "org.orbylis.screenshot": "dd38d033988ad473c67b5a1840268017b666de20:0084ed480be4",
+  "org.orbylis.strata": "83798a0272d9d6ed862f41e837d6bc5b6e834360:3b2f7f4a78bd",
+  "org.orbylis.tasks": "66de9fcad9ced705c77a8998fc53e7e7bc23180e:751c27b43851",
+  "org.orbylis.videos": "c1c19321c6a318e33649926e76f751b4544fc835:8bf47fb73d14",
+  "org.orbylis.web": "656acab865317113fed8c7d6e1533d5f5a660ee3:07055b06b2fa",
   "com.slack.Slack": "e10098ca09a454bbbb9b658f92516e53abc1ecbc:da22c870736c",
   "com.spotify.Client": "a3afae117b3403923846053fac2bdfbc43a20a7d:46bee400d42b",
   "com.valvesoftware.Steam": "6e7846ff7743da4ae2ea28fbfc7ba117182610e8:9b6fdcc7d162:c392e171e632ede3",
@@ -2084,7 +2084,7 @@
    "libxkbcommon.so.0": "e26f44dd67b57cc2",
    "libz.so.1": "bcc97bb783dd4986"
   },
-  "com.oculusdesktop.Android": {
+  "org.orbylis.Android": {
    "libarchive.so.13": "d02c764cbec33e5f",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libcrypto.so.4": "a0487cac9dcb9643",
@@ -2106,7 +2106,7 @@
    "pkgconfig:libarchive": "243dd373d60d2de8",
    "pkgconfig:libsoup-3.0": "716f41ba4ed61225"
   },
-  "com.oculusdesktop.Atelier": {
+  "org.orbylis.Atelier": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgio-2.0.so.0": "7ea7303cd62b0e4a",
    "libglib-2.0.so.0": "96292bb0df286f4f",
@@ -2128,7 +2128,7 @@
    "pkgconfig:marble-9": "07033d6ee38722a7",
    "pkgconfig:marble-core-1": "a6fa46eb0fd44559"
   },
-  "com.oculusdesktop.Cabinet": {
+  "org.orbylis.Cabinet": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgio-2.0.so.0": "7ea7303cd62b0e4a",
    "libglib-2.0.so.0": "96292bb0df286f4f",
@@ -2152,7 +2152,7 @@
    "pkgconfig:marble-core-1": "a6fa46eb0fd44559",
    "pkgconfig:webkitgtk-6.0": "82fa2819ce0c860d"
   },
-  "com.oculusdesktop.Drift": {
+  "org.orbylis.Drift": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libcairo.so.2": "d89988171869bc7a",
    "libgio-2.0.so.0": "7ea7303cd62b0e4a",
@@ -2176,7 +2176,7 @@
    "pkgconfig:marble-9": "07033d6ee38722a7",
    "pkgconfig:marble-core-1": "a6fa46eb0fd44559"
   },
-  "com.oculusdesktop.Lighting": {
+  "org.orbylis.Lighting": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libcairo.so.2": "d89988171869bc7a",
@@ -2201,7 +2201,7 @@
    "pkgconfig:marble-7": "ff15293e3b962d19",
    "pkgconfig:marble-9": "07033d6ee38722a7"
   },
-  "com.oculusdesktop.Marquee": {
+  "org.orbylis.Marquee": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgcc_s.so.1": "91e0dd0a46dcb5ab",
@@ -2232,7 +2232,7 @@
    "pkgconfig:marble-9": "07033d6ee38722a7",
    "pkgconfig:webkitgtk-6.0": "82fa2819ce0c860d"
   },
-  "com.oculusdesktop.archives": {
+  "org.orbylis.archives": {
    "libarchive.so.13": "d02c764cbec33e5f",
    "libavahi-client.so.3": "7a1bc270e1890370",
    "libavahi-common.so.3": "8da6a25512a869bf",
@@ -2270,7 +2270,7 @@
    "pkgconfig:libarchive": "243dd373d60d2de8",
    "pkgconfig:marble-9": "07033d6ee38722a7"
   },
-  "com.oculusdesktop.calculator": {
+  "org.orbylis.calculator": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgio-2.0.so.0": "7ea7303cd62b0e4a",
    "libglib-2.0.so.0": "96292bb0df286f4f",
@@ -2284,7 +2284,7 @@
    "pkgconfig:granite-7": "b0fc788262956b15",
    "pkgconfig:gtk4": "215c67ee933bb259"
   },
-  "com.oculusdesktop.calendar": {
+  "org.orbylis.calendar": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libecal-2.0.so.3": "113452351a262307",
@@ -2323,7 +2323,7 @@
    "pkgconfig:libportal-gtk4": "f554643389015b02",
    "pkgconfig:shumate-1.0": "dd0c887aea3d51f8"
   },
-  "com.oculusdesktop.camera": {
+  "org.orbylis.camera": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
    "libX11.so.6": "1d2e454493d37a1e",
    "libasound.so.2": "123c94a6e5c22d41",
@@ -2368,7 +2368,7 @@
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:libcanberra": "aea19a3b121dbe38"
   },
-  "com.oculusdesktop.capnet-assist": {
+  "org.orbylis.capnet-assist": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgcr-4.so.4": "6ab7141d2f343064",
@@ -2387,7 +2387,7 @@
    "pkgconfig:libadwaita-1": "52499630798821ca",
    "pkgconfig:webkitgtk-6.0": "82fa2819ce0c860d"
   },
-  "com.oculusdesktop.cellmere": {
+  "org.orbylis.cellmere": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -2422,7 +2422,7 @@
    "pkgconfig:pangocairo": "c6d0d1b9f3d87cfd",
    "pkgconfig:poppler-glib": "dcc2258af352dd59"
   },
-  "com.oculusdesktop.code": {
+  "org.orbylis.code": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libeditorconfig.so.0": "179874c392791239",
@@ -2470,7 +2470,7 @@
    "pkgconfig:marble-core-1": "a6fa46eb0fd44559",
    "pkgconfig:pangoft2": "25e7506fd2febd94"
   },
-  "com.oculusdesktop.containers": {
+  "org.orbylis.containers": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libcairo.so.2": "d89988171869bc7a",
    "libghostty-gtk-1.so.0": "3fa5437987c1ec9a",
@@ -2494,7 +2494,7 @@
    "pkgconfig:libsecret-1": "e386683928f229de",
    "pkgconfig:marble-9": "07033d6ee38722a7"
   },
-  "com.oculusdesktop.fonts": {
+  "org.orbylis.fonts": {
    "libarchive.so.13": "d02c764cbec33e5f",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libfontconfig.so.1": "1b0a7e9479518518",
@@ -2522,7 +2522,7 @@
    "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
    "pkgconfig:marble-9": "07033d6ee38722a7"
   },
-  "com.oculusdesktop.lectern": {
+  "org.orbylis.lectern": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -2561,7 +2561,7 @@
    "pkgconfig:pangocairo": "c6d0d1b9f3d87cfd",
    "pkgconfig:poppler-glib": "dcc2258af352dd59"
   },
-  "com.oculusdesktop.mail": {
+  "org.orbylis.mail": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libcamel-1.2.so.68": "fcb6ffb391b89f87",
@@ -2615,7 +2615,7 @@
    "pkgconfig:webkitgtk-6.0": "82fa2819ce0c860d",
    "pkgconfig:webkitgtk-web-process-extension-6.0": "9cf4357342a59081"
   },
-  "com.oculusdesktop.maps": {
+  "org.orbylis.maps": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgcc_s.so.1": "91e0dd0a46dcb5ab",
@@ -2641,7 +2641,7 @@
    "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
    "pkgconfig:shumate-1.0": "dd0c887aea3d51f8"
   },
-  "com.oculusdesktop.music": {
+  "org.orbylis.music": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgdk_pixbuf-2.0.so.0": "6c6371a41619e824",
@@ -2661,7 +2661,7 @@
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:libadwaita-1": "52499630798821ca"
   },
-  "com.oculusdesktop.photos": {
+  "org.orbylis.photos": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libcairo-gobject.so.2": "da1eed2a674f4b76",
    "libcairo.so.2": "d89988171869bc7a",
@@ -2709,7 +2709,7 @@
    "pkgconfig:marble-9": "07033d6ee38722a7",
    "pkgconfig:sqlite3": "138380ce5c2c76fa"
   },
-  "com.oculusdesktop.quill": {
+  "org.orbylis.quill": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -2744,7 +2744,7 @@
    "pkgconfig:pangocairo": "c6d0d1b9f3d87cfd",
    "pkgconfig:poppler-glib": "dcc2258af352dd59"
   },
-  "com.oculusdesktop.screenshot": {
+  "org.orbylis.screenshot": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgdk_pixbuf-2.0.so.0": "6c6371a41619e824",
    "libgio-2.0.so.0": "7ea7303cd62b0e4a",
@@ -2763,7 +2763,7 @@
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:libportal": "777566b5b8695eb9"
   },
-  "com.oculusdesktop.strata": {
+  "org.orbylis.strata": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgio-2.0.so.0": "7ea7303cd62b0e4a",
    "libglib-2.0.so.0": "96292bb0df286f4f",
@@ -2780,7 +2780,7 @@
    "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
    "pkgconfig:marble-9": "07033d6ee38722a7"
   },
-  "com.oculusdesktop.tasks": {
+  "org.orbylis.tasks": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libecal-2.0.so.3": "113452351a262307",
@@ -2813,7 +2813,7 @@
    "pkgconfig:libportal-gtk4": "f554643389015b02",
    "pkgconfig:shumate-1.0": "dd0c887aea3d51f8"
   },
-  "com.oculusdesktop.videos": {
+  "org.orbylis.videos": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -2843,7 +2843,7 @@
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:libadwaita-1": "52499630798821ca"
   },
-  "com.oculusdesktop.web": {
+  "org.orbylis.web": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
    "libcairo.so.2": "d89988171869bc7a",
@@ -4385,7 +4385,7 @@
  },
  "failed": {},
  "pending": [
-  "com.oculusdesktop.code"
+  "org.orbylis.code"
  ],
  "runtime": "349808b6846e1c6b0b6d4f9ce4d807b1e660fd798f0db77fd0110edb11792c9f",
  "runtime_content": "1383951582f1dc272d7bc05ca670337d58b1c1bc4bcbd0481bf16831be4b1305"

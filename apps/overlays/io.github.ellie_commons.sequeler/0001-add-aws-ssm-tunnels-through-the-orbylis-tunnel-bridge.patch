@@ -38,7 +38,7 @@ index 365c20d..bca6f00 100644
      }
  
 +    /**
-+     * An AWS SSM tunnel through the Oculus Desktop tunnel bridge, with the user's AWS profile on the host. Unlike an SSH tunnel
++     * An AWS SSM tunnel through the Orbylis Desktop tunnel bridge, with the user's AWS profile on the host. Unlike an SSH tunnel
 +     * it needs no thread of ours to forward the data: this returns once the local port is open, and the bridge keeps the
 +     * tunnel until ssh_tunnel_close () (or until this app goes away).
 +     */
@@ -109,7 +109,7 @@ index 0000000..2189577
 +++ b/src/Services/TunnelBridge.vala
 @@ -0,0 +1,88 @@
 +/*
-+* Copyright (c) 2026 Oculus Desktop Project
++* Copyright (c) 2026 Orbylis Desktop Project
 +*
 +* This program is free software; you can redistribute it and/or
 +* modify it under the terms of the GNU General Public
@@ -128,24 +128,24 @@ index 0000000..2189577
 +*/
 +
 +/**
-+ * AWS SSM tunnels through Oculus Desktop's tunnel bridge (com.oculusdesktop.TunnelBridge): a host service that runs
++ * AWS SSM tunnels through Orbylis Desktop's tunnel bridge (org.orbylis.TunnelBridge): a host service that runs
 + * `aws ssm start-session` with the user's own AWS profiles. This app never sees ~/.aws or the aws command; it names a profile, an
 + * instance and the database's address, and gets a port on 127.0.0.1 back.
 + */
 +public class Sequeler.Services.TunnelBridge : Object {
-+    private const string BUS_NAME = "com.oculusdesktop.TunnelBridge";
-+    private const string OBJECT_PATH = "/com/oculusdesktop/TunnelBridge";
++    private const string BUS_NAME = "org.orbylis.TunnelBridge";
++    private const string OBJECT_PATH = "/org/orbylis/TunnelBridge";
 +    // `aws ssm start-session` may wait for the Session Manager plugin for a while
 +    private const int OPEN_TIMEOUT_MS = 60000;
 +    private const int LIST_TIMEOUT_MS = 2000;
 +
 +    private static string describe (Error e) {
 +        if (e is DBusError.SERVICE_UNKNOWN || e is DBusError.NAME_HAS_NO_OWNER) {
-+            return _("AWS tunnels need the Oculus Desktop tunnel service, which is not running.");
++            return _("AWS tunnels need the Orbylis Desktop tunnel service, which is not running.");
 +        }
 +
 +        if (e is DBusError.ACCESS_DENIED && !e.message.contains ("not allowed")) {
-+            return _("AWS tunnels need the Oculus Desktop tunnel service.");
++            return _("AWS tunnels need the Orbylis Desktop tunnel service.");
 +        }
 +
 +        DBusError.strip_remote_error (e);
@@ -256,7 +256,7 @@ index a561044..ff9aa37 100644
          ssh_switch_grid.attach (ssh_switch_container, 1, 0, 1, 1);
          ssh_grid.attach (ssh_switch_grid, 0, 0, 2, 1);
  
-+        // How the tunnel is made: through an SSH server, or through AWS Systems Manager (Oculus Desktop's tunnel service uses the
++        // How the tunnel is made: through an SSH server, or through AWS Systems Manager (Orbylis Desktop's tunnel service uses the
 +        // AWS profiles of the host account)
 +        ssh_type_label = new Sequeler.Partials.LabelForm (_("Tunnel Type:"));
 +        ssh_type_combo = new Gtk.ComboBoxText ();
@@ -305,7 +305,7 @@ index a561044..ff9aa37 100644
 +        return ssh_type_combo.active == 1;
 +    }
 +
-+    /** The AWS profiles of the host account, from the Oculus Desktop tunnel service; without it the list stays empty. */
++    /** The AWS profiles of the host account, from the Orbylis Desktop tunnel service; without it the list stays empty. */
 +    private void load_aws_profiles (string? select = null) {
 +        aws_profile_combo.remove_all ();
 +

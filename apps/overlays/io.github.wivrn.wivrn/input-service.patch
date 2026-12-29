@@ -21,7 +21,7 @@ index b441c9f..812a533 100644
  {
 -wivrn::fd_base open_uinput_or_throw(int flags = O_WRONLY)
 +// The sandbox has no /dev/uinput. A service of this app makes the three devices and hands over their descriptors
-+// (share/oculus-service), for someone at the computer who was allowed to
++// (share/orbylis-service), for someone at the computer who was allowed to
 +wivrn::fd_base open_from_service(const char * kind)
  {
 -	constexpr std::array paths = {"/dev/uinput", "/dev/input/uinput"};
@@ -35,9 +35,9 @@ index b441c9f..812a533 100644
 +	if (bus)
 +		reply = g_dbus_connection_call_with_unix_fd_list_sync(
 +		        bus,
-+		        "com.oculusdesktop.Services.io.github.wivrn.wivrn.input",
-+		        "/com/oculusdesktop/Input",
-+		        "com.oculusdesktop.Services.io.github.wivrn.wivrn.input",
++		        "org.orbylis.Services.io.github.wivrn.wivrn.input",
++		        "/org/orbylis/Input",
++		        "org.orbylis.Services.io.github.wivrn.wivrn.input",
 +		        "Open",
 +		        g_variant_new("(s)", kind),
 +		        G_VARIANT_TYPE("(h)"),

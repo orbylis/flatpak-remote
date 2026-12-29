@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the Oculus images of the Fedora apps in apps/fedora-apps.txt into <outdir>/<app id>.oci and write
+# Build the Orbylis images of the Fedora apps in apps/fedora-apps.txt into <outdir>/<app id>.oci and write
 # <outdir>/fingerprint (what they were built from: Fedora's image digests, the runtime version and the retarget script).
 #   mirror-fedora-apps.sh <outdir>
 set -euo pipefail

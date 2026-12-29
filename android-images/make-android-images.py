@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the Android image extensions of com.oculusdesktop.Android as OCI Flatpak images.
+"""Build the Android image extensions of org.orbylis.Android as OCI Flatpak images.
 
 usage: make-android-images.py <out-dir> [--channel NAME=FILE.json ...]
 
-The images are Waydroid's own (LineageOS), and Oculus stores and redistributes none of them: each extension is Flatpak
+The images are Waydroid's own (LineageOS), and Orbylis stores and redistributes none of them: each extension is Flatpak
 extra data, the download address, size and sha256 that Waydroid's update channel names, and the user's machine fetches
 the file from there. apply_extra unpacks it. --channel reads a channel from a file instead of ota.waydro.id (tests).
 
@@ -21,7 +21,7 @@ import urllib.request
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 
-PREFIX = "com.oculusdesktop.Android.Images."
+PREFIX = "org.orbylis.Android.Images."
 CHANNELS = {
     "Vanilla": "https://ota.waydro.id/system/lineage/waydroid_x86_64/VANILLA.json",
     "Gapps": "https://ota.waydro.id/system/lineage/waydroid_x86_64/GAPPS.json",
@@ -30,7 +30,7 @@ CHANNELS = {
 
 # waydroid-nvidia's released files (github.com/Shiro836/waydroid-nvidia), for computers whose only GPU is NVIDIA. MIT,
 # Apache-2.0 and BSD-3-Clause; pinned, so a new release is a change here that someone has looked at
-NVIDIA_ID = "com.oculusdesktop.Android.Nvidia"
+NVIDIA_ID = "org.orbylis.Android.Nvidia"
 NVIDIA_TAG = "v0.4.0"
 _NVIDIA = "https://github.com/Shiro836/waydroid-nvidia"
 NVIDIA_SOURCES = [
@@ -47,11 +47,11 @@ NVIDIA_SOURCES = [
     )
 ]
 
-# Oculus's build of its composer (github.com/oculus-desktop/oculus-waydroid-composer): the same source and patches
+# Orbylis's build of its composer (github.com/orbylis/orbylis-waydroid-composer): the same source and patches
 # plus ours, which makes an app's window the size of the app. Its version starts with NVIDIA_TAG's
 NVIDIA_SOURCES.append({
     "file": "hwcomposer.waydroid.so",
-    "url": f"https://github.com/oculus-desktop/oculus-waydroid-composer/releases/download/{NVIDIA_TAG}-1/"
+    "url": f"https://github.com/orbylis/orbylis-waydroid-composer/releases/download/{NVIDIA_TAG}-1/"
            "hwcomposer.waydroid.so",
     "size": 683464,
     "sha256": "e1be1a575010154f1f1b06a7594516e23d10c12a8d6054c1ba82471e96baff29",
@@ -97,10 +97,10 @@ def build(out, channels):
         for variant, channel in channels.items():
             source = dict(newest(channel), file="image.zip")
             extra.build_extra_data(cfg, PREFIX + variant, branch, [source], HERE / "apply_extra",
-                                   out / f"{variant}.oci", tmp, "oculus android image extension")
+                                   out / f"{variant}.oci", tmp, "orbylis android image extension")
             fingerprint.update(f"{variant} {source['sha256']} {source['url']}\n".encode())
         extra.build_extra_data(cfg, NVIDIA_ID, branch, NVIDIA_SOURCES, HERE / "apply_extra_nvidia",
-                               out / "Nvidia.oci", tmp, "oculus android nvidia extension")
+                               out / "Nvidia.oci", tmp, "orbylis android nvidia extension")
     for path in (HERE / "apply_extra_nvidia", HERE / "apply_extra", HERE / "make-android-images.py", ROOT / "config.env"):
         fingerprint.update(path.read_bytes())
     (out / "fingerprint").write_text(fingerprint.hexdigest()[:16] + "\n")

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Point a mirrored Fedora runtime extension that has extra data at the Oculus runtime.
+"""Point a mirrored Fedora runtime extension that has extra data at the Orbylis runtime.
 
-usage: retarget-extension.py <src-oci-dir> <out-oci-dir> <oculus-version>
+usage: retarget-extension.py <src-oci-dir> <out-oci-dir> <orbylis-version>
 
 Flatpak runs an extension's apply_extra in the runtime named by the extension's own `runtime=` line. Fedora's extensions
-name org.fedoraproject.Platform, which Oculus machines do not have (our runtime is Fedora's image renamed to
-com.oculusdesktop.Platform), so installing one with extra data (org.fedoraproject.Platform.Codecs.openh264) aborted with
+name org.fedoraproject.Platform, which Orbylis machines do not have (our runtime is Fedora's image renamed to
+org.orbylis.Platform), so installing one with extra data (org.fedoraproject.Platform.Codecs.openh264) aborted with
 "runtime/org.fedoraproject.Platform/x86_64/f45 not installed". The [Runtime] runtime= and sdk= lines are rewritten the
 same way build-layered.py rewrites the runtime's own. Fedora's layers stay untouched (referenced by digest); one small
 layer carries the new `metadata` file.
@@ -35,9 +35,9 @@ def retarget_runtime_lines(text, version, arch="x86_64"):
         if line.startswith("["):
             section = line
         elif section == "[Runtime]" and line.startswith("runtime="):
-            line = f"runtime=com.oculusdesktop.Platform/{arch}/{version}"
+            line = f"runtime=org.orbylis.Platform/{arch}/{version}"
         elif section == "[Runtime]" and line.startswith("sdk="):
-            line = f"sdk=com.oculusdesktop.Sdk/{arch}/{version}"
+            line = f"sdk=org.orbylis.Sdk/{arch}/{version}"
         out.append(line)
     return "\n".join(out) + "\n"
 
@@ -89,7 +89,7 @@ def retarget(src_dir, out_dir, version):
                 and k != "org.flatpak.commit-metadata.ostree.ref-binding" and k != "org.flatpak.commit-metadata.xa.extra-data-sources"]:
         del labels[key]    # sizes and the commit id no longer describe this image
     config.setdefault("rootfs", {"type": "layers", "diff_ids": []})["diff_ids"].append(diff_id)
-    config.setdefault("history", []).append({"created_by": "oculus runtime retarget"})
+    config.setdefault("history", []).append({"created_by": "orbylis runtime retarget"})
     config_digest, config_size = bl.add_blob(out, json.dumps(config).encode())
     new_manifest = dict(manifest)
     new_manifest["config"] = {"mediaType": bl.MT_CONFIG, "digest": config_digest, "size": config_size}

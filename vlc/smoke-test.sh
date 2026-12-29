@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run the VLC extension's tree in a Fedora container as Oculus apps will: mounted at /app/extensions/vlc, with no libvlc in /usr
+# Run the VLC extension's tree in a Fedora container as Orbylis apps will: mounted at /app/extensions/vlc, with no libvlc in /usr
 # (the libraries libvlc's plugins link to are installed, as the Platform provides them).
 #   smoke-test.sh <tree>        <tree> is what EXT_TREE_OUT=<dir> vlc/build.sh made
 # Needs host podman.

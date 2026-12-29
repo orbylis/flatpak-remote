@@ -1,10 +1,10 @@
 #!/usr/bin/python3
-"""Command-line stand-ins for programs Lutris would run on the host, speaking to Oculus Desktop's sandbox bridges.
+"""Command-line stand-ins for programs Lutris would run on the host, speaking to Orbylis Desktop's sandbox bridges.
 
 Installed twice, under the names Lutris looks for:
-  oculus-flatpak     a few `flatpak` commands (list, run, install) for com.oculusdesktop.AppBridge
-  pantheon-terminal  `pantheon-terminal -e <script>`: runs the script in a new Oculus Terminal tab, inside this
-                     app's own sandbox (com.oculusdesktop.terminal.Launcher)
+  orbylis-flatpak     a few `flatpak` commands (list, run, install) for org.orbylis.AppBridge
+  pantheon-terminal  `pantheon-terminal -e <script>`: runs the script in a new Orbylis Terminal tab, inside this
+                     app's own sandbox (org.orbylis.terminal.Launcher)
 
 Both wait for the service's Exited signal and exit with that status, so Lutris's process tracking works. Nothing here
 can name another app or program on the host: the services decide what runs (docs/adr/0016-sandbox-bridges.md).
@@ -19,8 +19,8 @@ gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib  # noqa: E402
 
 NOT_AVAILABLE = 127  # the shell's "command not found": Lutris hides the option
-TERMINAL = ("com.oculusdesktop.terminal.Launcher", "/com/oculusdesktop/terminal/Launcher", "com.oculusdesktop.terminal.Launcher")
-BRIDGE = ("com.oculusdesktop.AppBridge", "/com/oculusdesktop/AppBridge", "com.oculusdesktop.AppBridge")
+TERMINAL = ("org.orbylis.terminal.Launcher", "/org/orbylis/terminal/Launcher", "org.orbylis.terminal.Launcher")
+BRIDGE = ("org.orbylis.AppBridge", "/org/orbylis/AppBridge", "org.orbylis.AppBridge")
 
 # `flatpak run` options that would give the target more access than this app has, or change what runs. The bridge refuses
 # them too (confused deputy), so they are not forwarded; permissions are dropped with a warning, --command is an error.
@@ -129,7 +129,7 @@ def flatpak_run(args):
         elif arg in ("--arch", "--branch", "--installation"):
             options[arg[2:]] = next(it, "")
         elif arg == "--command" or arg.startswith("--command="):
-            warn("--command is not available through the Oculus app bridge")
+            warn("--command is not available through the Orbylis app bridge")
             return 2
         elif arg.split("=")[0] in PERMISSION_OPTIONS:
             warn(f"ignoring {arg.split('=')[0]}: the bridge does not pass permissions on")
@@ -162,10 +162,10 @@ def flatpak_install(args):
 def flatpak_main(args):
     commands = {"list": flatpak_list, "run": flatpak_run, "install": flatpak_install}
     if args[:1] == ["--version"]:
-        print("Flatpak (Oculus Desktop app bridge)")
+        print("Flatpak (Orbylis Desktop app bridge)")
         return 0
     if not args or args[0] not in commands:
-        warn(f"{args[0] if args else ''}: not available through the Oculus app bridge (list, run and install are)")
+        warn(f"{args[0] if args else ''}: not available through the Orbylis app bridge (list, run and install are)")
         return 2
     return commands[args[0]](args[1:])
 

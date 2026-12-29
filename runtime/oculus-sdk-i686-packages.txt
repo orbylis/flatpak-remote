@@ -1,6 +1,0 @@
-# 32-bit toolchain pieces in com.oculusdesktop.Sdk (runtime/make-delta.sh), for apps that build i686 helpers
-glibc-devel
-libstdc++-devel
-libgcc
-libstdc++
-libatomic

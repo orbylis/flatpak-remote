@@ -1,4 +1,4 @@
-# What com.oculusdesktop.Sdk.Extension.cef adds for building: headers, the wrapper's sources and FindCEF.cmake.
+# What org.orbylis.Sdk.Extension.cef adds for building: headers, the wrapper's sources and FindCEF.cmake.
 cef-devel
 
 -cef

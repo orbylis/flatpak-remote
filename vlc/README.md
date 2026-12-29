@@ -1,4 +1,4 @@
-# com.oculusdesktop.Platform.Vlc
+# org.orbylis.Platform.Vlc
 
 Fedora 45's **libvlc** (`vlc-libs` 3.0: `libvlc` and `libvlccore`; `vlc-plugins-base`, `vlc-plugin-ffmpeg` and `vlc-plugin-pulseaudio`: the plugins), for apps that play media through the library:
 Lutris's runners and installers, and launchers that embed it. Not the VLC player. General: any app declares it.
@@ -7,7 +7,7 @@ Lutris's runners and installers, and launchers that embed it. Not the VLC player
 
 ```yaml
 add-extensions:
-  com.oculusdesktop.Platform.Vlc:
+  org.orbylis.Platform.Vlc:
     directory: extensions/vlc
     version: "27.0"
     add-ld-path: lib64

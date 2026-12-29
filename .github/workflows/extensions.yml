@@ -1,7 +1,7 @@
 name: Wine, Java, Mono, VLC, GTK 2, Qt 6, CEF and umu extensions
 
-# com.oculusdesktop.Platform.Wine, .Mono, .Vlc, .Gtk2, .Jre<N> and .Jdk<N>: general extensions that apps (Lutris first) declare under add-extensions,
-# as Steam declares Compat.i386. com.oculusdesktop.Platform.Qt6 comes with com.oculusdesktop.Sdk.Extension.qt6, to build against (qt6/), as is .Cef (cef/).
+# org.orbylis.Platform.Wine, .Mono, .Vlc, .Gtk2, .Jre<N> and .Jdk<N>: general extensions that apps (Lutris first) declare under add-extensions,
+# as Steam declares Compat.i386. org.orbylis.Platform.Qt6 comes with org.orbylis.Sdk.Extension.qt6, to build against (qt6/), as is .Cef (cef/).
 # Built from Fedora's RPMs (Java: Adoptium's Temurin RPMs, signature checked against a key
 # pinned by fingerprint in java/adoptium.env), published as OCI images like Compat.i386 and listed in the index.
 # Each follows its packages: it is rebuilt when the resolved package set or how it is packed changed (state/extension-<name>.json).
@@ -68,21 +68,21 @@ jobs:
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y skopeo
           name=$(echo "${{ matrix.ext }}" | sed 's/^./\U&/')
           group=Platform; if [ "$name" = Umu ]; then group=Gaming; fi
-          scripts/publish-oci.sh out/ext.oci "com.oculusdesktop.$group.$name"
+          scripts/publish-oci.sh out/ext.oci "org.orbylis.$group.$name"
           # An extension that is built against (qt6, cef) also has its SDK half
-          if [ -d out/ext-sdk.oci ]; then scripts/publish-oci.sh out/ext-sdk.oci "com.oculusdesktop.Sdk.Extension.${{ matrix.ext }}"; fi
+          if [ -d out/ext-sdk.oci ]; then scripts/publish-oci.sh out/ext-sdk.oci "org.orbylis.Sdk.Extension.${{ matrix.ext }}"; fi
       - name: Record the signature and the build
         if: steps.plan.outputs.changed == 'true'
         run: |
           scripts/commit-signatures.sh
           echo '{"fingerprint": "${{ steps.plan.outputs.fingerprint }}"}' > "state/extension-${{ matrix.ext }}.json"
-          git config user.name "oculus-flatpak-bot"
-          git config user.email "noreply@oculus-desktop.invalid"
+          git config user.name "orbylis-flatpak-bot"
+          git config user.email "noreply@orbylis-desktop.invalid"
           git add "state/extension-${{ matrix.ext }}.json"
           git commit -m "Record published ${{ matrix.ext }} extension"
           for attempt in 1 2 3 4 5; do

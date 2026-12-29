@@ -1,0 +1,31 @@
+# Packages added on top of Fedora's Platform runtime (base-platform-packages.txt).
+# They come from the Orbylis Pantheon repo (ghcr.io/orbylis/pantheon-repo).
+orbylis-granite
+orbylis-granite7
+orbylis-icons
+orbylis-stylesheet
+orbylis-granite6
+# Orbylis widgets shared by apps, and the client for the model service (packages/specs/orbylis-marble)
+orbylis-marble-core
+orbylis-marble6
+orbylis-marble7
+orbylis-marble9
+# Draws an app's panel indicator from inside its sandbox: `org.orbylis.panel --indicator=`
+orbylis-wingpanel
+# GTK 4 terminal widget on libghostty-vt (Orbylis Terminal, Orbylis Code)
+libghostty-gtk
+libghostty-vt
+# Parental web filtering inside sandboxes: the NSS module named in the runtime's hosts line. Our rebuild of Fedora's
+# package, which also blocks a listed site's subdomains.
+malcontent-libs
+# Runs Chromium's and Electron's sandbox inside Flatpak; shared by every such app (packages/specs/orbylis-zypak)
+zypak
+# Fedora Rawhide's GLib, rebuilt (packages/specs/orbylis-glib2), for XDG Intents
+glib2
+# Fedora's GStreamer base libraries and plugins, rebuilt (packages/specs/orbylis-gstreamer1-plugins-base): Fedora's
+# GL colour conversion crashes NVIDIA's driver when a WebKitGTK app plays video
+gstreamer1-plugins-base
+# Fedora's libportal, rebuilt (packages/specs/orbylis-libportal): with Fedora's, an app that destroys its window from a
+# portal request's callback crashes (Tasks and Mail did on close)
+libportal
+libportal-gtk4

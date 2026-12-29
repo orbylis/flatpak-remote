@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.oculusdesktop.ExtraCodecs</id>
+  <id>org.orbylis.ExtraCodecs</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Extra Codecs</name>
   <summary>Play more video and audio formats, including H.264 and H.265</summary>
-  <developer id="com.oculusdesktop">
-    <name>Oculus Desktop</name>
+  <developer id="org.orbylis">
+    <name>Orbylis Desktop</name>
   </developer>
   <description>
     <p>
-      Adds the video and audio decoders that Oculus Desktop cannot include by default, so Videos, Web and your other apps
+      Adds the video and audio decoders that Orbylis Desktop cannot include by default, so Videos, Web and your other apps
       can play H.264, H.265 (HEVC), VVC and HEIF/HEIC files.
     </p>
     <p>
-      The codecs come from RPM Fusion and are downloaded to your computer when you install this. Oculus Desktop does not
+      The codecs come from RPM Fusion and are downloaded to your computer when you install this. Orbylis Desktop does not
       distribute them. Some of these formats are covered by patents in some countries, and a license may be needed to use
       them there. You are responsible for making sure your use is permitted where you live.
     </p>
     <p>Open apps you already have running again after installing, so they pick up the new codecs.</p>
   </description>
-  <icon type="stock">com.oculusdesktop.ExtraCodecs</icon>
-  <url type="homepage">https://oculusdesktop.com</url>
-  <url type="bugtracker">https://github.com/oculus-desktop/os-image/issues</url>
+  <icon type="stock">org.orbylis.ExtraCodecs</icon>
+  <url type="homepage">https://orbylis.org</url>
+  <url type="bugtracker">https://github.com/orbylis/issues/issues</url>
   <categories>
     <category>AudioVideo</category>
     <category>Video</category>

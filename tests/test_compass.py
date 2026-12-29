@@ -1,4 +1,4 @@
-"""MongoDB Compass: Flathub's package, built on the Oculus runtime in place of the Electron BaseApp."""
+"""MongoDB Compass: Flathub's package, built on the Orbylis runtime in place of the Electron BaseApp."""
 import pathlib
 import subprocess
 import tempfile
@@ -31,7 +31,7 @@ class CompassTest(unittest.TestCase):
     def test_the_base_app_is_dropped_and_the_modules_stay(self):
         manifest = retarget.build(compass(), "27.0", APP)[0]
         self.assertNotIn("base", manifest)
-        self.assertEqual(manifest["runtime"], "com.oculusdesktop.Platform")
+        self.assertEqual(manifest["runtime"], "org.orbylis.Platform")
         self.assertEqual(manifest["runtime-version"], "27.0")
         self.assertEqual([m["name"] for m in manifest["modules"]], ["run", "compass"])
         self.assertEqual(manifest["modules"][0]["sources"], compass()["modules"][0]["sources"])

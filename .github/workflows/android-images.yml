@@ -1,7 +1,7 @@
 name: Android images
 
-# The Android images of com.oculusdesktop.Android: extra-data extensions, so the user's machine downloads them from
-# Waydroid's servers and Oculus stores none (android-images/).
+# The Android images of org.orbylis.Android: extra-data extensions, so the user's machine downloads them from
+# Waydroid's servers and Orbylis stores none (android-images/).
 
 on:
   schedule:
@@ -55,13 +55,13 @@ jobs:
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y skopeo
           for variant in Vanilla Gapps Vendor; do
-            scripts/publish-oci.sh "out/$variant.oci" "com.oculusdesktop.android.images.${variant,,}"
+            scripts/publish-oci.sh "out/$variant.oci" "org.orbylis.android.images.${variant,,}"
           done
-          scripts/publish-oci.sh out/Nvidia.oci com.oculusdesktop.android.nvidia
+          scripts/publish-oci.sh out/Nvidia.oci org.orbylis.android.nvidia
       - name: Record the signatures
         if: always()
         run: scripts/commit-signatures.sh
@@ -70,8 +70,8 @@ jobs:
         if: steps.new.outputs.publish == 'true'
         run: |
           echo '{"fingerprint": "${{ steps.new.outputs.fingerprint }}"}' > state/android-images.json
-          git config user.name "oculus-flatpak-bot"
-          git config user.email "noreply@oculus-desktop.invalid"
+          git config user.name "orbylis-flatpak-bot"
+          git config user.email "noreply@orbylis-desktop.invalid"
           git add state/android-images.json
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "changed=true" >> "$GITHUB_OUTPUT"

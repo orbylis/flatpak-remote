@@ -3,7 +3,7 @@
 # leaves out llvm-libs and clang-libs, whose libraries Fedora's SDK doesn't ship either, so doxygen and perf don't run here.
 libsoup
 libsoup-devel
-# Approved libraries (runtime + -devel), see oculus-platform-fedora-packages.txt
+# Approved libraries (runtime + -devel), see orbylis-platform-fedora-packages.txt
 libical
 libical-devel
 libcanberra-devel
@@ -67,15 +67,15 @@ cairomm1.16
 cairomm1.16-devel
 pangomm2.48
 pangomm2.48-devel
-# libvala (runtime + -devel), see oculus-platform-fedora-packages.txt
+# libvala (runtime + -devel), see orbylis-platform-fedora-packages.txt
 libvala
 libvala-devel
-# libhandy and libssh2 (runtime + -devel), see oculus-platform-fedora-packages.txt
+# libhandy and libssh2 (runtime + -devel), see orbylis-platform-fedora-packages.txt
 libhandy
 libhandy-devel
 libssh2
 libssh2-devel
-# Code's remaining bundled libraries (runtime + -devel), see oculus-platform-fedora-packages.txt
+# Code's remaining bundled libraries (runtime + -devel), see orbylis-platform-fedora-packages.txt
 gtkspell3
 gtkspell3-devel
 editorconfig-libs
@@ -88,7 +88,7 @@ libgit2-glib
 libgit2-glib-devel
 ctags
 # Apps elementary preinstalls (Papers, font-viewer, File Roller, Maps, Captive Network Assistant) and their libraries
-# (runtime + -devel), see oculus-platform-fedora-packages.txt
+# (runtime + -devel), see orbylis-platform-fedora-packages.txt
 djvulibre
 djvulibre-devel
 exempi
@@ -111,18 +111,18 @@ gstreamer1-plugins-bad-free-extras
 gstreamer1-plugins-ugly-free
 # GStreamer wrapper for OpenH264 (it comes from Fedora's main repo; the Cisco binary itself arrives through the mirrored org.fedoraproject.Platform.Codecs.openh264 extension, downloaded on the user's machine)
 gstreamer1-plugin-openh264
-# GTK 4 editor widget and spell checker for Oculus Code (runtime + -devel)
+# GTK 4 editor widget and spell checker for Orbylis Code (runtime + -devel)
 gtksourceview5
 gtksourceview5-devel
 libspelling
 libspelling-devel
-# AppIndicator tray icons, GTK 3 (runtime + -devel), see oculus-platform-fedora-packages.txt
+# AppIndicator tray icons, GTK 3 (runtime + -devel), see orbylis-platform-fedora-packages.txt
 libayatana-appindicator-gtk3
 libayatana-appindicator-gtk3-devel
-# libpwquality (runtime + -devel), see oculus-platform-fedora-packages.txt
+# libpwquality (runtime + -devel), see orbylis-platform-fedora-packages.txt
 libpwquality
 libpwquality-devel
-# Oculus Photos: metadata, raw development and camera import (runtime + -devel), see oculus-platform-fedora-packages.txt
+# Orbylis Photos: metadata, raw development and camera import (runtime + -devel), see orbylis-platform-fedora-packages.txt
 libgexiv2
 libgexiv2-devel
 LibRaw-devel

@@ -1,6 +1,6 @@
 name: Proton-GE
 
-# com.oculusdesktop.Gaming.Proton-GE, shared by Steam, Lutris and openbnet. It follows GloriousEggroll's releases;
+# org.orbylis.Gaming.Proton-GE, shared by Steam, Lutris and openbnet. It follows GloriousEggroll's releases;
 # the user's machine downloads the release from GitHub (proton-ge/build.py).
 
 on:
@@ -57,10 +57,10 @@ jobs:
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y skopeo
-          scripts/publish-oci.sh out/ext.oci com.oculusdesktop.Gaming.Proton-GE
+          scripts/publish-oci.sh out/ext.oci org.orbylis.Gaming.Proton-GE
       - name: Record the signatures
         if: always()
         run: scripts/commit-signatures.sh
@@ -69,8 +69,8 @@ jobs:
         if: steps.new.outputs.publish == 'true'
         run: |
           echo '{"fingerprint": "${{ steps.new.outputs.fingerprint }}"}' > state/proton-ge.json
-          git config user.name "oculus-flatpak-bot"
-          git config user.email "noreply@oculus-desktop.invalid"
+          git config user.name "orbylis-flatpak-bot"
+          git config user.email "noreply@orbylis-desktop.invalid"
           git add state/proton-ge.json
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "changed=true" >> "$GITHUB_OUTPUT"

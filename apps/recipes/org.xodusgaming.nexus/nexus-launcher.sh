@@ -1,9 +1,9 @@
 #!/bin/sh
-# The GPU, which games inherit. The Dock and the Applications menu choose one and say for whom (OCULUS_GPU_APP). Started
+# The GPU, which games inherit. The Dock and the Applications menu choose one and say for whom (ORBYLIS_GPU_APP). Started
 # any other way (a link, a file, a terminal) whatever GPU variables are here are left over from the starter: use the
-# choice oculus-settings-daemon wrote. A NAME=value line sets a variable, a bare NAME removes it.
-gpu_choice=${XDG_CONFIG_HOME:-}/oculus-gpu.env
-case ${OCULUS_GPU_APP:-} in
+# choice orbylis-settings-daemon wrote. A NAME=value line sets a variable, a bare NAME removes it.
+gpu_choice=${XDG_CONFIG_HOME:-}/orbylis-gpu.env
+case ${ORBYLIS_GPU_APP:-} in
     org.xodusgaming.nexus*|xodus-nexus-*) ;;
     *)
         if [ -r "$gpu_choice" ]; then

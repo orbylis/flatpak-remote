@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build com.oculusdesktop.Platform.Qt6 (Fedora's Qt 6 to run apps) and com.oculusdesktop.Sdk.Extension.qt6 (the same plus
+# Build org.orbylis.Platform.Qt6 (Fedora's Qt 6 to run apps) and org.orbylis.Sdk.Extension.qt6 (the same plus
 # headers, CMake files and tools, to build them), both from one resolution so they always match.
 #
 # Fedora builds Qt for /usr. Both extensions keep that layout under one root, and it works from there with:
@@ -77,28 +77,28 @@ got=$(rpm -q --qf '%{version}-%{release}' qt6-qtbase-devel)
 # fetch <repository> <commit> <dir>
 fetch() {
     git init -q "$3"
-    git -C "$3" fetch -q --depth 1 "https://github.com/oculus-desktop/$1" "$2"
+    git -C "$3" fetch -q --depth 1 "https://github.com/orbylis/$1" "$2"
     git -C "$3" checkout -q FETCH_HEAD
 }
 theme=${QT_THEME_SRC:-}
 granite=${GRANITE_SRC:-}
 stylesheet=${STYLESHEET_SRC:-}
-if [ -z "$theme" ]; then theme=$work/theme; fetch oculus-qt-theme "$QT_THEME_COMMIT" "$theme"; fi
-if [ -z "$stylesheet" ]; then stylesheet=$work/stylesheet; fetch oculus-stylesheet "$STYLESHEET_COMMIT" "$stylesheet"; fi
-if [ -z "$granite" ]; then granite=$work/granite; fetch oculus-granite "$GRANITE_COMMIT" "$granite"; fi
+if [ -z "$theme" ]; then theme=$work/theme; fetch orbylis-qt-theme "$QT_THEME_COMMIT" "$theme"; fi
+if [ -z "$stylesheet" ]; then stylesheet=$work/stylesheet; fetch orbylis-stylesheet "$STYLESHEET_COMMIT" "$stylesheet"; fi
+if [ -z "$granite" ]; then granite=$work/granite; fetch orbylis-granite "$GRANITE_COMMIT" "$granite"; fi
 cmake -S "$theme" -B "$work/theme-build" -DCMAKE_BUILD_TYPE=Release -DSTYLESHEET="$stylesheet/src/gtk-4.0" \
     -DGRANITE_STYLES="$granite/lib/Styles" >/dev/null
-cmake --build "$work/theme-build" --parallel --target oculus-style oculus-platformtheme oculus-decoration
+cmake --build "$work/theme-build" --parallel --target orbylis-style orbylis-platformtheme orbylis-decoration
 for tree in "$work/run/tree" "$work/dev/tree"; do
     for kind in styles platformthemes wayland-decoration-client; do
         mkdir -p "$tree/lib64/qt6/plugins/$kind"
         cp "$work/theme-build/plugins/$kind"/*.so "$tree/lib64/qt6/plugins/$kind/"
-        strip "$tree/lib64/qt6/plugins/$kind"/liboculus-*.so
+        strip "$tree/lib64/qt6/plugins/$kind"/liborbylis-*.so
     done
 done
 
 check_links "$work/run/tree"
 check_links "$work/dev/tree"
 
-EXT_TREE_OUT=${EXT_TREE_OUT:-} finish_extension "$work/run/tree" com.oculusdesktop.Platform.Qt6 "$out" "$branch"
-EXT_TREE_OUT=${EXT_TREE_OUT:+$EXT_TREE_OUT-sdk} finish_extension "$work/dev/tree" com.oculusdesktop.Sdk.Extension.qt6 "${out%.oci}-sdk.oci" "$branch"
+EXT_TREE_OUT=${EXT_TREE_OUT:-} finish_extension "$work/run/tree" org.orbylis.Platform.Qt6 "$out" "$branch"
+EXT_TREE_OUT=${EXT_TREE_OUT:+$EXT_TREE_OUT-sdk} finish_extension "$work/dev/tree" org.orbylis.Sdk.Extension.qt6 "${out%.oci}-sdk.oci" "$branch"

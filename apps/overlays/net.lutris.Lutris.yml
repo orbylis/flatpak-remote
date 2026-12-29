@@ -1,7 +1,7 @@
-# Flathub's Lutris rebuilt on the Oculus runtime, with a tighter sandbox (docs/adr/0015). Built like Steam
-# (apps/overlays/com.valvesoftware.Steam.yml): 32-bit userspace and drivers from the Oculus i386 extensions, overlay tools
+# Flathub's Lutris rebuilt on the Orbylis runtime, with a tighter sandbox (docs/adr/0015). Built like Steam
+# (apps/overlays/com.valvesoftware.Steam.yml): 32-bit userspace and drivers from the Orbylis i386 extensions, overlay tools
 # from Fedora's packages (apps/rpm-bundles/net.lutris.Lutris.*). What Flathub meets with a hole in the sandbox is met here
-# by an extension (Wine, Mono, libvlc, GTK 2, the Java runtimes) or by a narrow bridge service (apps/overlays/net.lutris.Lutris/oculus-bridge-shim).
+# by an extension (Wine, Mono, libvlc, GTK 2, the Java runtimes) or by a narrow bridge service (apps/overlays/net.lutris.Lutris/orbylis-bridge-shim).
 strict: true
 
 # Permissions. Flathub gives Lutris the whole home folder, the Flatpak portal (the right to run anything on the host) and
@@ -13,7 +13,7 @@ remove-items:
     - --filesystem=home
     - --filesystem=~/.var/app/com.valvesoftware.Steam:ro
     # Replaced below: ~/Games is made when it is missing (a path that does not exist is not shared at all, so a first
-    # installation would put the game on a temporary file system), and Umu's folders are the app's own (oculus-lutris)
+    # installation would put the game on a temporary file system), and Umu's folders are the app's own (orbylis-lutris)
     - --filesystem=~/Games
     # Replaced by the drives flagged "Use For Games" in Disks settings, which `flatpak run` adds (docs/adr/0025)
     - --filesystem=/run/media
@@ -32,7 +32,7 @@ remove-items:
     - mkdir -p /app/share/themes/Adwaita-dark
 
 set:
-  command: oculus-lutris
+  command: orbylis-lutris
   # Mount points of the Wine, Mono, VLC, GTK 2 and Java extensions. Made after cleanup, which removes empty directories; without them the
   # sandbox cannot be set up (the app is read-only at run time)
   cleanup-commands:
@@ -50,12 +50,12 @@ set:
     - --filesystem=xdg-download:ro
     - --filesystem=xdg-data/applications:create
     - --filesystem=xdg-data/icons:create
-    # The games of Oculus's Steam, and nothing else of Steam's data (its login state is in config/ and userdata/)
+    # The games of Orbylis's Steam, and nothing else of Steam's data (its login state is in config/ and userdata/)
     - --filesystem=~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps:ro
     # The two bridges (docs/adr/0016): terminal tabs inside this app's sandbox, and starting other Flatpak apps. Each is a
     # service of its own that identifies the caller and offers a few fixed methods; neither is an app's own bus name.
-    - --talk-name=com.oculusdesktop.terminal.Launcher
-    - --talk-name=com.oculusdesktop.AppBridge
+    - --talk-name=org.orbylis.terminal.Launcher
+    - --talk-name=org.orbylis.AppBridge
     # Later --env entries win over upstream's, which name freedesktop's multiarch directories
     - --env=PATH=/app/bin:/usr/bin:/app/utils/bin:/app/extensions/wine/bin:/app/extensions/mono/bin:/app/extensions/java/lib/jvm/temurin-21/bin
     # GTK 2's modules and input methods (libvlc needs nothing: it finds its plugins beside itself)
@@ -75,17 +75,17 @@ set:
     - --env=GBM_BACKENDS_PATH=/usr/lib64/GL/lib/gbm:/usr/lib64/gbm:/app/lib/i386-linux-gnu/GL/lib/gbm:/usr/lib/gbm
   add-extensions:
     # Shared with openbnet (and Proton-GE with Steam and Nexus too): one copy each, installed with the first app that needs it
-    com.oculusdesktop.Gaming.Proton-GE:
+    org.orbylis.Gaming.Proton-GE:
       directory: share/proton-ge
       version: stable
       autodownload: true
       autodelete: false
-    com.oculusdesktop.Gaming.Umu:
+    org.orbylis.Gaming.Umu:
       directory: share/umu
       version: "@OS_VERSION@"
       autodownload: true
       autodelete: false
-    com.oculusdesktop.Platform.Compat.i386:
+    org.orbylis.Platform.Compat.i386:
       directory: lib/i386-linux-gnu
       version: "@OS_VERSION@"
     org.fedoraproject.Platform.GL32:
@@ -99,13 +99,13 @@ set:
       download-if: active-gl-driver
       enable-if: active-gl-driver
       autoprune-unless: active-gl-driver
-    com.oculusdesktop.Platform.openh264.i386:
+    org.orbylis.Platform.openh264.i386:
       directory: lib/i386-linux-gnu/openh264
       version: "@OS_VERSION@"
       add-ld-path: lib
       autodelete: false
     # Opt-in, installed by the Extra Codecs app
-    com.oculusdesktop.Platform.Codecs.ExtraCodecs.i386:
+    org.orbylis.Platform.Codecs.ExtraCodecs.i386:
       directory: lib/i386-linux-gnu/codecs-extra
       version: f@FEDORA_RELEASE@
       add-ld-path: lib
@@ -113,49 +113,49 @@ set:
       autodelete: false
     # General extensions, pulled in with the app: any Wine launcher declares them the same way. Replace Flathub's
     # org.winehq.Wine base app and the freedesktop SDK's java. Mounted where the env above looks for them.
-    com.oculusdesktop.Platform.Wine:
+    org.orbylis.Platform.Wine:
       directory: extensions/wine
       version: "@OS_VERSION@"
       autodownload: true
       autodelete: false
     # One Temurin JRE each (java/); games pick theirs by version
     # Real Mono (FreeSO and other .NET Framework programs); Wine's own Mono is in the Wine extension
-    com.oculusdesktop.Platform.Mono:
+    org.orbylis.Platform.Mono:
       directory: extensions/mono
       version: "@OS_VERSION@"
       add-ld-path: lib64
       autodownload: true
       autodelete: false
     # libvlc and its plugins, for the runners and launchers that play media through it
-    com.oculusdesktop.Platform.Vlc:
+    org.orbylis.Platform.Vlc:
       directory: extensions/vlc
       version: "@OS_VERSION@"
       add-ld-path: lib64
       autodownload: true
       autodelete: false
     # GTK 2, for the prebuilt Electron apps and launchers Lutris starts
-    com.oculusdesktop.Platform.Gtk2:
+    org.orbylis.Platform.Gtk2:
       directory: extensions/gtk2
       version: "@OS_VERSION@"
       add-ld-path: lib64
       autodownload: true
       autodelete: false
-    com.oculusdesktop.Platform.Jre8:
+    org.orbylis.Platform.Jre8:
       directory: extensions/java/lib/jvm/temurin-8
       version: "@OS_VERSION@"
       autodownload: true
       autodelete: false
-    com.oculusdesktop.Platform.Jre17:
+    org.orbylis.Platform.Jre17:
       directory: extensions/java/lib/jvm/temurin-17
       version: "@OS_VERSION@"
       autodownload: true
       autodelete: false
-    com.oculusdesktop.Platform.Jre21:
+    org.orbylis.Platform.Jre21:
       directory: extensions/java/lib/jvm/temurin-21
       version: "@OS_VERSION@"
       autodownload: true
       autodelete: false
-    com.oculusdesktop.Platform.Jre25:
+    org.orbylis.Platform.Jre25:
       directory: extensions/java/lib/jvm/temurin-25
       version: "@OS_VERSION@"
       autodownload: true
@@ -181,9 +181,9 @@ modules:
   # Fedora's MangoHud, vkBasalt, gamescope and GameMode (apps/rpm-bundles) replace these. GameMode's daemon runs on the host
   gamemode: {remove: true}
   gamemode-32bit: {remove: true}
-  # Its install script lives in a freedesktop SDK extension that is not here: Java is Oculus extensions
+  # Its install script lives in a freedesktop SDK extension that is not here: Java is Orbylis extensions
   java17: {remove: true}
-  # Run Oculus Terminal tabs through the terminal bridge (the pantheon-terminal shim) instead of bundling kitty
+  # Run Orbylis Terminal tabs through the terminal bridge (the pantheon-terminal shim) instead of bundling kitty
   kitty: {remove: true}
 
   # Qt 5.15 (bundled for native Qt5 programs) cannot build against Fedora 45's OpenSSL 4: its certificate code uses structs
@@ -258,7 +258,7 @@ modules:
   fluid-soundfont: {remove: true}   # fluid-soundfont-gs; the script puts it where Flathub's was
 
   # libbz2: Flathub builds bzip2 1.0.8 to get libbz2.so.1.0. Fedora's bzip2-libs is the same code and is in the Platform as
-  # libbz2.so.1, so the oculus-integration module below only adds the .1.0 name
+  # libbz2.so.1, so the orbylis-integration module below only adds the .1.0 name
   libbz2: {remove: true}
 
   # gnome-desktop 44, for Lutris's GnomeDesktop (GTK 3) bindings: the Platform has Fedora's gnome-desktop3 (51)
@@ -287,9 +287,9 @@ modules:
   maturin: {remove: true}
 
   # Extensions in place of modules (add-extensions below; they are mounted under /app/extensions):
-  #   libvlc  -> com.oculusdesktop.Platform.Vlc (Fedora's vlc-libs and plugins; libvlc finds its plugins relative to itself, so any mount point works)
-  #   mono    -> com.oculusdesktop.Platform.Mono (Fedora's mono-core; Flathub copies the mono6 SDK extension into the app)
-  #   gnome-themes-extra, with GTK 2 and ibus-gtk2 inside it -> com.oculusdesktop.Platform.Gtk2. Fedora 45 has no Adwaita theme
+  #   libvlc  -> org.orbylis.Platform.Vlc (Fedora's vlc-libs and plugins; libvlc finds its plugins relative to itself, so any mount point works)
+  #   mono    -> org.orbylis.Platform.Mono (Fedora's mono-core; Flathub copies the mono6 SDK extension into the app)
+  #   gnome-themes-extra, with GTK 2 and ibus-gtk2 inside it -> org.orbylis.Platform.Gtk2. Fedora 45 has no Adwaita theme
   #   for GTK 2 (gnome-themes-extra is gone), so GTK 2 programs look like GTK's own Raleigh
   libvlc: {remove: true}
   mono: {remove: true}
@@ -332,32 +332,32 @@ modules:
         - install -d /app/lib32
         - ln -s /app/lib/i386-linux-gnu/libcurl.so.4 /app/lib32/libcurl-gnutls.so.4
 
-  # The launcher starts through oculus-lutris (the audit library, below), also from the menu entry
+  # The launcher starts through orbylis-lutris (the audit library, below), also from the menu entry
   lutris:
     set:
       post-install:
-        - desktop-file-edit --set-key=Exec --set-value="oculus-lutris %U" /app/share/applications/net.lutris.Lutris.desktop
+        - desktop-file-edit --set-key=Exec --set-value="orbylis-lutris %U" /app/share/applications/net.lutris.Lutris.desktop
         # Lutris and the games it starts run on the discrete GPU unless the user chooses otherwise in System Settings
         - desktop-file-edit --set-key=PrefersNonDefaultGPU --set-value=true /app/share/applications/net.lutris.Lutris.desktop
     # Downstream patches to Lutris itself (apps/patches/net.lutris.Lutris/lutris/), applied by flatpak-builder to its source.
     # Not in the app repository's patches directory: that one is applied to Flathub's manifest repository.
     patches:
-      - ../../patches/net.lutris.Lutris/lutris/0001-use-the-oculus-flatpak-bridge.patch
-      - ../../patches/net.lutris.Lutris/lutris/0002-steam-account-from-the-oculus-app-bridge.patch
+      - ../../patches/net.lutris.Lutris/lutris/0001-use-the-orbylis-flatpak-bridge.patch
+      - ../../patches/net.lutris.Lutris/lutris/0002-steam-account-from-the-orbylis-app-bridge.patch
       - ../../patches/net.lutris.Lutris/lutris/0003-follow-granite-color-scheme.patch
-      - ../../patches/net.lutris.Lutris/lutris/0004-describe-the-oculus-build-in-appstream.patch
+      - ../../patches/net.lutris.Lutris/lutris/0004-describe-the-orbylis-build-in-appstream.patch
 
 add-modules:
-  # The shims Lutris runs in place of host programs, the oculus-lutris launcher, and the links the overlay tools load
+  # The shims Lutris runs in place of host programs, the orbylis-lutris launcher, and the links the overlay tools load
   # their libraries through (Fedora's loader expands $LIB to lib64 or lib; the Steam Linux Runtime's to lib/<triplet>)
-  - name: oculus-integration
+  - name: orbylis-integration
     buildsystem: simple
     build-commands:
-      - install -Dm755 oculus-bridge-shim /app/libexec/oculus-bridge-shim
+      - install -Dm755 orbylis-bridge-shim /app/libexec/orbylis-bridge-shim
       - mkdir -p /app/bin
-      - ln -sf ../libexec/oculus-bridge-shim /app/bin/oculus-flatpak
-      - ln -sf ../libexec/oculus-bridge-shim /app/bin/pantheon-terminal
-      - install -Dm755 oculus-lutris /app/bin/oculus-lutris
+      - ln -sf ../libexec/orbylis-bridge-shim /app/bin/orbylis-flatpak
+      - ln -sf ../libexec/orbylis-bridge-shim /app/bin/pantheon-terminal
+      - install -Dm755 orbylis-lutris /app/bin/orbylis-lutris
       - ln -s "$(python3 -c 'import sys; print("python%d.%d" % sys.version_info[:2])')/site-packages" /app/lib/python-site
       - mkdir -p /app/lib32 /app/lib/i386-linux-gnu /app/links/lib /app/extensions
       # libbz2.so.1.0, the name some prebuilt programs ask for: Fedora's bzip2-libs (in the Platform) is libbz2.so.1
@@ -365,19 +365,19 @@ add-modules:
       - ln -s ../lib /app/links/lib64
       - ln -s ../../lib /app/links/lib/x86_64-linux-gnu
       - ln -s ../../lib32 /app/links/lib/i386-linux-gnu
-      - for name in liboculus-multiarch.so mangohud vkbasalt; do ln -s "../../lib32/$name" "/app/links/lib/$name"; done
+      - for name in liborbylis-multiarch.so mangohud vkbasalt; do ln -s "../../lib32/$name" "/app/links/lib/$name"; done
     sources:
       - type: file
-        path: oculus-bridge-shim
+        path: orbylis-bridge-shim
       - type: file
-        path: oculus-lutris
+        path: orbylis-lutris
 
-  # Without it no Proton game starts once a game's container has run (see the source). Loaded by oculus-lutris.
+  # Without it no Proton game starts once a game's container has run (see the source). Loaded by orbylis-lutris.
   - name: multiarch-audit
     buildsystem: simple
     build-commands:
-      - gcc $CFLAGS $LDFLAGS -Wall -Werror -fPIC -shared -o liboculus-multiarch.so multiarch-audit.c
-      - install -Dm755 liboculus-multiarch.so /app/lib/liboculus-multiarch.so
+      - gcc $CFLAGS $LDFLAGS -Wall -Werror -fPIC -shared -o liborbylis-multiarch.so multiarch-audit.c
+      - install -Dm755 liborbylis-multiarch.so /app/lib/liborbylis-multiarch.so
     sources: &audit-source
       - type: file
         path: multiarch-audit.c
@@ -390,9 +390,9 @@ add-modules:
       ldflags: -m32
       ldflags-override: true
     build-commands:
-      - gcc $CFLAGS $LDFLAGS -Wall -Werror -fPIC -shared -o liboculus-multiarch.so multiarch-audit.c
-      - install -Dm755 liboculus-multiarch.so /app/lib32/liboculus-multiarch.so
+      - gcc $CFLAGS $LDFLAGS -Wall -Werror -fPIC -shared -o liborbylis-multiarch.so multiarch-audit.c
+      - install -Dm755 liborbylis-multiarch.so /app/lib32/liborbylis-multiarch.so
     sources: *audit-source
 
-# Not built on the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

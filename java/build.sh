@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build one com.oculusdesktop.Platform.Jre<N> or .Jdk<N> extension from Adoptium's Temurin RPMs.
+# Build one org.orbylis.Platform.Jre<N> or .Jdk<N> extension from Adoptium's Temurin RPMs.
 #
 # The extension's root is the Java home (bin/java, lib/, conf/ ...): an app mounts it where it wants its JAVA_HOME.
 # A JDK is a whole Java home too, not an add-on to the JRE: Flatpak extensions can't have extensions of their own.
@@ -41,4 +41,4 @@ rm -rf "$tree/man"
 bad=$(find "$tree" -type l -lname '/*' ! -name cacerts)
 [ -z "$bad" ] || { echo "absolute links:" >&2; echo "$bad" >&2; exit 1; }
 
-finish_extension "$tree" "com.oculusdesktop.Platform.${kind^}$n" "$out"
+finish_extension "$tree" "org.orbylis.Platform.${kind^}$n" "$out"

@@ -1,4 +1,4 @@
-# Flathub's Slack rebuilt on the Oculus runtime (docs/adr/0024). Upstream already has the user's machine download Slack
+# Flathub's Slack rebuilt on the Orbylis runtime (docs/adr/0024). Upstream already has the user's machine download Slack
 # from the Snap Store (extra data).
 #
 # retarget-manifest.py drops the Electron BaseApp. The Platform has the zypak Slack used from it; this overlay supplies the
@@ -6,11 +6,11 @@
 strict: true
 
 add-modules:
-  - name: oculus-desktop-name
+  - name: orbylis-desktop-name
     buildsystem: simple
     build-commands:
       - install -Dm755 patch-electron-desktop-filename /app/bin/patch-electron-desktop-filename
-      - install -Dm644 set-desktop-name.py /app/libexec/oculus-set-desktop-name.py
+      - install -Dm644 set-desktop-name.py /app/libexec/orbylis-set-desktop-name.py
     sources:
       - type: file
         path: patch-electron-desktop-filename
@@ -26,5 +26,5 @@ metainfo:
         <p>This package is not made by Slack. Your computer downloads Slack's Linux app from the Snap Store when you
         install it.</p>
 
-# Not built on the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

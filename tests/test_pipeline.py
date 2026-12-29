@@ -40,7 +40,7 @@ gen_index = load("gen_index", "gen-index.py")
 check = load("check_upstream", "check-upstream.py")
 retarget = load("retarget", "retarget-manifest.py")
 
-CFG = {"REGISTRY_HOST": "ghcr.io", "REGISTRY_NS": "oculus-desktop/flatpak", "ARCH": "x86_64",
+CFG = {"REGISTRY_HOST": "ghcr.io", "REGISTRY_NS": "orbylis/flatpak", "ARCH": "x86_64",
        "FEDORA_RELEASE": "45", "PAGES_URL": "https://example.github.io/r"}
 
 
@@ -52,19 +52,19 @@ def fake_inspect(ref, raw=False):
     if raw:
         return {"mediaType": "application/vnd.oci.image.manifest.v1+json"}
     return {"Digest": "sha256:abc", "Architecture": "amd64", "Os": "linux",
-            "Labels": {"org.flatpak.ref": "app/com.oculusdesktop.calculator/x86_64/stable"}}
+            "Labels": {"org.flatpak.ref": "app/org.orbylis.calculator/x86_64/stable"}}
 
 
 class IndexTest(unittest.TestCase):
     def test_index_shape_matches_flatpak_expectations(self):
-        index = gen_index.build_index(CFG, ["com.oculusdesktop.calculator"], fake_inspect)
+        index = gen_index.build_index(CFG, ["org.orbylis.calculator"], fake_inspect)
         self.assertEqual(index["Registry"], "https://ghcr.io/")
         entry = index["Results"][0]
-        self.assertEqual(entry["Name"], "oculus-desktop/flatpak/com.oculusdesktop.calculator")
+        self.assertEqual(entry["Name"], "orbylis/flatpak/org.orbylis.calculator")
         image = entry["Images"][0]
         self.assertEqual(image["Digest"], "sha256:abc")
         self.assertEqual(image["Tags"], ["latest"])
-        self.assertEqual(image["Labels"]["org.flatpak.ref"], "app/com.oculusdesktop.calculator/x86_64/stable")
+        self.assertEqual(image["Labels"]["org.flatpak.ref"], "app/org.orbylis.calculator/x86_64/stable")
         json.dumps(index)
 
     def test_image_names_include_apps_recorded_as_built(self):
@@ -74,7 +74,7 @@ class IndexTest(unittest.TestCase):
         excluded = gen_index.yaml.safe_load((ROOT / "apps" / "excluded.yml").read_text())["excluded"]
         for app_id in state.keys() - set(excluded):
             self.assertIn(app_id.lower(), names)
-        self.assertEqual(names[:3], ["com.oculusdesktop.extracodecs", "com.oculusdesktop.platform", "com.oculusdesktop.sdk"])
+        self.assertEqual(names[:3], ["org.orbylis.extracodecs", "org.orbylis.platform", "org.orbylis.sdk"])
         self.assertIn("extra-codecs-ext", names)
 
     def test_unpublished_and_non_flatpak_images_are_skipped(self):
@@ -208,13 +208,13 @@ class ExtraCodecsTest(unittest.TestCase):
 
     def test_stub_app_is_listable_and_pulls_the_extension(self):
         labels = self.labels("app.oci")
-        self.assertEqual(labels["org.flatpak.ref"], "app/com.oculusdesktop.ExtraCodecs/x86_64/stable")
+        self.assertEqual(labels["org.flatpak.ref"], "app/org.orbylis.ExtraCodecs/x86_64/stable")
         meta = labels["org.flatpak.metadata"]
         self.assertIn("[Extension org.fedoraproject.Platform.Codecs.ExtraCodecs]", meta)
         self.assertIn("autodelete=true", meta)
         appdata = labels["org.freedesktop.appstream.appdata"]
-        self.assertIn("<id>com.oculusdesktop.ExtraCodecs</id>", appdata)
-        self.assertIn("https://oculusdesktop.com", appdata)
+        self.assertIn("<id>org.orbylis.ExtraCodecs</id>", appdata)
+        self.assertIn("https://orbylis.org", appdata)
         self.assertIn('type="flatpak"', appdata)
 
     def test_apply_extra_unpacks_codec_libraries(self):
@@ -243,7 +243,7 @@ class ExtraCodecsTest(unittest.TestCase):
 class GreenCommitTest(unittest.TestCase):
     """Our own apps are built from the newest commit of main that passed its tests."""
 
-    def resolve(self, runs, commits=("c3", "c2", "c1"), repo="oculus-desktop/oculus-fonts"):
+    def resolve(self, runs, commits=("c3", "c2", "c1"), repo="orbylis/orbylis-fonts"):
         def gh(path):
             if "/actions/" in path:
                 return {"workflow_runs": [{"head_sha": sha, "event": event, "head_repository": {"full_name": source}}
@@ -256,12 +256,12 @@ class GreenCommitTest(unittest.TestCase):
             return check.resolve({"id": "a", "repo": repo, "ref": "main"})[1]
 
     def test_a_red_or_untested_head_is_passed_over(self):
-        ours = "oculus-desktop/oculus-fonts"
+        ours = "orbylis/orbylis-fonts"
         self.assertEqual(self.resolve([("c1", "push", ours), ("c2", "workflow_dispatch", ours)]), "c2")
 
     def test_pull_request_runs_do_not_count(self):
-        runs = [("c3", "pull_request", "oculus-desktop/oculus-fonts"), ("c2", "push", "someone/oculus-fonts"),
-                ("c1", "push", "oculus-desktop/oculus-fonts")]
+        runs = [("c3", "pull_request", "orbylis/orbylis-fonts"), ("c2", "push", "someone/orbylis-fonts"),
+                ("c1", "push", "orbylis/orbylis-fonts")]
         self.assertEqual(self.resolve(runs), "c1")
 
     def test_nothing_green_builds_nothing(self):
@@ -270,7 +270,7 @@ class GreenCommitTest(unittest.TestCase):
 
     def test_other_peoples_apps_and_our_recipes_follow_the_head(self):
         self.assertEqual(self.resolve([], repo="elementary/code"), "c3")
-        self.assertEqual(self.resolve([], repo="oculus-desktop/flatpak-remote"), "c3")
+        self.assertEqual(self.resolve([], repo="orbylis/flatpak-remote"), "c3")
 
 
 class UpstreamTest(unittest.TestCase):
@@ -422,7 +422,7 @@ class LayeredImageTest(unittest.TestCase):
             (tmp / "delta" / "files").mkdir(parents=True)
 
             def build(out):
-                digest = build_layered.build(tmp / "base", tmp / "delta", "com.oculusdesktop.Platform", "27.0",
+                digest = build_layered.build(tmp / "base", tmp / "delta", "org.orbylis.Platform", "27.0",
                                              tmp / out, updates=tmp / "updates")
                 return json.loads(build_layered.blob_path(tmp / out, digest).read_text())
 
@@ -434,7 +434,7 @@ class LayeredImageTest(unittest.TestCase):
                 self.assertIn("files/lib64/libssl.so.4", tar.getnames())
             config = json.loads(build_layered.blob_path(tmp / "out", manifest["config"]["digest"]).read_text())
             self.assertEqual(len(config["rootfs"]["diff_ids"]), 3)
-            self.assertEqual([h["created_by"] for h in config["history"]][1:], ["fedora updates layer", "oculus layer"])
+            self.assertEqual([h["created_by"] for h in config["history"]][1:], ["fedora updates layer", "orbylis layer"])
             content = (tmp / "out.content-hash").read_text()
 
             # A change of ours leaves the updates layer as it was; a change of Fedora's changes what apps build against
@@ -451,7 +451,7 @@ class LayeredImageTest(unittest.TestCase):
             tmp = pathlib.Path(tmp)
             self.make_base(tmp / "base")
             (tmp / "delta" / "files").mkdir(parents=True)
-            for name, expected in (("com.oculusdesktop.Sdk", True), ("com.oculusdesktop.Platform", False)):
+            for name, expected in (("org.orbylis.Sdk", True), ("org.orbylis.Platform", False)):
                 digest = build_layered.build(tmp / "base", tmp / "delta", name, "27.0", tmp / name)
                 manifest = json.loads(build_layered.blob_path(tmp / name, digest).read_text())
                 with tarfile.open(build_layered.blob_path(tmp / name, manifest["layers"][-1]["digest"])) as tar:
@@ -459,14 +459,14 @@ class LayeredImageTest(unittest.TestCase):
                 for point in ("files/lib/sdk/qt6", "files/lib/sdk/cef"):
                     self.assertEqual(point in dirs, expected, (name, point))
 
-    def test_base_layer_is_kept_and_oculus_layer_added(self):
+    def test_base_layer_is_kept_and_orbylis_layer_added(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             tmp = pathlib.Path(tmp)
             base_layer = self.make_base(tmp / "base")
             (tmp / "delta" / "files" / "lib64").mkdir(parents=True)
             (tmp / "delta" / "files" / "lib64" / "libgranite-7.so.7").write_bytes(b"granite")
-            digest = build_layered.build(tmp / "base", tmp / "delta", "com.oculusdesktop.Platform", "27.0", tmp / "out")
+            digest = build_layered.build(tmp / "base", tmp / "delta", "org.orbylis.Platform", "27.0", tmp / "out")
 
             manifest = json.loads(build_layered.blob_path(tmp / "out", digest).read_text())
             self.assertEqual(len(manifest["layers"]), 2)
@@ -474,22 +474,22 @@ class LayeredImageTest(unittest.TestCase):
             config = json.loads(build_layered.blob_path(tmp / "out", manifest["config"]["digest"]).read_text())
             self.assertEqual(len(config["rootfs"]["diff_ids"]), 2)
             labels = config["config"]["Labels"]
-            self.assertEqual(labels["org.flatpak.ref"], "runtime/com.oculusdesktop.Platform/x86_64/27.0")
+            self.assertEqual(labels["org.flatpak.ref"], "runtime/org.orbylis.Platform/x86_64/27.0")
             content = (pathlib.Path(str(tmp / "out") + ".content-hash")).read_text().strip()
             self.assertEqual(len(content), 64)
             self.assertNotIn("org.flatpak.commit", labels)
-            self.assertIn("name=com.oculusdesktop.Platform", labels["org.flatpak.metadata"])
+            self.assertIn("name=org.orbylis.Platform", labels["org.flatpak.metadata"])
             import base64
             xa = base64.b64decode(labels["org.flatpak.commit-metadata.xa.metadata"])
             self.assertEqual(xa, labels["org.flatpak.metadata"].encode() + b"\0\0s")
             self.assertEqual(base64.b64decode(labels["org.flatpak.commit-metadata.ostree.ref-binding"]),
-                             b"runtime/com.oculusdesktop.Platform/x86_64/27.0\0" + bytes([47]) + b"\0as")
+                             b"runtime/org.orbylis.Platform/x86_64/27.0\0" + bytes([len(b"runtime/org.orbylis.Platform/x86_64/27.0\0")]) + b"\0as")
 
     def test_metadata_keeps_fedora_extensions_and_retargets_runtime_lines(self):
-        text = build_layered.retarget_metadata(BASE_METADATA, "com.oculusdesktop.Sdk", "27.0")
-        self.assertIn("name=com.oculusdesktop.Sdk", text)
-        self.assertIn("runtime=com.oculusdesktop.Platform/x86_64/27.0", text)
-        self.assertIn("sdk=com.oculusdesktop.Sdk/x86_64/27.0", text)
+        text = build_layered.retarget_metadata(BASE_METADATA, "org.orbylis.Sdk", "27.0")
+        self.assertIn("name=org.orbylis.Sdk", text)
+        self.assertIn("runtime=org.orbylis.Platform/x86_64/27.0", text)
+        self.assertIn("sdk=org.orbylis.Sdk/x86_64/27.0", text)
         self.assertIn("[Extension org.fedoraproject.Platform.GL]\nversions=f45;1.4", text)
 
     def test_unversioned_fedora_extensions_keep_fedoras_branch(self):
@@ -497,7 +497,7 @@ class LayeredImageTest(unittest.TestCase):
                 "[Extension org.fedoraproject.Platform.Codecs]\ndirectory=lib64/codecs\n\n"
                 "[Extension org.fedoraproject.Platform.GL]\nversions=f45;1.4\n\n"
                 "[Extension org.freedesktop.Platform.Other]\ndirectory=x\n")
-        text = build_layered.retarget_metadata(base, "com.oculusdesktop.Platform", "27.0")
+        text = build_layered.retarget_metadata(base, "org.orbylis.Platform", "27.0")
         self.assertIn("[Extension org.fedoraproject.Platform.Codecs]\nversions=f45\ndirectory=lib64/codecs", text)
         self.assertIn("[Extension org.fedoraproject.Platform.GL]\nversions=f45;1.4", text)
         self.assertEqual(text.count("versions="), 2)
@@ -530,8 +530,8 @@ class RetargetTest(unittest.TestCase):
     def test_runtime_sdk_and_version_replaced(self):
         m = retarget.retarget({"app-id": "x", "runtime": "io.elementary.Platform", "sdk": "io.elementary.Sdk",
                                "runtime-version": "9.1", "base": "foo"}, "27.0")
-        self.assertEqual(m["runtime"], "com.oculusdesktop.Platform")
-        self.assertEqual(m["sdk"], "com.oculusdesktop.Sdk")
+        self.assertEqual(m["runtime"], "org.orbylis.Platform")
+        self.assertEqual(m["sdk"], "org.orbylis.Sdk")
         self.assertEqual(m["runtime-version"], "27.0")
         self.assertNotIn("base", m)
 
@@ -790,28 +790,28 @@ class SharedOverlayFilesTest(unittest.TestCase):
 
     def test_a_source_missing_from_the_app_directory_resolves_to_the_shared_file(self):
         retarget = load_path("retarget_shared", ROOT / "scripts" / "retarget-manifest.py")
-        module = {"name": "m", "sources": [{"type": "file", "path": "oculus-host-exec"}]}
+        module = {"name": "m", "sources": [{"type": "file", "path": "orbylis-host-exec"}]}
         retarget.absolutize_sources(module, ROOT / "apps" / "overlays" / "com.example.NoSuchApp")
-        self.assertEqual(module["sources"][0]["path"], str(retarget.SHARED / "oculus-host-exec"))
+        self.assertEqual(module["sources"][0]["path"], str(retarget.SHARED / "orbylis-host-exec"))
 
     def test_the_apps_own_file_wins(self):
         import tempfile
         retarget = load_path("retarget_shared2", ROOT / "scripts" / "retarget-manifest.py")
         with tempfile.TemporaryDirectory() as tmp:
-            (pathlib.Path(tmp) / "oculus-host-exec").write_text("own")
-            module = {"name": "m", "sources": [{"type": "file", "path": "oculus-host-exec"}]}
+            (pathlib.Path(tmp) / "orbylis-host-exec").write_text("own")
+            module = {"name": "m", "sources": [{"type": "file", "path": "orbylis-host-exec"}]}
             retarget.absolutize_sources(module, pathlib.Path(tmp))
-            self.assertEqual(module["sources"][0]["path"], str(pathlib.Path(tmp).resolve() / "oculus-host-exec"))
+            self.assertEqual(module["sources"][0]["path"], str(pathlib.Path(tmp).resolve() / "orbylis-host-exec"))
 
     def test_the_claude_overlay_resolves_the_shared_helper(self):
         retarget = load_path("retarget_shared3", ROOT / "scripts" / "retarget-manifest.py")
-        module = {"name": "oculus-host-exec", "sources": [{"type": "file", "path": "oculus-host-exec"}]}
+        module = {"name": "orbylis-host-exec", "sources": [{"type": "file", "path": "orbylis-host-exec"}]}
         retarget.absolutize_sources(module, ROOT / "apps" / "overlays" / "com.anthropic.ClaudeDesktop")
         self.assertTrue(pathlib.Path(module["sources"][0]["path"]).is_file())
 
     def test_the_antigravity_overlay_resolves_the_shared_helper(self):
         retarget = load_path("retarget_shared4", ROOT / "scripts" / "retarget-manifest.py")
-        module = {"name": "oculus-host-exec", "sources": [{"type": "file", "path": "oculus-host-exec"}]}
+        module = {"name": "orbylis-host-exec", "sources": [{"type": "file", "path": "orbylis-host-exec"}]}
         retarget.absolutize_sources(module, ROOT / "apps" / "overlays" / "com.google.AntigravityIDE")
         self.assertTrue(pathlib.Path(module["sources"][0]["path"]).is_file())
 

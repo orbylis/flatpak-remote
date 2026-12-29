@@ -1,4 +1,4 @@
-# Flathub's TigerVNC Viewer rebuilt on the Oculus runtime (docs/adr/0024). Permissions are Flathub's.
+# Flathub's TigerVNC Viewer rebuilt on the Orbylis runtime (docs/adr/0024). Permissions are Flathub's.
 strict: true
 
 # FLTK and PAM come from Fedora (apps/rpm-bundles/org.tigervnc.vncviewer.*), not from source
@@ -11,5 +11,5 @@ modules:
     remove-config-opts:
       - -DCMAKE_CXX_FLAGS=-lpng16
 
-# Built on FLTK, not the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Built on FLTK, not the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

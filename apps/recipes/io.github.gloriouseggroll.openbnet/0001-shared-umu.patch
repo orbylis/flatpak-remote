@@ -6,7 +6,7 @@ index 9c15d4c..03874b6 100644
      None => "/usr/bin/umu-run",
  };
  
-+/// Where the Oculus Flatpak mounts the umu that game launchers share.
++/// Where the Orbylis Flatpak mounts the umu that game launchers share.
 +pub const SHARED_UMU_RUN: &str = "/app/share/umu/umu-run";
 +
  /// See [`proton::LATEST_GE`].

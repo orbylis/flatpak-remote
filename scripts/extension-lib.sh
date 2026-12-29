@@ -33,7 +33,7 @@ relocate_links() {
     done < <(find "$tree" -type l)
 }
 
-# finish_extension <tree> <extension-id> <out.oci> [branch]     the branch is the Oculus release unless given
+# finish_extension <tree> <extension-id> <out.oci> [branch]     the branch is the Orbylis release unless given
 #   Packs the tree as the extension image (the same packer as the other extensions) and reports its size.
 finish_extension() {
     # Flatpak refuses to install a setuid or setgid file (Chromium's chrome-sandbox is one; zypak stands in for it)

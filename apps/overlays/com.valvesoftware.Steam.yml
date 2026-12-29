@@ -1,4 +1,4 @@
-# Flathub's Steam rebuilt on the Oculus runtime (docs/adr/0014). Flathub gets its 32-bit userspace and drivers from
+# Flathub's Steam rebuilt on the Orbylis runtime (docs/adr/0014). Flathub gets its 32-bit userspace and drivers from
 # freedesktop extensions; here they come from Fedora's i686 packages (compat-i386/), mounted at the same place.
 strict: true
 
@@ -30,12 +30,12 @@ set:
     - --env=PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1
   add-extensions:
     # The Proton-GE shared with the other game launchers (docs/adr/0033). Optional here: Steam has Valve's Proton
-    com.oculusdesktop.Gaming.Proton-GE:
+    org.orbylis.Gaming.Proton-GE:
       directory: share/steam/compatibilitytools.d/Proton-GE
       version: stable
       no-autodownload: true
       autodelete: false
-    com.oculusdesktop.Platform.Compat.i386:
+    org.orbylis.Platform.Compat.i386:
       directory: lib/i386-linux-gnu
       version: "@OS_VERSION@"
     org.fedoraproject.Platform.GL32:
@@ -49,13 +49,13 @@ set:
       download-if: active-gl-driver
       enable-if: active-gl-driver
       autoprune-unless: active-gl-driver
-    com.oculusdesktop.Platform.openh264.i386:
+    org.orbylis.Platform.openh264.i386:
       directory: lib/i386-linux-gnu/openh264
       version: "@OS_VERSION@"
       add-ld-path: lib
       autodelete: false
     # Opt-in, installed by the Extra Codecs app
-    com.oculusdesktop.Platform.Codecs.ExtraCodecs.i386:
+    org.orbylis.Platform.Codecs.ExtraCodecs.i386:
       directory: lib/i386-linux-gnu/codecs-extra
       version: f@FEDORA_RELEASE@
       add-ld-path: lib
@@ -81,7 +81,7 @@ extra-data:
     drop-source: true
 
 modules:
-  # In the Oculus runtime or SDK already, or in the i386 extension (gperftools)
+  # In the Orbylis runtime or SDK already, or in the i386 extension (gperftools)
   zlib-ng: {remove: true}
   py3cairo: {remove: true}
   google-perfools: {remove: true}
@@ -183,7 +183,7 @@ modules:
           ln -s ../lib /app/links/lib64
           ln -s ../../lib /app/links/lib/x86_64-linux-gnu
           ln -s ../../lib32 /app/links/lib/i386-linux-gnu
-          for name in libshared-library-guard.so liboculus-multiarch.so mangohud vkbasalt; do
+          for name in libshared-library-guard.so liborbylis-multiarch.so mangohud vkbasalt; do
             ln -s "../../lib32/$name" "/app/links/lib/$name"
           done
 
@@ -192,8 +192,8 @@ add-modules:
   - name: multiarch-audit
     buildsystem: simple
     build-commands:
-      - gcc $CFLAGS $LDFLAGS -Wall -Werror -fPIC -shared -o liboculus-multiarch.so multiarch-audit.c
-      - install -Dm755 liboculus-multiarch.so /app/lib/liboculus-multiarch.so
+      - gcc $CFLAGS $LDFLAGS -Wall -Werror -fPIC -shared -o liborbylis-multiarch.so multiarch-audit.c
+      - install -Dm755 liborbylis-multiarch.so /app/lib/liborbylis-multiarch.so
     sources: &audit-source
       - type: file
         path: multiarch-audit.c
@@ -206,8 +206,8 @@ add-modules:
       ldflags: -m32
       ldflags-override: true
     build-commands:
-      - gcc $CFLAGS $LDFLAGS -Wall -Werror -fPIC -shared -o liboculus-multiarch.so multiarch-audit.c
-      - install -Dm755 liboculus-multiarch.so /app/lib32/liboculus-multiarch.so
+      - gcc $CFLAGS $LDFLAGS -Wall -Werror -fPIC -shared -o liborbylis-multiarch.so multiarch-audit.c
+      - install -Dm755 liborbylis-multiarch.so /app/lib32/liborbylis-multiarch.so
     sources: *audit-source
 
   # OBS game capture, the part that runs inside the game (Fedora ships only the OBS plugin). 64-bit only.
@@ -222,5 +222,5 @@ add-modules:
         tag: v1.5.6
         commit: a9ea91fe1994708067e95d4159852b11b4209a16
 
-# Not built on the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Check, and sign, the apps that install their own services on Oculus (apps.yml `host_service: true`).
+"""Check, and sign, the apps that install their own services on Orbylis (apps.yml `host_service: true`).
 
 usage: sign-service.py check <app-id> <app dir>              run by package-app.sh for every app
        sign-service.py sign <apps-plan.json> <lane dir>      run by the publishing job, which holds the key
        sign-service.py review <app-id> <app dir>             for a reviewer: the value of `reviewed_services`
 
-Such an app ships share/oculus-service/policy.ini (its services and what they may do as root). The host installs none
-of it without Oculus's signature over the policy and every program it names. `sign` adds that signature to what was
-built, exports the image and puts the access into its AppStream data for Oculus Software.
+Such an app ships share/orbylis-service/policy.ini (its services and what they may do as root). The host installs none
+of it without Orbylis's signature over the policy and every program it names. `sign` adds that signature to what was
+built, exports the image and puts the access into its AppStream data for Orbylis Software.
 
 A third party's policy and programs are signed only while they are the ones reviewed: apps.yml `reviewed_services`.
 
-OCULUS_PROVIDES names a folder of the lists of what each release has; with it, an app that a release it claims could
+ORBYLIS_PROVIDES names a folder of the lists of what each release has; with it, an app that a release it claims could
 not run is not signed.
 
-`sign` needs OCULUS_SERVICE_KEY (the armored private key, used for nothing else) and oculus-app-access, which is built
-from oculus-app-services so that the policy is read by the same parser the host uses.
+`sign` needs ORBYLIS_SERVICE_KEY (the armored private key, used for nothing else) and orbylis-app-access, which is built
+from orbylis-app-services so that the policy is read by the same parser the host uses.
 """
 import configparser
 import hashlib
@@ -33,15 +33,15 @@ import yaml
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-SERVICE_DIR = "share/oculus-service"
-APPSTREAM_KEY = "com.oculusdesktop.services"
-SERVICE_NAMES = "com.oculusdesktop.Services."
-SCHEDULES = "com.oculusdesktop.AppSchedules"
-EXECUTOR = "com.oculusdesktop.AppServices"
+SERVICE_DIR = "share/orbylis-service"
+APPSTREAM_KEY = "org.orbylis.services"
+SERVICE_NAMES = "org.orbylis.Services."
+SCHEDULES = "org.orbylis.AppSchedules"
+EXECUTOR = "org.orbylis.AppServices"
 # Where an app asks who is calling it (`IdentifyCallers=`, `VerifyUser=`)
-FEATURES = "com.oculusdesktop.AppFeatures"
+FEATURES = "org.orbylis.AppFeatures"
 # Where an app puts its indicator in the panel (`PanelIndicator=`)
-PANEL = "com.oculusdesktop.PanelIndicators"
+PANEL = "org.orbylis.PanelIndicators"
 # What every OS image has for a compiled program to load. Anything else a service has to declare (NeedsLibraries=),
 # so that a computer without it is told apart, and each release is checked to have it.
 HOST_LIBRARIES = {
@@ -69,7 +69,7 @@ def is_service_app(app):
 
 
 def overlay_service(app_id):
-    return ROOT / "apps" / "overlays" / app_id / "oculus-service"
+    return ROOT / "apps" / "overlays" / app_id / "orbylis-service"
 
 
 def bus_names(metadata):
@@ -103,7 +103,7 @@ def check(app_id, app_dir, app):
         raise Refused(f"host_service is set but there is no {SERVICE_DIR}/policy.ini")
     if flagged and app.get("service_overlay"):
         # The overlay is the only source: whatever upstream put there would be signed as ours. The policy, and each program
-        # it names, must be the overlay's own file (oculus-service/policy.ini, and oculus-service/<program>)
+        # it names, must be the overlay's own file (orbylis-service/policy.ini, and orbylis-service/<program>)
         overlay = overlay_service(app_id)
         if {path.name for path in service_dir.iterdir()} - {"policy.ini", "files.sha256", "files.sig"}:
             raise Refused(f"{SERVICE_DIR} holds more than policy.ini: an overlay service ships only the overlay's own files")
@@ -111,7 +111,7 @@ def check(app_id, app_dir, app):
         pairs += [(app_dir / "files" / "libexec" / path.name, path) for path in overlay.iterdir() if path.name != "policy.ini"]
         for built, wanted in pairs:
             if built.is_symlink() or not built.is_file() or built.read_bytes() != wanted.read_bytes():
-                raise Refused(f"{built.relative_to(app_dir / 'files')} is not the one in apps/overlays/{app_id}/oculus-service/")
+                raise Refused(f"{built.relative_to(app_dir / 'files')} is not the one in apps/overlays/{app_id}/orbylis-service/")
     asks = features(service_dir / "policy.ini") if flagged else []
     for name, policy in bus_names((app_dir / "metadata").read_text()):
         if name.endswith(".*"):
@@ -130,10 +130,10 @@ def check(app_id, app_dir, app):
 
 
 def access_tool(command, app_id, files):
-    tool = os.environ.get("OCULUS_APP_ACCESS", "oculus-app-access")
+    tool = os.environ.get("ORBYLIS_APP_ACCESS", "orbylis-app-access")
     result = subprocess.run([tool, command, app_id, str(files)], capture_output=True, text=True)
     if result.returncode != 0:
-        raise Refused(result.stderr.strip() or f"oculus-app-access {command} failed")
+        raise Refused(result.stderr.strip() or f"orbylis-app-access {command} failed")
     return result.stdout
 
 
@@ -159,8 +159,8 @@ def interpreters(program):
 
 
 def releases():
-    """(version, lines) of every list in OCULUS_PROVIDES: what each Oculus release has (`oculus-app-access provides`)."""
-    directory = os.environ.get("OCULUS_PROVIDES")
+    """(version, lines) of every list in ORBYLIS_PROVIDES: what each Orbylis release has (`orbylis-app-access provides`)."""
+    directory = os.environ.get("ORBYLIS_PROVIDES")
     found = []
     for path in sorted(pathlib.Path(directory).iterdir()) if directory else []:
         lines = set(path.read_text().splitlines())
@@ -206,7 +206,7 @@ def check_requirements(app_id, files, programs):
     oldest = max((version_key(s["min-platform"]) for s in required if s.get("min-platform")), default=(0, 0, 0))
     claimed = [(version, lines) for version, lines in found if version_key(version) >= oldest]
     if not claimed:
-        raise Refused("needs a newer Oculus release than any published")
+        raise Refused("needs a newer Orbylis release than any published")
     # What only an optional service declares may be missing: that service is left out there
     for_required = set().union(*(needs(s, facts) for s in required)) if required else set()
     only_optional = set().union(*(needs(s, facts) for s in optional)) - for_required if optional else set()
@@ -214,11 +214,11 @@ def check_requirements(app_id, files, programs):
     for version, lines in claimed:
         missing = sorted(((for_required | used) - only_optional | wanted) - lines)
         if missing:
-            raise Refused(f"needs what Oculus {version} does not have: {', '.join(missing)}")
+            raise Refused(f"needs what Orbylis {version} does not have: {', '.join(missing)}")
         for service in optional:
             without = sorted(needs(service, facts) - lines)
             if without:
-                print(f"::warning::{app_id}: {service['name']} will not run on Oculus {version}: {', '.join(without)}")
+                print(f"::warning::{app_id}: {service['name']} will not run on Orbylis {version}: {', '.join(without)}")
 
 
 def gpg(home, *args, data=None):
@@ -227,8 +227,8 @@ def gpg(home, *args, data=None):
 
 
 def is_ours(app):
-    """Built from the Oculus organization's own repositories, where changes are reviewed already."""
-    return str(app.get("repo", "")).startswith("oculus-desktop/") and "git" not in app
+    """Built from the Orbylis organization's own repositories, where changes are reviewed already."""
+    return str(app.get("repo", "")).startswith("orbylis/") and "git" not in app
 
 
 def listing_of(app_id, files):
@@ -274,7 +274,7 @@ def mark(image, app_id, facts):
     spec.loader.exec_module(mark_oci)
     overlay = ROOT / "apps" / "overlays" / f"{app_id}.yml"
     config = (yaml.safe_load(overlay.read_text()) or {}) if overlay.exists() else {}
-    mark_oci.mark(image, bool(config.get("bypasses-parental-controls")), bool(config.get("works-on-oculus")),
+    mark_oci.mark(image, bool(config.get("bypasses-parental-controls")), bool(config.get("works-on-orbylis")),
                   {APPSTREAM_KEY: facts})
 
 
@@ -307,7 +307,7 @@ def sign(plan, lane, key, signer=sign_app):
             continue
         try:
             if not key:
-                raise Refused("OCULUS_SERVICE_KEY is not set")
+                raise Refused("ORBYLIS_SERVICE_KEY is not set")
             signer(app, lane, key)
         except (Refused, OSError, subprocess.CalledProcessError, tarfile.TarError, ValueError) as e:
             print(f"::error::{app_id} was not signed: {e}", flush=True)
@@ -336,7 +336,7 @@ def main(argv):
         return 0
     if len(argv) == 4 and argv[1] == "sign":
         plan = json.loads(pathlib.Path(argv[2]).read_text())
-        return 1 if sign(plan, pathlib.Path(argv[3]).resolve(), os.environ.pop("OCULUS_SERVICE_KEY", "")) else 0
+        return 1 if sign(plan, pathlib.Path(argv[3]).resolve(), os.environ.pop("ORBYLIS_SERVICE_KEY", "")) else 0
     print(__doc__, file=sys.stderr)
     return 2
 

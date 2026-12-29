@@ -6,9 +6,9 @@ index 1848380d..0fa5ea6a 100755
  # update service; a new build arrives through flatpak update instead.
  
  unset ELECTRON_RUN_AS_NODE
-+# Oculus: run the integrated terminal and git on the host instead of in this sandbox. Prints nothing (so the app keeps
-+# its own sandboxed shell) when the portal permission is missing or OCULUS_HOST_EXEC=0.
-+eval "$(/app/libexec/oculus-host-exec setup antigravity)"
++# Orbylis: run the integrated terminal and git on the host instead of in this sandbox. Prints nothing (so the app keeps
++# its own sandboxed shell) when the portal permission is missing or ORBYLIS_HOST_EXEC=0.
++eval "$(/app/libexec/orbylis-host-exec setup antigravity)"
  
  # Open the shared mise guide once, without changing the upstream editor.
  guide=/app/lib/flatpark-mise/share/doc/mise.md

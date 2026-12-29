@@ -1,4 +1,4 @@
-name: Oculus Flatpak remote
+name: Orbylis Flatpak remote
 
 on:
   schedule:
@@ -108,11 +108,11 @@ jobs:
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y skopeo
-          name=com.oculusdesktop.Platform
-          [ "${{ matrix.kind }}" = sdk ] && name=com.oculusdesktop.Sdk
+          name=org.orbylis.Platform
+          [ "${{ matrix.kind }}" = sdk ] && name=org.orbylis.Sdk
           echo "RUNTIME_NAME=$name" >> "$GITHUB_ENV"
           # What machines have now, before it is replaced: the deltas job makes deltas from it
           set -a; . ./config.env; set +a
@@ -134,7 +134,7 @@ jobs:
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
         run: scripts/mirror-fedora.sh
       - name: Record the signatures
         if: always()
@@ -202,10 +202,10 @@ jobs:
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y skopeo
-          scripts/publish-oci.sh out/compat.oci com.oculusdesktop.Platform.Compat.i386
+          scripts/publish-oci.sh out/compat.oci org.orbylis.Platform.Compat.i386
           scripts/commit-signatures.sh
       - name: Fetch the apps' package bundles
         id: bundles
@@ -285,7 +285,7 @@ jobs:
     # This job builds third-party code: nothing it can reach may publish, push or sign
     permissions:
       contents: read
-    # Prebuilt flatpak-builder environment (flatpak, flatpak-builder, dbus, xvfb); our runtime comes from the oculus remote
+    # Prebuilt flatpak-builder environment (flatpak, flatpak-builder, dbus, xvfb); our runtime comes from the orbylis remote
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-24.08
       options: --privileged
@@ -315,8 +315,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: rpm-bundles, path: rpm-bundles}
         continue-on-error: true
-      - name: Add the Oculus remote
-        run: flatpak remote-add --if-not-exists oculus https://flatpakrepo.oculusdesktop.com/oculus.flatpakrepo
+      - name: Add the Orbylis remote
+        run: flatpak remote-add --if-not-exists orbylis https://flatpak.orbylis.org/orbylis.flatpakrepo
       - name: Build lane ${{ matrix.lane }}
         run: |
           # Versions of what the SDK contains: from this run's runtime build, else the last recorded ones
@@ -348,12 +348,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "lane-*", merge-multiple: true, path: apps-out}
       - uses: actions/checkout@v4
-        with: {repository: oculus-desktop/oculus-debuginfod, ref: 27.0-1, path: debuginfod, persist-credentials: false}
+        with: {repository: orbylis/orbylis-debuginfod, ref: 27.0-1, path: debuginfod, persist-credentials: false}
       - name: Push the OCI images to ghcr.io
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
           DEBUGINFOD_TOOL: ${{ github.workspace }}/debuginfod
         run: |
           sudo apt-get update -qq && sudo apt-get install -y skopeo zstd
@@ -385,7 +385,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: rpm-bundles, path: rpm-bundles}
         continue-on-error: true
-      # A Fedora container with the Oculus build of Flatpak from the Pantheon repo: WiVRn's manifest needs it
+      # A Fedora container with the Orbylis build of Flatpak from the Pantheon repo: WiVRn's manifest needs it
       - name: Build
         run: |
           set -a; . ./config.env; set +a
@@ -427,9 +427,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install pyyaml
-          echo "ref=$(python3 scripts/check-upstream.py green oculus-desktop/oculus-app-services main)" >> "$GITHUB_OUTPUT"
+          echo "ref=$(python3 scripts/check-upstream.py green orbylis/orbylis-app-services main)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-        with: {repository: oculus-desktop/oculus-app-services, ref: "${{ steps.services.outputs.ref }}", path: app-services, persist-credentials: false}
+        with: {repository: orbylis/orbylis-app-services, ref: "${{ steps.services.outputs.ref }}", path: app-services, persist-credentials: false}
       - name: Build the tool that reads the apps' policies
         run: |
           sudo apt-get update -qq
@@ -442,25 +442,25 @@ jobs:
         with: {name: apps-plan, path: .}
       - uses: actions/download-artifact@v4
         with: {name: service-lane, path: upload}
-      - name: What the published Oculus release has
+      - name: What the published Orbylis release has
         run: |
           mkdir provides
-          label=$(skopeo inspect --config docker://ghcr.io/oculus-desktop/os-image:latest | jq -r '.config.Labels["org.oculus.provides"] // empty')
+          label=$(skopeo inspect --config docker://ghcr.io/orbylis/os-image:latest | jq -r '.config.Labels["org.orbylis.provides"] // empty')
           if [ -n "$label" ]; then base64 -d <<<"$label" | gunzip >provides/latest
           else echo "::warning::the published image doesn't say what it has, so apps' requirements are not checked against it"; fi
       - name: Sign
         env:
-          OCULUS_PROVIDES: ${{ github.workspace }}/provides
-          OCULUS_SERVICE_KEY: ${{ secrets.OCULUS_SERVICE_KEY }}
-        run: OCULUS_APP_ACCESS=$PWD/app-services/build/src/cli/oculus-app-access python3 scripts/sign-service.py sign apps-plan.json upload/lane-0
+          ORBYLIS_PROVIDES: ${{ github.workspace }}/provides
+          ORBYLIS_SERVICE_KEY: ${{ secrets.ORBYLIS_SERVICE_KEY }}
+        run: ORBYLIS_APP_ACCESS=$PWD/app-services/build/src/cli/orbylis-app-access python3 scripts/sign-service.py sign apps-plan.json upload/lane-0
       - uses: actions/checkout@v4
-        with: {repository: oculus-desktop/oculus-debuginfod, ref: 27.0-1, path: debuginfod, persist-credentials: false}
+        with: {repository: orbylis/orbylis-debuginfod, ref: 27.0-1, path: debuginfod, persist-credentials: false}
       - name: Push the OCI images to ghcr.io
         if: always()
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
           DEBUGINFOD_TOOL: ${{ github.workspace }}/debuginfod
         run: python3 scripts/publish-lanes.py apps-plan.json upload results services
       - name: Record the signatures
@@ -517,8 +517,8 @@ jobs:
           python3 scripts/check-upstream.py record apps-plan.json results
           [ -f state/platform-libs.json ] && git add state/platform-libs.json
           [ -f state/sdk-libs.json ] && git add state/sdk-libs.json
-          git config user.name "oculus-flatpak-bot"
-          git config user.email "noreply@oculus-desktop.invalid"
+          git config user.name "orbylis-flatpak-bot"
+          git config user.email "noreply@orbylis-desktop.invalid"
           [ -s sdk-runtime/runtime.oci.versions ] && cp sdk-runtime/runtime.oci.versions state/runtime-versions.txt
           [ -s platform-runtime/runtime.oci.versions ] && cp platform-runtime/runtime.oci.versions state/platform-versions.txt
           [ -s rpm-bundles/i386-sonames.txt ] && cp rpm-bundles/i386-sonames.txt state/compat-i386-sonames.txt

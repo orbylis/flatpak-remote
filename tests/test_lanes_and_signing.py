@@ -86,9 +86,9 @@ class GitSourceTest(unittest.TestCase):
         info["source"] = "https://github.com/a/b.git"
         self.assertEqual(check.reviewed_app("io.github.a.b", info)["repo"], "a/b")
 
-    def test_third_party_review_files_cannot_take_oculus_names_or_odd_values(self):
+    def test_third_party_review_files_cannot_take_orbylis_names_or_odd_values(self):
         info = {"commit": SHA, "source": "https://github.com/a/b"}
-        self.assertIsNone(check.reviewed_app("com.oculusdesktop.Sdk", info))
+        self.assertIsNone(check.reviewed_app("org.orbylis.Sdk", info))
         self.assertIsNone(check.reviewed_app("x.y.z;rm", info))
         self.assertIsNone(check.reviewed_app("x.y.z", {**info, "commit": "--force"}))
 
@@ -136,17 +136,17 @@ class LaneTest(unittest.TestCase):
             if cmd[0].endswith("prepare-app.sh"):
                 src = pathlib.Path(cmd[-1])
                 src.mkdir()
-                (src / ".oculus-manifest-path").write_text("data/oculus-manifest.json\n")
+                (src / ".orbylis-manifest-path").write_text("data/orbylis-manifest.json\n")
             return 0
 
         app = {"id": "x.y.z", "git": "https://example.org/a/b", "manifest": "auto", "sha": SHA}
         self.assertTrue(lane.build_app(app, self.tmp, self.tmp, {}, 10, runner=runner, clock=lambda: 0))
         self.assertEqual(calls[0][2], "https://example.org/a/b")
-        self.assertIn("--install-deps-from=oculus", calls[1])
+        self.assertIn("--install-deps-from=orbylis", calls[1])
         # package-app.sh looks for the app under this ref
         self.assertIn("--default-branch=stable", calls[1])
         self.assertIn("--arch=x86_64", calls[1])
-        self.assertTrue(calls[1][-1].endswith("src/data/oculus-manifest.json"))
+        self.assertTrue(calls[1][-1].endswith("src/data/orbylis-manifest.json"))
         self.assertTrue(calls[2][0].endswith("package-app.sh"))
 
 
@@ -214,13 +214,13 @@ class PublishLanesTest(unittest.TestCase):
 
     def test_a_lane_cannot_publish_another_lanes_app_or_the_sdk(self):
         self.lane(0, "x.y.b")
-        self.lane(0, "com.oculusdesktop.Sdk")
+        self.lane(0, "org.orbylis.Sdk")
         self.assertEqual(self.publish(), [])
         self.assertEqual(self.pushed, [])
         self.assertEqual(self.results(), [])
 
     def test_an_image_of_something_else_is_refused(self):
-        self.lane(0, "x.y.a", ref="runtime/com.oculusdesktop.Sdk/x86_64/27.0")
+        self.lane(0, "x.y.a", ref="runtime/org.orbylis.Sdk/x86_64/27.0")
         self.lane(1, "x.y.b", annotation="app/x.y.other/x86_64/stable")
         self.assertEqual(len(self.publish()), 2)
         self.assertEqual(self.pushed, [])
@@ -278,7 +278,7 @@ class SignedIndexTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, root)
         self.assertNotIn("GPGKey", gen_index.repo_file(CFG, root))
         (root / "signing").mkdir()
-        (root / "signing" / "oculus.gpg").write_bytes(b"key")
+        (root / "signing" / "orbylis.gpg").write_bytes(b"key")
         (root / "signing" / "enforce").touch()
         text = gen_index.repo_file(CFG, root)
         self.assertIn("GPGKey=a2V5\n", text)
@@ -309,16 +309,16 @@ class SignTest(unittest.TestCase):
         cfg = {**CFG, "PAGES_URL": "https://flatpakrepo.example.org"}
         signer = signing.Signer(secret)
         self.addCleanup(signer.close)
-        signing.sign(signer, cfg, "oculus-desktop/flatpak/x.y.z", digest, root=tmp)
-        out = tmp / "state" / "signatures" / ("oculus-desktop/flatpak/x.y.z@sha256=" + "cd" * 32)
+        signing.sign(signer, cfg, "orbylis/flatpak/x.y.z", digest, root=tmp)
+        out = tmp / "state" / "signatures" / ("orbylis/flatpak/x.y.z@sha256=" + "cd" * 32)
         names = []
         for number in (1, 2):
             body = json.loads(gpg("--decrypt", str(out / f"signature-{number}")))
             self.assertEqual(body["critical"]["image"]["docker-manifest-digest"], digest)
             self.assertEqual(body["critical"]["type"], "atomic container signature")
             names.append(body["critical"]["identity"]["docker-reference"])
-        self.assertEqual(names, ["ghcr.io/oculus-desktop/flatpak/x.y.z:latest",
-                                 "flatpakrepo.example.org/oculus-desktop/flatpak/x.y.z:latest"])
+        self.assertEqual(names, ["ghcr.io/orbylis/flatpak/x.y.z:latest",
+                                 "flatpakrepo.example.org/orbylis/flatpak/x.y.z:latest"])
 
     def test_odd_names_and_digests_are_refused(self):
         for repository, digest in (("../x", "sha256:" + "a" * 64), ("a/b", "sha256:zz")):

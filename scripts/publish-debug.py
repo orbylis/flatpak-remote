@@ -2,8 +2,8 @@
 """Publish one app's debug symbols, from what add-minidebuginfo.sh packed.
 
 usage: publish-debug.py <debug-app.tar>
-Runs oculus-debuginfod's publisher (DEBUGINFOD_TOOL: a checkout of that repository), which signs each build-id's
-artifact with OCULUS_SIGNING_KEY and logs in with GHCR_USER and GHCR_TOKEN.
+Runs orbylis-debuginfod's publisher (DEBUGINFOD_TOOL: a checkout of that repository), which signs each build-id's
+artifact with ORBYLIS_SIGNING_KEY and logs in with GHCR_USER and GHCR_TOKEN.
 """
 import os
 import pathlib
@@ -12,16 +12,16 @@ import sys
 import tarfile
 import tempfile
 
-REPOSITORY = "ghcr.io/oculus-desktop/debuginfo/flatpak"
+REPOSITORY = "ghcr.io/orbylis/debuginfo/flatpak"
 # Where flatpak-builder builds each module, so what the debuginfo calls the sources
 SOURCES_AT = "/run/build"
 
 
 def publish(archive, tool=None, key=None, runner=subprocess.run):
     tool = tool or os.environ.get("DEBUGINFOD_TOOL")
-    key = key or os.environ.get("OCULUS_SIGNING_KEY")
+    key = key or os.environ.get("ORBYLIS_SIGNING_KEY")
     if not tool or not key:
-        raise ValueError("DEBUGINFOD_TOOL and OCULUS_SIGNING_KEY are needed to publish debug symbols")
+        raise ValueError("DEBUGINFOD_TOOL and ORBYLIS_SIGNING_KEY are needed to publish debug symbols")
     with tempfile.TemporaryDirectory() as work:
         work = pathlib.Path(work)
         # The archive comes from a job that ran third-party code: nothing in it may land outside this directory

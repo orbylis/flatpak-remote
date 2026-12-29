@@ -1,0 +1,40 @@
+# Packages added on top of Fedora's SDK runtime. The SDK is a superset of the Platform:
+# the same runtime packages plus their -devel subpackages.
+orbylis-granite
+orbylis-granite7
+orbylis-granite-devel
+orbylis-granite7-devel
+orbylis-icons
+orbylis-stylesheet
+orbylis-granite6
+orbylis-granite6-devel
+orbylis-marble-core
+orbylis-marble-core-devel
+orbylis-marble6
+orbylis-marble6-devel
+orbylis-marble7
+orbylis-marble7-devel
+orbylis-marble9
+orbylis-marble9-devel
+# Panel indicators of apps are built against it
+orbylis-wingpanel
+orbylis-wingpanel-devel
+libghostty-gtk
+libghostty-vt
+libghostty-vt-devel
+libghostty-gtk-devel
+# Runs Chromium's and Electron's sandbox inside Flatpak; shared by every such app (packages/specs/orbylis-zypak)
+zypak
+# Fedora Rawhide's GLib, rebuilt (packages/specs/orbylis-glib2), for XDG Intents
+glib2
+glib2-devel
+# Fedora's GStreamer base libraries and plugins, rebuilt (packages/specs/orbylis-gstreamer1-plugins-base): Fedora's
+# GL colour conversion crashes NVIDIA's driver when a WebKitGTK app plays video
+gstreamer1-plugins-base
+gstreamer1-plugins-base-devel
+# Fedora's libportal, rebuilt (packages/specs/orbylis-libportal): with Fedora's, an app that destroys its window from a
+# portal request's callback crashes (Tasks and Mail did on close)
+libportal
+libportal-devel
+libportal-gtk4
+libportal-gtk4-devel

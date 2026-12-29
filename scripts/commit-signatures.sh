@@ -7,8 +7,8 @@ for dir in state/signatures state/published; do
     [ ! -d "$dir" ] || git add "$dir"
 done
 git diff --cached --quiet && exit 0
-git config user.name "oculus-flatpak-bot"
-git config user.email "noreply@oculus-desktop.invalid"
+git config user.name "orbylis-flatpak-bot"
+git config user.email "noreply@orbylis-desktop.invalid"
 git commit --quiet -m "Record image signatures"
 # Other publishing jobs push at the same time
 for attempt in 1 2 3 4 5 6 7 8; do

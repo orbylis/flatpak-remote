@@ -1,4 +1,4 @@
-# Fedora SDK extensions the Oculus remote mirrors (org.fedoraproject.Sdk.Extension.<name>; the images are listed in
+# Fedora SDK extensions the Orbylis remote mirrors (org.fedoraproject.Sdk.Extension.<name>; the images are listed in
 # mirrored-extensions.txt). The SDK names each one with its branch, and manifests retargeted from freedesktop keep these.
 dotnet10
 dotnet11

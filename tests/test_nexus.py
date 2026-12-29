@@ -1,4 +1,4 @@
-"""Nexus Launcher on the Oculus remote: the recipe keeps its narrow sandbox, and its pins agree with each other."""
+"""Nexus Launcher on the Orbylis remote: the recipe keeps its narrow sandbox, and its pins agree with each other."""
 import re
 import unittest
 

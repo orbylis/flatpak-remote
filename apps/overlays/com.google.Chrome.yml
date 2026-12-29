@@ -1,11 +1,11 @@
-# Flathub's Google Chrome rebuilt on the Oculus runtime (docs/adr/0024). Upstream already has the user's machine download
+# Flathub's Google Chrome rebuilt on the Orbylis runtime (docs/adr/0024). Upstream already has the user's machine download
 # Chrome from Google (extra data).
 #
 # retarget-manifest.py drops the Chromium BaseApp. This overlay builds what Chrome used from it: cobalt, the launcher that
 # chrome.sh ends with, and flextop, which makes installed web apps appear in the menu. zypak is the Platform's.
 #
 # The website filter: chrome.sh creates its policy directory under /etc/opt/chrome at every launch. `flatpak run` (the
-# patched one, packages/specs/oculus-flatpak) makes that writable, and for users with a web filter binds a policy there.
+# patched one, packages/specs/orbylis-flatpak) makes that writable, and for users with a web filter binds a policy there.
 strict: true
 
 modules:
@@ -34,7 +34,7 @@ add-modules:
         tag: v2026.11
         commit: 07d1b3882b12160c7da8335896a856a126bbe0b8
 
-# Oculus Software and the family service warn on this (docs/adr/0023); scripts/mark-oci.py sets it on the built image
+# Orbylis Software and the family service warn on this (docs/adr/0023); scripts/mark-oci.py sets it on the built image
 bypasses-parental-controls: true
 
 metainfo:
@@ -44,5 +44,5 @@ metainfo:
         <p>Google Chrome is a browser that combines a minimal design with sophisticated technology to make the web faster, safer, and easier.</p>
         <p>This package is not made by Google. Your computer downloads Chrome from Google when you install it.</p>
 
-# Not built on the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

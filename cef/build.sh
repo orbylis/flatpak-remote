@@ -1,12 +1,12 @@
 #!/bin/bash
-# Build com.oculusdesktop.Platform.Cef (Fedora's Chromium Embedded Framework to run apps) and
-# com.oculusdesktop.Sdk.Extension.cef (headers, wrapper sources and FindCEF.cmake, to build them).
+# Build org.orbylis.Platform.Cef (Fedora's Chromium Embedded Framework to run apps) and
+# org.orbylis.Sdk.Extension.cef (headers, wrapper sources and FindCEF.cmake, to build them).
 #
 # Fedora installs CEF for /usr. The runtime extension holds libcef and its data flat in lib64 (CEF looks for its resources
 # beside libcef.so). Apps:
 #   to run    mount at /app/extensions/cef with add-ld-path: lib64. Start through zypak, which keeps Chromium's sandbox:
 #               ZYPAK_CEF_LIBRARY_PATH=/app/extensions/cef/lib64/libcef.so ZYPAK_ZYGOTE_STRATEGY_SPAWN=0 zypak-wrapper <app>
-#             (needs zypak with the stat64 patch, packages/specs/oculus-zypak)
+#             (needs zypak with the stat64 patch, packages/specs/orbylis-zypak)
 #   to build  list it under sdk-extensions (mounted at /usr/lib/sdk/cef) and add
 #             /usr/lib/sdk/cef/share/cmake/Modules to CMAKE_MODULE_PATH; find_package(CEF) then works
 #
@@ -64,5 +64,5 @@ for t in "$tree" "$sdk"; do
     [ -z "$bad" ] || { echo "absolute links:" >&2; echo "$bad" >&2; exit 1; }
 done
 
-finish_extension "$tree" com.oculusdesktop.Platform.Cef "$out" "$branch"
-EXT_TREE_OUT=${EXT_TREE_OUT:+$EXT_TREE_OUT-sdk} finish_extension "$sdk" com.oculusdesktop.Sdk.Extension.cef "${out%.oci}-sdk.oci" "$branch"
+finish_extension "$tree" org.orbylis.Platform.Cef "$out" "$branch"
+EXT_TREE_OUT=${EXT_TREE_OUT:+$EXT_TREE_OUT-sdk} finish_extension "$sdk" org.orbylis.Sdk.Extension.cef "${out%.oci}-sdk.oci" "$branch"

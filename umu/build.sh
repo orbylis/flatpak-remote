@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build com.oculusdesktop.Gaming.Umu: umu-launcher's release zipapp, which Lutris and openbnet share. An app mounts it at
+# Build org.orbylis.Gaming.Umu: umu-launcher's release zipapp, which Lutris and openbnet share. An app mounts it at
 # /app/share/umu, so umu-run is /app/share/umu/umu-run (where Lutris looks). It runs on the Platform's python3 and keeps what
 # it downloads (the Steam Linux Runtime) in the app's own data.
 #
@@ -23,4 +23,4 @@ mkdir "$work/unpack" "$work/tree"
 tar --no-same-owner -xf "$work/umu.tar" -C "$work/unpack"
 install -m755 "$work/unpack/umu/umu-run" "$work/tree/umu-run"
 
-finish_extension "$work/tree" com.oculusdesktop.Gaming.Umu "$out"
+finish_extension "$work/tree" org.orbylis.Gaming.Umu "$out"

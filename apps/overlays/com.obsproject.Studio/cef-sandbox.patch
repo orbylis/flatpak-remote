@@ -7,7 +7,7 @@ index 3c6f163..b826ec6 100644
  	CefString(&settings.log_file) = log_path_abs;
  	settings.windowless_rendering_enabled = true;
 -	settings.no_sandbox = true;
-+	/* Oculus: keep Chromium's sandbox, which zypak provides inside Flatpak (the app starts through zypak-wrapper) */
++	/* Orbylis: keep Chromium's sandbox, which zypak provides inside Flatpak (the app starts through zypak-wrapper) */
 +	settings.no_sandbox = false;
  #if CHROME_VERSION_BUILD > 6533 && CHROME_VERSION_BUILD <= 6613
  	settings.chrome_runtime = true;

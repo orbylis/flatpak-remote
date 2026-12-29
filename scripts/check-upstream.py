@@ -100,7 +100,7 @@ def newest_green(repo, branch):
 def needs_green(repo, ref):
     """Our own app repos, followed by branch. This repo's own recipes have no Test workflow."""
     owner, _, name = repo.partition("/")
-    return owner == "oculus-desktop" and name != "flatpak-remote" and ref != "release" and not COMMIT.fullmatch(ref)
+    return owner == "orbylis" and name != "flatpak-remote" and ref != "release" and not COMMIT.fullmatch(ref)
 
 
 def resolve(app):
@@ -148,9 +148,9 @@ def reviewed_apps(excluded):
 
 def reviewed_app(app_id, info):
     """The app entry for one appcenter-reviews file, or None when it can't or mustn't be built. Everything here is
-    written by a third party: an ID may not take an Oculus name, and the commit must be a commit."""
+    written by a third party: an ID may not take an Orbylis name, and the commit must be a commit."""
     commit, source = str(info.get("commit", "")), str(info.get("source", ""))
-    if not APP_ID.fullmatch(app_id) or app_id.lower().startswith("com.oculusdesktop.") or not COMMIT.fullmatch(commit):
+    if not APP_ID.fullmatch(app_id) or app_id.lower().startswith("org.orbylis.") or not COMMIT.fullmatch(commit):
         return None
     app = {"id": app_id, "manifest": "auto", "ref": commit, "pinned": str(info.get("version", commit[:7])),
            "default": False}
@@ -355,9 +355,9 @@ def load_apps():
     apps = [a for a in apps if a["id"] not in excluded]
     if cfg.get("include_reviewed", True):
         have = {a["id"] for a in apps}
-        # An elementary app rebuilt under its Oculus ID (com.oculusdesktop.X) is also the reviewed app io.elementary.X: don't
+        # An elementary app rebuilt under its Orbylis ID (org.orbylis.X) is also the reviewed app io.elementary.X: don't
         # build that one a second time from its old reviewed commit
-        have |= {"io.elementary." + a["id"].split(".", 2)[2] for a in apps if a["id"].startswith("com.oculusdesktop.")}
+        have |= {"io.elementary." + a["id"].split(".", 2)[2] for a in apps if a["id"].startswith("org.orbylis.")}
         apps += [a for a in reviewed_apps(excluded) if a["id"] not in have]
     # A renamed app is not built under its old ID, as long as we build the new one
     have = {a["id"] for a in apps}

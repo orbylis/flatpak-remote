@@ -55,11 +55,11 @@ class VlcTest(unittest.TestCase):
         removed = {n for n, e in overlay()["modules"].items() if e.get("remove")}
         self.assertLessEqual({"x264", "x265", "ffmpeg", "libdvdcss"}, removed)
 
-    def test_qt_comes_from_the_extension_with_the_oculus_theme(self):
+    def test_qt_comes_from_the_extension_with_the_orbylis_theme(self):
         manifest = self.build()
-        self.assertEqual(manifest["sdk-extensions"], ["com.oculusdesktop.Sdk.Extension.qt6"])
-        self.assertEqual(list(manifest["add-extensions"]), ["com.oculusdesktop.Platform.Qt6"])
-        self.assertIn("--env=QT_QPA_PLATFORMTHEME=oculus", manifest["finish-args"])
+        self.assertEqual(manifest["sdk-extensions"], ["org.orbylis.Sdk.Extension.qt6"])
+        self.assertEqual(list(manifest["add-extensions"]), ["org.orbylis.Platform.Qt6"])
+        self.assertIn("--env=QT_QPA_PLATFORMTHEME=orbylis", manifest["finish-args"])
         self.assertIn("--filesystem=host", manifest["finish-args"])
 
     def test_the_libraries_and_patches_are_there(self):

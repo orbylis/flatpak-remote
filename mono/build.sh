@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build com.oculusdesktop.Platform.Mono: Fedora's Mono runtime (mono-core with the class libraries Fedora splits out of it).
+# Build org.orbylis.Platform.Mono: Fedora's Mono runtime (mono-core with the class libraries Fedora splits out of it).
 #
 # Fedora installs Mono under /usr/{bin,lib64,lib} and /etc/mono. Mono finds its assemblies and configuration relative to
 # libmono-2.0 (<root>/lib/mono, <root>/etc/mono), so the extension keeps Fedora's layout under one root; an app mounts it at,
@@ -63,4 +63,4 @@ dead=$(find "$tree" -xtype l)
 [ -z "$dead" ] || { echo "dead links:" >&2; echo "$dead" >&2; exit 1; }
 
 # Running it needs the Platform's libraries: see mono/smoke-test.sh
-finish_extension "$tree" com.oculusdesktop.Platform.Mono "$out"
+finish_extension "$tree" org.orbylis.Platform.Mono "$out"

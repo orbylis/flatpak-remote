@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build com.oculusdesktop.Platform.Vlc: Fedora's libvlc (vlc-libs: libvlc, libvlccore and the plugins). No player.
+# Build org.orbylis.Platform.Vlc: Fedora's libvlc (vlc-libs: libvlc, libvlccore and the plugins). No player.
 #
 # Fedora installs it under /usr/lib64. libvlc looks for its plugins below the directory libvlccore was loaded from, so nothing is
 # patched and no variable is set: an app mounts the extension anywhere (say /app/extensions/vlc) and adds lib64 to the library path
@@ -49,4 +49,4 @@ dead=$(find "$tree" -xtype l)
 [ -z "$dead" ] || { echo "dead links:" >&2; echo "$dead" >&2; exit 1; }
 
 # Running it needs the Platform's libraries: see vlc/smoke-test.sh
-finish_extension "$tree" com.oculusdesktop.Platform.Vlc "$out"
+finish_extension "$tree" org.orbylis.Platform.Vlc "$out"

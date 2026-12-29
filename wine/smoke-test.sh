@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run the Wine extension's tree in a Fedora container as Oculus apps will: mounted at /app/wine, with nothing of Fedora's
+# Run the Wine extension's tree in a Fedora container as Orbylis apps will: mounted at /app/wine, with nothing of Fedora's
 # Wine installed (its libraries' dependencies are, as the Platform provides them).
 #   smoke-test.sh <tree>        <tree> is what EXT_TREE_OUT=<dir> wine/build.sh made
 # Needs host podman. It starts a private X server (Xvfb) inside the container, never the host's display.

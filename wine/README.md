@@ -1,6 +1,6 @@
-# com.oculusdesktop.Platform.Wine
+# org.orbylis.Platform.Wine
 
-Fedora 45's Wine for Oculus apps: `wine-core` 11.23 (x86_64, with the 32-bit side `wine-core.i686`), `wine-common`, `wine-cms`,
+Fedora 45's Wine for Orbylis apps: `wine-core` 11.23 (x86_64, with the 32-bit side `wine-core.i686`), `wine-common`, `wine-cms`,
 `wine-ldap`, `wine-pulseaudio`, `wine-winefonts`, `wine-mono` 11.3.0, Gecko (`mingw32-wine-gecko`, `mingw64-wine-gecko`; Fedora
 has both), `winetricks`, `cabextract`, `unzip`. General: any app (Lutris, Bottles, Heroic ...) declares it; none owns it.
 
@@ -11,7 +11,7 @@ support, and through winetricks a dialog tool (zenity/kdialog) and wget. Use `wi
 
 ```yaml
 add-extensions:
-  com.oculusdesktop.Platform.Wine:
+  org.orbylis.Platform.Wine:
     directory: wine
     version: "27.0"
     autodownload: true
@@ -22,7 +22,7 @@ add-extensions:
 ```
 
 Wine's 32-bit programs run through WoW64 (the 64-bit `wine`), so the 32-bit half of the libraries they use (X11, Mesa,
-PulseAudio) comes from `com.oculusdesktop.Platform.Compat.i386`, as for Steam. The apps also need `Compat.i386` mounted.
+PulseAudio) comes from `org.orbylis.Platform.Compat.i386`, as for Steam. The apps also need `Compat.i386` mounted.
 `wine32`/`wineserver32` (the old-style 32-bit-only Wine, for `WINEARCH=win32` prefixes) need `/app/wine/lib` in
 `LD_LIBRARY_PATH` and Compat.i386's libraries.
 

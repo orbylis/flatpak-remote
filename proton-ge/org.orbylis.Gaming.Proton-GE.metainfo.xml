@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="addon">
-  <id>com.oculusdesktop.Gaming.Proton-GE</id>
+  <id>org.orbylis.Gaming.Proton-GE</id>
   <extends>com.valvesoftware.Steam</extends>
   <extends>net.lutris.Lutris</extends>
   <extends>io.github.gloriouseggroll.openbnet</extends>

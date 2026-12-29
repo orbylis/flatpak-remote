@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build com.oculusdesktop.Platform.Gtk2: Fedora's GTK 2, for the prebuilt Electron apps and proprietary launchers that apps such
+# Build org.orbylis.Platform.Gtk2: Fedora's GTK 2, for the prebuilt Electron apps and proprietary launchers that apps such
 # as Lutris start. Nothing the Platform has (GTK 3 and 4, cairo, pango, gdk-pixbuf ...) is repeated.
 #
 # Fedora installs it under /usr/lib64 and /usr/share; GTK looks for its modules below a path baked in at build time, which
@@ -62,4 +62,4 @@ dead=$(find "$tree" -xtype l)
 [ -z "$dead" ] || { echo "dead links:" >&2; echo "$dead" >&2; exit 1; }
 
 # Running it needs the Platform's libraries: see gtk2/smoke-test.sh
-finish_extension "$tree" com.oculusdesktop.Platform.Gtk2 "$out"
+finish_extension "$tree" org.orbylis.Platform.Gtk2 "$out"

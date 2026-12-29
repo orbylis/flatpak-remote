@@ -1,5 +1,5 @@
 # Apps that were renamed: old app ID -> the ID that replaces it. An old ID is no longer built. Its last image stays in the
-# index, marked end-of-life with a rebase to the new ID, so Oculus Software and `flatpak update` move installed users
+# index, marked end-of-life with a rebase to the new ID, so Orbylis Software and `flatpak update` move installed users
 # (and their data) across. Point every old ID straight at the newest one.
 #
 # `old: new` moves the user's saved data too. `old: {to: new, data: false}` moves them to the new app and leaves the data
@@ -24,8 +24,8 @@ com.github.phase1geo.textshine: io.github.phase1geo.textshine
 com.github.ryonakano.louper: {to: io.github.ryonakano.louper, data: false}
 com.github.zelikos.rannum: {to: page.codeberg.elly_code.rollit, data: false}
 # The Steam-only Proton-GE add-on became the Proton-GE every game launcher shares (docs/adr/0033). An extension, not an app.
-com.valvesoftware.Steam.CompatibilityTool.Proton-GE: com.oculusdesktop.Gaming.Proton-GE
-# The browser became our own (oculus-web); its first run also copies profile data across (oculus-web-migrate)
-org.gnome.Epiphany: com.oculusdesktop.web
-# Mail became our own (oculus-mail), under the ID it has had here for a while
-io.elementary.mail: com.oculusdesktop.mail
+com.valvesoftware.Steam.CompatibilityTool.Proton-GE: org.orbylis.Gaming.Proton-GE
+# The browser became our own (orbylis-web); its first run also copies profile data across (orbylis-web-migrate)
+org.gnome.Epiphany: org.orbylis.web
+# Mail became our own (orbylis-mail), under the ID it has had here for a while
+io.elementary.mail: org.orbylis.mail

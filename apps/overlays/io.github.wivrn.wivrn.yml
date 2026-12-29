@@ -1,17 +1,17 @@
-# WiVRn (the OpenXR streaming server for standalone headsets), from Flathub's package and rebuilt on the Oculus
+# WiVRn (the OpenXR streaming server for standalone headsets), from Flathub's package and rebuilt on the Orbylis
 # runtime (docs/adr/0046). Server only: System Settings > VR Headset is its interface, over D-Bus.
 strict: true
 
 set:
   command: wivrn-server
   finish-args:
-    # The app's own service, which makes the headset's virtual keyboard, mouse and gamepad (oculus-service below)
-    - --system-talk-name=com.oculusdesktop.Services.io.github.wivrn.wivrn.input
-    # SteamVR's tracked devices: only the hidraw nodes the OS's udev rule marks as VR hardware. Needs the Oculus
+    # The app's own service, which makes the headset's virtual keyboard, mouse and gamepad (orbylis-service below)
+    - --system-talk-name=org.orbylis.Services.io.github.wivrn.wivrn.input
+    # SteamVR's tracked devices: only the hidraw nodes the OS's udev rule marks as VR hardware. Needs the Orbylis
     # Flatpak, which the service lane builds with (scripts/build-service-lane.sh)
     - --hidraw=vr
-    # SteamVR's lighthouse driver, from Flatpak Steam. It looks for Steam at ~/.steam/root, which oculus-vr-server
-    # (oculus-settings-vr) makes a link in the app's own copy of ~/.steam. Only these parts of Steam's folder: the rest of
+    # SteamVR's lighthouse driver, from Flatpak Steam. It looks for Steam at ~/.steam/root, which orbylis-vr-server
+    # (orbylis-settings-vr) makes a link in the app's own copy of ~/.steam. Only these parts of Steam's folder: the rest of
     # its config holds the account's sign-in
     - --persist=.steam
     - --filesystem=~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/SteamVR:ro
@@ -165,7 +165,7 @@ append-modules:
       - motoc-sources.json
 
   # Opening the app from Software opens its settings page
-  - name: oculus-launcher
+  - name: orbylis-launcher
     buildsystem: simple
     build-commands:
       - install -Dm644 -t /app/share/applications io.github.wivrn.wivrn.desktop
@@ -173,21 +173,21 @@ append-modules:
     sources:
       - type: file
         path: io.github.wivrn.wivrn.desktop
-      # The VR headset icon System Settings shows (oculus-settings-vr)
+      # The VR headset icon System Settings shows (orbylis-settings-vr)
       - type: file
         path: io.github.wivrn.wivrn.svg
 
-  # Virtual keyboard, mouse and gamepad for the headset's input: the policy and service that oculus-app-services installs
+  # Virtual keyboard, mouse and gamepad for the headset's input: the policy and service that orbylis-app-services installs
   # on the computer, signed (input-service.patch makes WiVRn use it; docs/adr/0031 and 0046)
-  - name: oculus-input
+  - name: orbylis-input
     buildsystem: simple
     build-commands:
-      - install -Dm644 oculus-service/policy.ini /app/share/oculus-service/policy.ini
-      - install -Dm755 oculus-service/oculus-wivrn-input /app/libexec/oculus-wivrn-input
+      - install -Dm644 orbylis-service/policy.ini /app/share/orbylis-service/policy.ini
+      - install -Dm755 orbylis-service/orbylis-wivrn-input /app/libexec/orbylis-wivrn-input
     sources:
       - type: file
-        path: oculus-service/policy.ini
-        dest: oculus-service
+        path: orbylis-service/policy.ini
+        dest: orbylis-service
       - type: file
-        path: oculus-service/oculus-wivrn-input
-        dest: oculus-service
+        path: orbylis-service/orbylis-wivrn-input
+        dest: orbylis-service

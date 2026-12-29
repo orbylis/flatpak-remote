@@ -13,12 +13,12 @@
     install and play the games your account can access.</p>
     <p>This is not a Microsoft or Xbox product. Compatibility differs from game to game, and some games do not work.
     Games with kernel anti-cheat are not supported.</p>
-    <p>The launcher and the games compatibility runtime come from the Nexus Launcher project. Oculus Desktop packages
-    it: updates come from Oculus Apps.</p>
+    <p>The launcher and the games compatibility runtime come from the Nexus Launcher project. Orbylis Desktop packages
+    it: updates come from Orbylis Apps.</p>
   </description>
   <launchable type="desktop-id">org.xodusgaming.nexus.desktop</launchable>
   <url type="homepage">https://github.com/domsvoboda/nexus-launcher</url>
-  <url type="bugtracker">https://github.com/oculus-desktop/flatpak-remote/issues</url>
+  <url type="bugtracker">https://github.com/orbylis/flatpak-remote/issues</url>
   <content_rating type="oars-1.1">
     <content_attribute id="social-chat">intense</content_attribute>
     <content_attribute id="money-purchasing">intense</content_attribute>

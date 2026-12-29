@@ -1,6 +1,6 @@
 name: Fedora apps
 
-# Firefox, Chromium, LibreOffice (with its translations) and GIMP: Fedora's Flatpak builds, republished on the Oculus runtime
+# Firefox, Chromium, LibreOffice (with its translations) and GIMP: Fedora's Flatpak builds, republished on the Orbylis runtime
 # (scripts/retarget-app.py). Their layers are Fedora's, untouched; one small layer points an app at our runtime and, for a
 # browser, adds the place where `flatpak run` binds the browser policy for users with a website filter. Not preinstalled.
 # Republished when Fedora's image changes.
@@ -54,7 +54,7 @@ jobs:
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OCULUS_SIGNING_KEY: ${{ secrets.OCULUS_SIGNING_KEY }}
+          ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}
         run: |
           while read -r repo id; do
             case "$repo" in ''|\#*) continue ;; esac
@@ -68,8 +68,8 @@ jobs:
         if: steps.new.outputs.publish == 'true'
         run: |
           echo '{"fingerprint": "${{ steps.new.outputs.fingerprint }}"}' > state/fedora-apps.json
-          git config user.name "oculus-flatpak-bot"
-          git config user.email "noreply@oculus-desktop.invalid"
+          git config user.name "orbylis-flatpak-bot"
+          git config user.email "noreply@orbylis-desktop.invalid"
           git add state/fedora-apps.json
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "changed=true" >> "$GITHUB_OUTPUT"

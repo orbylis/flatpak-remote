@@ -1,8 +1,8 @@
 #!/bin/bash
-# Fetch an app's source, apply downstream patches and retarget its manifest at the Oculus runtime.
+# Fetch an app's source, apply downstream patches and retarget its manifest at the Orbylis runtime.
 #   prepare-app.sh <app-id> <GitHub owner/name, or an https clone URL> <manifest path or "auto"> <commit> <out-dir>
-# Writes oculus-manifest.json next to the app's own manifest (so relative paths still work) and its path, relative to
-# <out-dir>, to <out-dir>/.oculus-manifest-path.
+# Writes orbylis-manifest.json next to the app's own manifest (so relative paths still work) and its path, relative to
+# <out-dir>, to <out-dir>/.orbylis-manifest-path.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 . "$here/../config.env"
@@ -37,11 +37,11 @@ if compgen -G "$here/../apps/patches/$id/*.patch" >/dev/null; then
     done
 fi
 
-# Upstream's AppStream text that is wrong for the Oculus build (apps/overlays/<id>.yml, `metainfo:`); fails when it no longer matches
+# Upstream's AppStream text that is wrong for the Orbylis build (apps/overlays/<id>.yml, `metainfo:`); fails when it no longer matches
 python3 "$here/edit-metainfo.py" "$out" "$id"
 
 # elementary's own apps (and ours that started as them, such as Code): AppStream developer, links and screenshots must not present
-# them as elementary products. Apps marked `native: true` in apps.yml originate at Oculus (own ID, metadata and
+# them as elementary products. Apps marked `native: true` in apps.yml originate at Orbylis (own ID, metadata and
 # tracker), so there is nothing to rebrand or rename.
 native=$(python3 -c '
 import sys, yaml
@@ -50,9 +50,9 @@ print(any(a["id"] == sys.argv[2] and a.get("native") for a in apps))
 ' "$here/../apps/apps.yml" "$id")
 if [ "$native" != True ]; then
     case "$id" in
-        com.oculusdesktop.*)
+        org.orbylis.*)
             python3 "$here/rebrand-metainfo.py" "$out"
-            # The app is rebuilt under its Oculus Desktop ID: application id, desktop file, icons, resource paths and the
+            # The app is rebuilt under its Orbylis Desktop ID: application id, desktop file, icons, resource paths and the
             # manifest file name all follow (GSettings schema ids are kept). scripts/rename-ids.py is a copy of
             # packages/scripts/rename-ids.py.
             python3 "$here/rename-ids.py" --no-git "$out" ;;
@@ -87,11 +87,11 @@ if paths:
 fi
 
 # Next to the original manifest: its relative paths (sources, included modules) are relative to its own directory
-dest="$(dirname "$manifest")/oculus-manifest.json"
+dest="$(dirname "$manifest")/orbylis-manifest.json"
 rc=0
 python3 "$here/retarget-manifest.py" "$out/$manifest" "$out/$dest" "$OS_VERSION" "$id" || rc=$?
 [ "$rc" -eq 0 ] || exit "$rc"
-echo "$dest" > "$out/.oculus-manifest-path"
+echo "$dest" > "$out/.orbylis-manifest-path"
 
 # Apps flagged `file_exec: true` in apps.yml open files: their launcher must pass files (%F), not URIs (%U), so files on
 # online accounts reach the sandbox through the document portal (scripts/file-exec.py).

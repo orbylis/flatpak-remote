@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run the GTK 2 extension's tree in a Fedora container as Oculus apps will: mounted at /app/extensions/gtk2, with no GTK 2 in /usr.
+# Run the GTK 2 extension's tree in a Fedora container as Orbylis apps will: mounted at /app/extensions/gtk2, with no GTK 2 in /usr.
 #   smoke-test.sh <tree>        <tree> is what EXT_TREE_OUT=<dir> gtk2/build.sh made
 # Needs host podman. It starts a private X server (Xvfb) inside the container, never the host's display.
 set -euo pipefail

@@ -1,4 +1,4 @@
-# Fedora packages that make up com.oculusdesktop.Platform.Qt6 (x86_64). Their dependencies are added by
+# Fedora packages that make up org.orbylis.Platform.Qt6 (x86_64). Their dependencies are added by
 # scripts/resolve-rpm-bundle.py, minus what the Platform already holds.
 qt6-qtbase
 qt6-qtbase-gui

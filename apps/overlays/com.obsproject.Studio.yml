@@ -1,7 +1,7 @@
-# OBS Studio from upstream's own Flatpak manifest (build-aux/), rebuilt on the Oculus runtime (docs/adr/0024). Upstream
+# OBS Studio from upstream's own Flatpak manifest (build-aux/), rebuilt on the Orbylis runtime (docs/adr/0024). Upstream
 # unpacks prebuilt dependency and CEF archives; here Qt and CEF come from our extensions, FFmpeg from the Platform (which
 # Extra Codecs extends) and the other libraries from Fedora (apps/rpm-bundles/com.obsproject.Studio.*), following Fedora's
-# obs-studio spec. No x264: nothing patent-encumbered is stored on Oculus's servers. Permissions are upstream's.
+# obs-studio spec. No x264: nothing patent-encumbered is stored on Orbylis's servers. Permissions are upstream's.
 strict: true
 
 # Upstream's plugin extensions are built against its own Qt and FFmpeg
@@ -10,24 +10,24 @@ remove-keys:
 
 set:
   sdk-extensions:
-    - com.oculusdesktop.Sdk.Extension.qt6
-    - com.oculusdesktop.Sdk.Extension.cef
+    - org.orbylis.Sdk.Extension.qt6
+    - org.orbylis.Sdk.Extension.cef
   add-extensions:
-    com.oculusdesktop.Platform.Qt6:
+    org.orbylis.Platform.Qt6:
       directory: extensions/qt6
       version: 27.0-6.12
       add-ld-path: lib64
       autodownload: true
       autodelete: false
-    com.oculusdesktop.Platform.Cef:
+    org.orbylis.Platform.Cef:
       directory: extensions/cef
       version: 27.0-146
       add-ld-path: lib64
       autodownload: true
       autodelete: false
   finish-args:
-    # The Oculus theme for Qt apps (Watson and Stained Glass), from the Qt extension; OBS takes it with its "System" theme
-    - --env=QT_QPA_PLATFORMTHEME=oculus
+    # The Orbylis theme for Qt apps (Watson and Stained Glass), from the Qt extension; OBS takes it with its "System" theme
+    - --env=QT_QPA_PLATFORMTHEME=orbylis
     - --env=QT_PLUGIN_PATH=/app/extensions/qt6/lib64/qt6/plugins
   build-options:
     env:
@@ -81,7 +81,7 @@ modules:
       - no-x264.patch
       - cef-finder.patch
       - cef-sandbox.patch
-      - oculus-theme.patch
+      - orbylis-theme.patch
       # Fedora's: with no x264, the recording encoder does not matter while the recording uses the stream's
       - recording-encoder.patch
       # Without hardware H.264, OBS would ask for x264 and not record: use OpenH264, from the Platform's extension
@@ -98,17 +98,17 @@ append-modules:
         url: https://github.com/nowrep/obs-vkcapture.git
         tag: v1.5.6
         commit: "a9ea91fe1994708067e95d4159852b11b4209a16"
-  - name: oculus-launcher
+  - name: orbylis-launcher
     buildsystem: simple
     build-commands:
       # The program stays in /app/bin: OBS finds its data and helpers (recording's obs-ffmpeg-mux) from where it is.
       # Its debug file moves with it, for the symbols that package-app.sh adds
       - mv /app/bin/obs /app/bin/obs-bin
       - if [ -f /app/lib/debug/bin/obs.debug ]; then mv /app/lib/debug/bin/obs.debug /app/lib/debug/bin/obs-bin.debug; fi
-      - install -Dm755 obs-oculus.sh /app/bin/obs
+      - install -Dm755 obs-orbylis.sh /app/bin/obs
     sources:
       - type: file
-        path: obs-oculus.sh
+        path: obs-orbylis.sh
 
-# Qt, not the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Qt, not the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true

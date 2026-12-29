@@ -1,4 +1,4 @@
-# Flathub's Discord rebuilt on the Oculus runtime (docs/adr/0019).
+# Flathub's Discord rebuilt on the Orbylis runtime (docs/adr/0019).
 #
 # Flathub unpacks Discord into its image. Discord's terms do not allow us to redistribute it, so here every Discord file
 # is extra data: the user's machine downloads it from Discord, and apply_extra does what upstream did at build time.
@@ -16,11 +16,11 @@ extra-data:
 
 add-modules:
   # What runs on the user's machine after the download
-  - name: oculus-apply-extra
+  - name: orbylis-apply-extra
     buildsystem: simple
     build-commands:
       - install -Dm755 apply_extra.sh /app/bin/apply_extra
-      - install -Dm644 set-desktop-name.py /app/libexec/oculus-set-desktop-name.py
+      - install -Dm644 set-desktop-name.py /app/libexec/orbylis-set-desktop-name.py
       # The Platform has the brotli libraries but not the command
       - install -Dm755 /usr/bin/brotli /app/bin/brotli
     sources:
@@ -53,5 +53,5 @@ metainfo:
         <p>Discord is a free all in one messaging, voice, and video client thats available on your computer and phone.</p>
         <p>This package is not made by Discord. Your computer downloads Discord from Discord when you install it.</p>
 
-# Not built on the system toolkit: Software shows "Works on Oculus", not "Made for Oculus" (scripts/mark-oci.py)
-works-on-oculus: true
+# Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
+works-on-orbylis: true
