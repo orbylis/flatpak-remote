@@ -184,7 +184,7 @@ apps:
   # through the shared umu and GE-Proton (docs/adr/0033).
   # Its Easy Anti-Cheat service (Fortnite) is an app service the overlay adds (docs/adr/0039-easy-anti-cheat.md).
   - {id: com.epicgames.launcher, repo: flathub/com.epicgames.launcher, manifest: com.epicgames.launcher.yml,
-     ref: master, default: false, host_service: true, service_overlay: true, reviewed_services: e541347d9579a10c1b05416f4d2c0fa700bc4ec55e3919b66ecf94c24a5ad91b, notes: "proprietary extra-data; x86_64 only; 32-bit userspace from the Orbylis i386 extension"}
+     ref: master, default: false, rpm_bundle: true, host_service: true, service_overlay: true, reviewed_services: e541347d9579a10c1b05416f4d2c0fa700bc4ec55e3919b66ecf94c24a5ad91b, notes: "proprietary extra-data; x86_64 only; 32-bit userspace from the Orbylis i386 extension"}
   - {id: us.zoom.Zoom, repo: flathub/us.zoom.Zoom, manifest: us.zoom.Zoom.json,
      ref: master, default: false, notes: "proprietary extra-data; x86_64 only"}
   # MongoDB Compass, taken from Flathub's package and rebuilt on the Orbylis runtime (docs/adr/0024). Rebuilt when Flathub's

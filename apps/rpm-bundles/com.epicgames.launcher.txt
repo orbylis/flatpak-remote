@@ -1,0 +1,3 @@
+# Fedora's libappindicator in place of the one Flathub's manifest builds. The launcher loads libappindicator3.so.1, and the
+# Platform has only libayatana-appindicator. Installed by com.epicgames.launcher.sh (scripts/resolve-rpm-bundle.py).
+libappindicator-gtk3

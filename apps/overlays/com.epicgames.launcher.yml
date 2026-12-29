@@ -148,8 +148,9 @@ modules:
                  -e 's|^zipapp=.*|zipapp=/app/share/umu/umu-run|' umu-proton-shim
           if grep -rn '@EGL_DEFAULT_PIN@\|/usr/libexec/epic\|/usr/share/epic\|^umu=/usr' .; then exit 1; fi
 
-  # libappindicator (the tray icon library) is kept as Flathub builds it: the Platform has libayatana-appindicator, not the
-  # libappindicator3.so.1 the launcher loads
+  # The tray icon library the launcher loads comes from Fedora instead (apps/rpm-bundles/com.epicgames.launcher.txt)
+  libappindicator:
+    remove: true
 
 add-modules:
   # Starts the launcher, and the files of the menu entry. What apply_extra unpacks on the user's machine is linked in.
