@@ -44,7 +44,7 @@ jobs:
         id: digest
         run: |
           set -a; . ./config.env; set +a
-          echo "digest=$(skopeo inspect --format '{{.Digest}}' docker://$PANTHEON_REPO_IMAGE)" >> "$GITHUB_OUTPUT"
+          echo "digest=$(skopeo inspect --format '{{.Digest}}' docker://$ORBYLIS_REPO_IMAGE)" >> "$GITHUB_OUTPUT"
       - name: Fedora base image digests
         id: fedora
         run: |
@@ -99,7 +99,7 @@ jobs:
         run: |
           set -a; . ./config.env; set +a
           mkdir -p out repo
-          podman create --name repo "$PANTHEON_REPO_IMAGE" /bin/true
+          podman create --name repo "$ORBYLIS_REPO_IMAGE" /bin/true
           podman cp repo:/repo ./repo
           podman run --rm --privileged -v "$PWD:/work:Z" -v "$PWD/repo/repo:/repo:ro,Z" \
             "registry.fedoraproject.org/fedora:$FEDORA_RELEASE" bash -c \
@@ -389,13 +389,13 @@ jobs:
       - name: Build
         run: |
           set -a; . ./config.env; set +a
-          podman create --name repo "$PANTHEON_REPO_IMAGE" /bin/true
-          mkdir -p pantheon-repo
-          podman cp repo:/repo ./pantheon-repo
+          podman create --name repo "$ORBYLIS_REPO_IMAGE" /bin/true
+          mkdir -p orbylis-repo
+          podman cp repo:/repo ./orbylis-repo
           versions=
           if [ -s sdk-runtime/runtime.oci.versions ]; then versions=/work/sdk-runtime/runtime.oci.versions
           elif [ -s state/runtime-versions.txt ]; then versions=/work/state/runtime-versions.txt; fi
-          podman run --rm --privileged -v "$PWD:/work:Z" -v "$PWD/pantheon-repo/repo:/repo:ro,Z" -w /work \
+          podman run --rm --privileged -v "$PWD:/work:Z" -v "$PWD/orbylis-repo/repo:/repo:ro,Z" -w /work \
             ${versions:+-e SDK_VERSIONS=$versions} -e RPM_BUNDLES=/work/rpm-bundles \
             "registry.fedoraproject.org/fedora:$FEDORA_RELEASE" scripts/build-service-lane.sh apps-plan.json upload/lane-0
       - uses: actions/upload-artifact@v4

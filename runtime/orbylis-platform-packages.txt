@@ -1,5 +1,5 @@
 # Packages added on top of Fedora's Platform runtime (base-platform-packages.txt).
-# They come from the Orbylis Pantheon repo (ghcr.io/orbylis/pantheon-repo).
+# They come from the Orbylis Pantheon repo (ghcr.io/orbylis/orbylis-repo).
 orbylis-granite
 orbylis-granite7
 orbylis-icons

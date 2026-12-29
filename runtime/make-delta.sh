@@ -12,7 +12,7 @@ base=${1:?usage: make-delta.sh <base-oci-dir> <packages-file> <out-delta-dir> <o
 packages=${2:?}
 out=${3:?}
 updates_out=${4:?}
-pantheon_repo=${PANTHEON_REPO:-/repo}
+pantheon_repo=${ORBYLIS_REPO:-/repo}
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
