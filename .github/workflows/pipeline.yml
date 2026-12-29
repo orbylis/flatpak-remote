@@ -266,6 +266,10 @@ jobs:
           if [ -s runtime-hashes/runtime-hash-sdk/runtime.oci.libs ]; then
             export SDK_LIBS=$PWD/runtime-hashes/runtime-hash-sdk/runtime.oci.libs
           fi
+          # And the SDK's Fedora packages: an app is rebuilt when what they replace in it changes
+          if [ -s runtime-hashes/runtime-hash-sdk/runtime.oci.versions ]; then
+            export SDK_VERSIONS=$PWD/runtime-hashes/runtime-hash-sdk/runtime.oci.versions
+          fi
           python3 scripts/check-upstream.py apps > apps-plan.json
           cat apps-plan.json
           # Lane numbers only: the apps themselves stay in the apps-plan artifact

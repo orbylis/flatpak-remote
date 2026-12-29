@@ -59,6 +59,23 @@ def copy_deps(source, target):
         target.write_text(json.dumps(names))
 
 
+def copy_record(source, target):
+    """What Fedora replaced in the build, if the lane reported it in the expected shape. It only decides when this app
+    is rebuilt; without it a change to the replacements doesn't concern the app."""
+    try:
+        if source.stat().st_size > 200_000:
+            return
+        record = json.loads(source.read_text())
+    except (OSError, ValueError):
+        return
+    if (isinstance(record, dict) and set(record) == {"modules", "replaced"} and isinstance(record["replaced"], dict)
+            and isinstance(record["modules"], list)
+            and all(isinstance(m, dict) and isinstance(m.get("name"), str) and isinstance(m.get("sources"), list)
+                    and all(isinstance(s, dict) and all(isinstance(v, str) for v in s.values()) for s in m["sources"])
+                    for m in record["modules"])):
+        target.write_text(json.dumps(record))
+
+
 def publish_oci(oci, app_id):
     subprocess.run([str(ROOT / "scripts" / "publish-oci.sh"), str(oci), app_id], check=True)
 
@@ -106,6 +123,7 @@ def publish(plan, artifacts, results, push=publish_oci, symbols=publish_debug, p
                 problems.append(f"{app_id}: {e}")
                 continue  # no marker: it stays pending and is built again
             copy_deps(lane / f"deps-{app_id}", results / f"deps-{app_id}")
+            copy_record(lane / f"fedora-{app_id}", results / f"fedora-{app_id}")
             (results / f"built-{app_id}").touch()
     return problems
 

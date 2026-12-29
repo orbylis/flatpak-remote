@@ -36,6 +36,7 @@ def build_app(app, work, out, env, deadline, runner=run, clock=time.monotonic):
     """True when built, False when deliberately skipped. Raises on failure or timeout."""
     src, bundle = work / "src", env.get("RPM_BUNDLES")
     env = dict(env)
+    env["FEDORA_RECORD"] = str(out / f"fedora-{app['id']}")  # which Fedora packages replaced modules (retarget-manifest.py)
     if app.get("upstream_sha"):
         env["UPSTREAM_COMMIT"] = app["upstream_sha"]  # for the recipe's prepare.sh
     else:

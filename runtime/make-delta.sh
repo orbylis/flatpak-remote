@@ -158,7 +158,7 @@ ln -sfn ../../app/lib/i386-linux-gnu "$work/root/usr/lib/i386-linux-gnu"
 # Versions of everything in the resulting runtime (Fedora's base plus our additions): apps use them to decide whether a
 # bundled library can be replaced by Fedora's
 if [ -n "${VERSIONS_OUT:-}" ]; then
-    rpm --root="$work/root" -qa --qf '%{NAME} %{VERSION}\n' | sort -u > "$VERSIONS_OUT"
+    rpm --root="$work/root" -qa --qf '%{NAME} %{VERSION} %{RELEASE}\n' | sort -u > "$VERSIONS_OUT"
 fi
 
 # A hash of each library in the resulting runtime: an app is rebuilt when one it links to changes

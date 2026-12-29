@@ -362,6 +362,38 @@ class UpstreamTest(unittest.TestCase):
         self.assertTrue(check.runtime_plan({"runtime": "same"}, "same", force=True)["runtime"])
 
 
+class FedoraRebuildTest(unittest.TestCase):
+    """An app is rebuilt when what Fedora's packages replace in it changes."""
+    MODULES = [{"name": "libevent", "sources": [{"url": "https://x/libevent-2.1.12.tar.gz"}]}]
+
+    def setUp(self):
+        self.cu = load("check_upstream_fedora", "check-upstream.py")
+        self.rt = load("retarget_fedora", "retarget-manifest.py")
+        self.mapping = {"libevent": [{"packages": ["libevent", "libevent-devel"]}]}
+
+    def replaced(self, release, version="2.1.13"):
+        return self.rt.fedora_state(self.MODULES, self.mapping, {p: (2, 1, 13) for p in ("libevent", "libevent-devel")},
+                                    {p: f"{version} {release}" for p in ("libevent", "libevent-devel")})
+
+    def planned(self, recorded, now):
+        state = {"runtime_content": "c1", "apps": {"a": "s:o1"},
+                 "fedora": {"a": {"modules": self.MODULES, "replaced": recorded}}}
+        out = self.cu.decide([{"id": "a"}], state, lambda app: ("t", "s"), "c1", overlay=lambda i: "o1",
+                             fedora=lambda app_id, modules: now)
+        return [a["id"] for a in out["apps"]]
+
+    def test_new_rule_or_release_rebuilds(self):
+        self.assertEqual(self.planned({}, self.replaced("1.fc45")), ["a"])
+        self.assertEqual(self.planned(self.replaced("1.fc45"), self.replaced("2.fc45")), ["a"])
+        self.assertEqual(self.planned(self.replaced("1.fc45"), self.replaced("1.fc45")), [])
+
+    def test_record_is_kept_for_a_built_app(self):
+        record = {"modules": self.MODULES, "replaced": self.replaced("1.fc45")}
+        plan = {"runtime_content": "c1", "apps": [{"id": "a", "key": "k"}]}
+        state = self.cu.record({}, plan, {"a"}, set(), replaced={"a": record})
+        self.assertEqual(state["fedora"]["a"], record)
+
+
 class FingerprintTest(unittest.TestCase):
     def test_fedora_base_digest_changes_fingerprint(self):
         import os

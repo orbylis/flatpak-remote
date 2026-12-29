@@ -85,12 +85,34 @@ def read_versions(path):
     versions = {}
     for line in pathlib.Path(path).read_text().splitlines():
         parts = line.split()
-        if len(parts) == 2:
+        if len(parts) in (2, 3):
             versions[parts[0]] = version_tuple(parts[1]) or ()
     return versions
 
 
-def fedora_replacements(modules, mapping, versions, app_id=None):
+def read_releases(path):
+    """{name: "<version> <release>"} as written, so that a Fedora patch release shows too."""
+    lines = (line.split() for line in pathlib.Path(path).read_text().splitlines())
+    return {parts[0]: " ".join(parts[1:]) for parts in lines if len(parts) in (2, 3)}
+
+
+def fedora_state(modules, mapping, versions, releases, app_id=None, keep=()):
+    """{module: the Fedora packages that replace it, with their releases}. The pipeline records it for a build and
+    computes it again when planning (check-upstream.py): a difference rebuilds the app."""
+    chosen = {}
+    fedora_replacements(modules, mapping, versions, app_id, chosen)
+    return {name: ", ".join(f"{p} {releases.get(p, '')}" for p in pkgs) for name, pkgs in chosen.items()
+            if name not in keep}
+
+
+def recorded_modules(modules):
+    """The names and pinned sources of a manifest's modules: all that fedora_state() reads."""
+    return [{"name": m["name"], "sources": [{k: s[k] for k in ("tag", "url", "path") if isinstance(s.get(k), str)}
+                                            for s in m.get("sources", []) if isinstance(s, dict)]}
+            for m in walk_modules(modules) if isinstance(m.get("name"), str)]
+
+
+def fedora_replacements(modules, mapping, versions, app_id=None, chosen=None):
     """Return {module name: note} for bundled modules the SDK's Fedora packages can replace."""
     found = {}
     for m in walk_modules(modules):
@@ -108,6 +130,8 @@ def fedora_replacements(modules, mapping, versions, app_id=None):
             if not pinned:
                 if option.get("any-version") and have:
                     found[m["name"]] = f"{pkgs[0]} {'.'.join(map(str, have))} (unversioned source, any-version)"
+                    if chosen is not None:
+                        chosen[m["name"]] = pkgs
                     break
                 continue
             # `major-bump-apps` lists apps allowed to take a newer major version (e.g. a CLI-only use)
@@ -116,6 +140,8 @@ def fedora_replacements(modules, mapping, versions, app_id=None):
             loose = bool(option.get("same-minor")) and have[:2] == pinned[:2]
             if have and (((have[0] == pinned[0] or bump) and have >= pinned) or loose):
                 found[m["name"]] = f"{pkgs[0]} {'.'.join(map(str, have))} >= pinned {'.'.join(map(str, pinned))}"
+                if chosen is not None:
+                    chosen[m["name"]] = pkgs
                 break
     return found
 
@@ -322,7 +348,8 @@ def retarget(manifest, version):
     return manifest
 
 
-def build(manifest, version, app_id=None, overlays_dir=OVERLAYS, versions=None, size_of=download_size):
+def build(manifest, version, app_id=None, overlays_dir=OVERLAYS, versions=None, size_of=download_size,
+          releases=None, record=None):
     """Return (retargeted manifest, skip reason or None)."""
     default = load_overlay(overlays_dir / "_default.yml")
     app = load_overlay(overlays_dir / f"{app_id}.yml") if app_id else {}
@@ -339,6 +366,10 @@ def build(manifest, version, app_id=None, overlays_dir=OVERLAYS, versions=None, 
         for name in app.get("keep-bundled", []):
             if replaced.pop(name, None):
                 print(f"keeping the bundled module {name} (overlay keep-bundled)", file=sys.stderr)
+        if record is not None:
+            record["modules"] = recorded_modules(out.get("modules", []))
+            record["replaced"] = fedora_state(out.get("modules", []), mapping, versions, releases or {}, app_id,
+                                              app.get("keep-bundled", []))
         for name, note in replaced.items():
             print(f"using Fedora's {note} instead of bundled module {name}", file=sys.stderr)
         out["modules"] = drop_modules(out.get("modules", []), set(replaced))
@@ -427,12 +458,16 @@ def main(argv):
     if app_id and (ROOT / "apps" / "contracts" / f"{app_id}.yml").exists():
         subprocess.run([sys.executable, str(ROOT / "scripts" / "check-contract.py"), app_id, src], check=True)
     versions = read_versions(os.environ["SDK_VERSIONS"]) if os.environ.get("SDK_VERSIONS") else None
-    out, reason = build(manifest, version, app_id, versions=versions)
+    releases = read_releases(os.environ["SDK_VERSIONS"]) if versions is not None else None
+    record = {}
+    out, reason = build(manifest, version, app_id, versions=versions, releases=releases, record=record)
     if reason:
         print(f"skip: {reason}", file=sys.stderr)
         return SKIP
     if os.environ.get("RPM_BUNDLE_DIR"):
         out["modules"] = [rpm_bundle_module(app_id, os.environ["RPM_BUNDLE_DIR"]), *out.get("modules", [])]
+    if record and os.environ.get("FEDORA_RECORD"):
+        pathlib.Path(os.environ["FEDORA_RECORD"]).write_text(json.dumps(record))
     with open(dst, "w") as f:
         json.dump(out, f, indent=2)
     return 0

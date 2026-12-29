@@ -13,6 +13,7 @@ runtime/*, the Pantheon repo image digest (PANTHEON_DIGEST), or the digests of F
 images (FEDORA_BASE_DIGESTS).
 """
 import hashlib
+import importlib.util
 import json
 import os
 import pathlib
@@ -240,7 +241,7 @@ def extension_fingerprint(name, lock_hash):
     return h.hexdigest()[:16]
 
 
-def decide(apps, state, resolver, content, force=False, overlay=overlay_hash, bundles=None, libs=None):
+def decide(apps, state, resolver, content, force=False, overlay=overlay_hash, bundles=None, libs=None, fedora=None):
     """An app is rebuilt when its upstream commit or our overlays/patches changed, or a platform library it was built
     with changed: state["deps"][id] = {name: hash} against `libs`, the platform's {name: hash}. Without that record
     (or without `libs`), any change of the runtime *content* (a hash of Fedora's base layers plus our layer) does.
@@ -282,7 +283,10 @@ def decide(apps, state, resolver, content, force=False, overlay=overlay_hash, bu
             platform_changed = runtime_changed
         else:
             platform_changed = any(libs.get(name, "") != digest for name, digest in used.items())
-        stale = not known_failure and (platform_changed or not built)
+        # What Fedora would replace today against what it replaced in the build: a new rule, or a new Fedora package
+        replaced = state.get("fedora", {}).get(app["id"])
+        fedora_changed = bool(replaced and fedora) and fedora(app["id"], replaced["modules"]) != replaced["replaced"]
+        stale = not known_failure and (platform_changed or fedora_changed or not built)
         if force or stale or app["id"] in state.get("pending", []):
             todo.append({**app, "tag": tag, "sha": sha, "key": key, **extra})
     return {"runtime_content": content, "apps": todo}
@@ -294,13 +298,17 @@ def split_lanes(apps, count=MAX_LANES):
     return [apps[i::n] for i in range(n)]
 
 
-def record(state, plan, built, failed, used=None, libs=None):
+def record(state, plan, built, failed, used=None, libs=None, replaced=None):
     """Fold a run's results into the state. `built` and `failed` are app IDs; their keys come from the plan, never
     from what a build job uploaded. `used` is {app id: library names}, hashed here from the platform's `libs`."""
     keys = {a["id"]: a["key"] for a in plan["apps"]}
     for app_id in built & keys.keys():
         state.setdefault("apps", {})[app_id] = keys[app_id]
         state.get("failed", {}).pop(app_id, None)
+        if (replaced or {}).get(app_id):
+            state.setdefault("fedora", {})[app_id] = replaced[app_id]
+        else:
+            state.get("fedora", {}).pop(app_id, None)
         names = (used or {}).get(app_id)
         if names is None or not libs:
             state.get("deps", {}).pop(app_id, None)
@@ -331,6 +339,26 @@ def platform_libs():
 def runtime_plan(state, fingerprint, force=False):
     """Stage 1: does the runtime need building? (its inputs changed: our files, the Pantheon repo, Fedora's base images)"""
     return {"runtime": force or state.get("runtime") != fingerprint, "fingerprint": fingerprint}
+
+
+def fedora_now():
+    """(app id, recorded modules) -> what Fedora's packages in the SDK would replace now; None when the SDK's package
+    versions are unknown (SDK_VERSIONS from this run's runtime, else the last recorded ones)."""
+    path = pathlib.Path(os.environ.get("SDK_VERSIONS") or ROOT / "state" / "runtime-versions.txt")
+    if not path.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location("retarget_manifest", ROOT / "scripts" / "retarget-manifest.py")
+    retarget = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(retarget)
+    versions, releases = retarget.read_versions(path), retarget.read_releases(path)
+    mapping = yaml.safe_load((ROOT / "apps" / "fedora-modules.yml").read_text())
+
+    def current(app_id, modules):
+        overlay = ROOT / "apps" / "overlays" / f"{app_id}.yml"
+        keep = ((yaml.safe_load(overlay.read_text()) if overlay.is_file() else None) or {}).get("keep-bundled", [])
+        return retarget.fedora_state(modules, mapping, versions, releases, app_id, keep)
+
+    return current
 
 
 def with_source_ref(app):
@@ -396,7 +424,8 @@ def main(argv):
         planned = int(time.time())
         content = os.environ.get("RUNTIME_CONTENT") or state.get("runtime_content", "")
         bundles = json.loads(os.environ.get("RPM_BUNDLE_HASHES") or "{}")
-        out = decide(load_apps(), state, resolve, content, force, bundles=bundles, libs=platform_libs())
+        out = decide(load_apps(), state, resolve, content, force, bundles=bundles, libs=platform_libs(),
+                     fedora=fedora_now())
         # Apps with host services are built on their own, in the job that signs them
         out["planned_at"] = planned
         out["service_apps"] = [a for a in out["apps"] if a.get("host_service")]
@@ -413,7 +442,8 @@ def main(argv):
         plan, results = json.loads(pathlib.Path(argv[2]).read_text()), pathlib.Path(argv[3])
         ids = {kind: {p.name[len(kind) + 1:] for p in results.glob(f"{kind}-*")} for kind in ("built", "failed")}
         used = {p.name[len("deps-"):]: json.loads(p.read_text()) for p in results.glob("deps-*")}
-        state = record(state, plan, ids["built"], ids["failed"], used, platform_libs())
+        replaced = {p.name[len("fedora-"):]: json.loads(p.read_text()) for p in results.glob("fedora-*")}
+        state = record(state, plan, ids["built"], ids["failed"], used, platform_libs(), replaced)
         state_file.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
         return 0
     else:
