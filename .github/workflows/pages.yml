@@ -36,7 +36,8 @@ jobs:
       - name: Generate the OCI index and remote file
         run: |
           skopeo login ghcr.io -u "${{ github.actor }}" -p "${{ secrets.GITHUB_TOKEN }}"
-          python3 scripts/gen-index.py site
+          . ./config.env
+          python3 scripts/gen-index.py "site/$OS_VERSION"
           touch site/.nojekyll
       # A per-attempt artifact name: deploy-pages refuses a re-run when the first attempt's artifact still exists
       - uses: actions/upload-pages-artifact@v3

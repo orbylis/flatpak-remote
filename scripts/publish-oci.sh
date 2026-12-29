@@ -17,7 +17,7 @@ digest=$(mktemp)
 trap 'rm -f "$digest"' EXIT
 # Without the key in skopeo's environment: it has no use for it
 env -u ORBYLIS_SIGNING_KEY skopeo copy --digestfile "$digest" --dest-creds "${GHCR_USER:-orbylis}:$GHCR_TOKEN" \
-    "oci:$1" "docker://$REGISTRY_HOST/$REGISTRY_NS/$name:latest"
+    "oci:$1" "docker://$REGISTRY_HOST/$REGISTRY_NS/$name:$OS_VERSION"
 if [ -n "${ORBYLIS_SIGNING_KEY:-}" ]; then
     python3 "$here/sign-image.py" "$name" "$(cat "$digest")"
 fi

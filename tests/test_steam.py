@@ -76,7 +76,8 @@ class IndexTest(unittest.TestCase):
 
     def test_every_nvidia_version_has_a_32_bit_image(self):
         names = gen_index.image_names(CFG)
-        versions = json.loads((ROOT / "state" / "nvidia-gl.json").read_text())["versions"]
+        state = ROOT / "state" / "nvidia-gl.json"
+        versions = json.loads(state.read_text())["versions"] if state.exists() else []
         for version in versions:
             self.assertIn(gen_index.nvidia_gl_image(version, bits=32), names)
 

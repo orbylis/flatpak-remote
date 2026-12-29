@@ -22,6 +22,7 @@ flatpak build-finish --help | grep -q -- --hidraw || { echo "::error::this flatp
 DBUS_SESSION_BUS_ADDRESS=$(dbus-daemon --session --fork --print-address)
 export DBUS_SESSION_BUS_ADDRESS
 
-flatpak remote-add --if-not-exists orbylis https://flatpak.orbylis.org/orbylis.flatpakrepo
+. "$(dirname "$0")/../config.env"
+flatpak remote-add --if-not-exists orbylis "$PAGES_URL/orbylis.flatpakrepo"
 git config --global --add safe.directory '*'
 python3 scripts/build-lane.py "$plan" services "$out"

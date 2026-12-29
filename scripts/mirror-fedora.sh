@@ -15,7 +15,7 @@ while read -r name; do
     image="fedora-f$FEDORA_RELEASE-$name"
     # Some are gigabytes: leave one alone when the registry already holds this build, signed (a retargeted one has its
     # own digest and is copied every time; those are small)
-    have=$(skopeo inspect --format '{{.Digest}}' "docker://$REGISTRY_HOST/$REGISTRY_NS/$image:latest" 2>/dev/null || true)
+    have=$(skopeo inspect --format '{{.Digest}}' "docker://$REGISTRY_HOST/$REGISTRY_NS/$image:$OS_VERSION" 2>/dev/null || true)
     want=$(skopeo inspect --raw "$src" | python3 -I -c 'import hashlib, json, sys
 raw = sys.stdin.buffer.read()
 picks = [m["digest"] for m in json.loads(raw).get("manifests", []) if m["platform"]["architecture"] == "amd64"]

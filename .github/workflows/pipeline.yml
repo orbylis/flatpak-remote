@@ -116,7 +116,7 @@ jobs:
           echo "RUNTIME_NAME=$name" >> "$GITHUB_ENV"
           # What machines have now, before it is replaced: the deltas job makes deltas from it
           set -a; . ./config.env; set +a
-          if skopeo inspect --raw "docker://$REGISTRY_HOST/$REGISTRY_NS/${name,,}:latest" > out/previous.json; then
+          if skopeo inspect --raw "docker://$REGISTRY_HOST/$REGISTRY_NS/${name,,}:$OS_VERSION" > out/previous.json; then
             echo "PREVIOUS=sha256:$(sha256sum out/previous.json | cut -d' ' -f1)" >> "$GITHUB_ENV"
           fi
           scripts/publish-oci.sh out/runtime.oci "$name"
@@ -316,7 +316,7 @@ jobs:
         with: {name: rpm-bundles, path: rpm-bundles}
         continue-on-error: true
       - name: Add the Orbylis remote
-        run: flatpak remote-add --if-not-exists orbylis https://flatpak.orbylis.org/orbylis.flatpakrepo
+        run: . ./config.env && flatpak remote-add --if-not-exists orbylis "$PAGES_URL/orbylis.flatpakrepo"
       - name: Build lane ${{ matrix.lane }}
         run: |
           # Versions of what the SDK contains: from this run's runtime build, else the last recorded ones
@@ -348,7 +348,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "lane-*", merge-multiple: true, path: apps-out}
       - uses: actions/checkout@v4
-        with: {repository: orbylis/orbylis-debuginfod, ref: 27.0-1, path: debuginfod, persist-credentials: false}
+        with: {repository: orbylis/orbylis-debuginfod, ref: 27.0-10, path: debuginfod, persist-credentials: false}
       - name: Push the OCI images to ghcr.io
         env:
           GHCR_USER: ${{ github.actor }}
@@ -454,7 +454,7 @@ jobs:
           ORBYLIS_SERVICE_KEY: ${{ secrets.ORBYLIS_SERVICE_KEY }}
         run: ORBYLIS_APP_ACCESS=$PWD/app-services/build/src/cli/orbylis-app-access python3 scripts/sign-service.py sign apps-plan.json upload/lane-0
       - uses: actions/checkout@v4
-        with: {repository: orbylis/orbylis-debuginfod, ref: 27.0-1, path: debuginfod, persist-credentials: false}
+        with: {repository: orbylis/orbylis-debuginfod, ref: 27.0-10, path: debuginfod, persist-credentials: false}
       - name: Push the OCI images to ghcr.io
         if: always()
         env:

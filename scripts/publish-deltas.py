@@ -224,7 +224,7 @@ def main(argv):
     url = os.environ.get("REGISTRY_URL") or f"https://{cfg['REGISTRY_HOST']}"
     repository = f"{cfg['REGISTRY_NS']}/{name.lower()}"
     registry = Registry(url, repository, os.environ.get("GHCR_USER"), os.environ.get("GHCR_TOKEN"))
-    latest = registry.get_manifest("latest", MT_MANIFEST)
+    latest = registry.get_manifest(cfg["OS_VERSION"], MT_MANIFEST)
     if latest is None:
         raise SystemExit(f"{name} has no published image")
     target = "sha256:" + hashlib.sha256(latest).hexdigest()

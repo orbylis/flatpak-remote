@@ -250,8 +250,7 @@ class PublishLanesTest(unittest.TestCase):
 
 class ExcludedTest(unittest.TestCase):
     def test_an_excluded_app_leaves_the_index_even_though_it_was_built(self):
-        state = json.loads((ROOT / "state" / "versions.json").read_text())["apps"]
-        victim = next(i for i in state if i.startswith("com.github."))
+        victim = "org.orbylis.calculator"
         real = gen_index.yaml.safe_load
 
         def fake(text):

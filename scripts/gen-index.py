@@ -190,7 +190,7 @@ def build_index(cfg, names, inspect=skopeo_inspect):
     results = []
     for name in names:
         repo = f"{cfg['REGISTRY_NS']}/{name}"
-        ref = f"{cfg['REGISTRY_HOST']}/{repo}:latest"
+        ref = f"{cfg['REGISTRY_HOST']}/{repo}:{cfg['OS_VERSION']}"
         try:
             info = inspect(ref)
             manifest = inspect(ref, raw=True)
