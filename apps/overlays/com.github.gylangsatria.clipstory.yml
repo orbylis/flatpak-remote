@@ -1,0 +1,3 @@
+# Its libayatana-appindicator is newer than Fedora's and stays bundled, so the indicator library under it does too: the
+# bundled ayatana-ido would otherwise shadow the one Fedora's indicator was built against
+keep-bundled: [libayatana-indicator]
