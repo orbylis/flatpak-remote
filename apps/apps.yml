@@ -25,10 +25,10 @@
 # not redistribute use extra-data. Open-source apps that elementary sells are shipped free (scripts/package-app.sh).
 # Apps that Orbylis ships as RPMs (Files, Terminal, ...) are not listed.
 apps:
-  - {id: org.orbylis.calculator, repo: orbylis/orbylis-calculator, manifest: org.orbylis.calculator.yml, ref: main, default: true}
-  - {id: org.orbylis.calendar,   repo: orbylis/orbylis-calendar,   manifest: org.orbylis.calendar.yml,   ref: main, default: true, file_exec: true}
-  - {id: org.orbylis.camera,     repo: orbylis/orbylis-camera,     manifest: org.orbylis.camera.yml,     ref: main, default: true}
-  - {id: org.orbylis.capnet-assist, repo: orbylis/orbylis-capnet-assist, manifest: org.orbylis.capnet-assist.yml, ref: master, default: true}
+  - {id: org.orbylis.calculator, repo: orbylis/orbylis-calculator, manifest: org.orbylis.calculator.yml, ref: 9d8fdbc2ed3b04a99cd31cf2ea8d6756268d5ebc, default: true}
+  - {id: org.orbylis.calendar,   repo: orbylis/orbylis-calendar,   manifest: org.orbylis.calendar.yml,   ref: 913b3c4530b3895bdd18da3a721437a5251eee7c, default: true, file_exec: true}
+  - {id: org.orbylis.camera,     repo: orbylis/orbylis-camera,     manifest: org.orbylis.camera.yml,     ref: 021721a0504c1e72fa3c01019116b2958be0b411, default: true}
+  - {id: org.orbylis.capnet-assist, repo: orbylis/orbylis-capnet-assist, manifest: org.orbylis.capnet-assist.yml, ref: c49d2beb5b4df1a1194c80b99de46019c7edbdb9, default: true}
   # Originated as elementary Code (GTK 4 port of the 8.4.0 base), with developer integration; maintained by Orbylis, never built from upstream.
   # Tracks main: every merge to orbylis-code main dispatches `app-updated` (its ci.yml) and rebuilds this app.
   - {id: org.orbylis.code,       repo: orbylis/orbylis-code, manifest: org.orbylis.code.yml, ref: main, default: true,
@@ -37,11 +37,11 @@ apps:
   # io.elementary.mail (apps/superseded.yml). Tracks main: a green merge dispatches `app-updated` and rebuilds it.
   - {id: org.orbylis.mail, repo: orbylis/orbylis-mail, manifest: org.orbylis.mail.yml, ref: main, default: true, native: true,
      notes: "Orbylis Mail: from elementary Mail, on Granite 9 with Ask for the local model"}
-  - {id: org.orbylis.maps,      repo: orbylis/orbylis-maps,       manifest: org.orbylis.maps.yml,       ref: main, default: true}
-  - {id: org.orbylis.music,      repo: orbylis/orbylis-music,      manifest: org.orbylis.music.yml,      ref: main, default: true, file_exec: true}
-  - {id: org.orbylis.screenshot, repo: orbylis/orbylis-screenshot, manifest: org.orbylis.screenshot.yml, ref: main, default: true}
-  - {id: org.orbylis.tasks,      repo: orbylis/orbylis-tasks,      manifest: org.orbylis.tasks.json,     ref: main, default: true}
-  - {id: org.orbylis.videos,     repo: orbylis/orbylis-videos,     manifest: org.orbylis.videos.yml,     ref: main, default: true, file_exec: true}
+  - {id: org.orbylis.maps,      repo: orbylis/orbylis-maps,       manifest: org.orbylis.maps.yml,       ref: b9b78f61d28a658e2b719caac1c5d584b0487df0, default: true}
+  - {id: org.orbylis.music,      repo: orbylis/orbylis-music,      manifest: org.orbylis.music.yml,      ref: 6c411da11b4a3dc5b9d626ef1f2a1fdce6ea12fc, default: true, file_exec: true}
+  - {id: org.orbylis.screenshot, repo: orbylis/orbylis-screenshot, manifest: org.orbylis.screenshot.yml, ref: 5e3a8f6f4a02ffb0eb4366b05b27eabeaf2881de, default: true}
+  - {id: org.orbylis.tasks,      repo: orbylis/orbylis-tasks,      manifest: org.orbylis.tasks.json,     ref: 0cb13512f4697aefd04b8c03096f14bec5e7b9fb, default: true}
+  - {id: org.orbylis.videos,     repo: orbylis/orbylis-videos,     manifest: org.orbylis.videos.yml,     ref: 0233c3dff89b9b27b7c737ebb2b1f35323ef20e9, default: true, file_exec: true}
   # Archives, the archive tool: our own, over Fedora's 7zip, unar, brotli and lzop (apps/rpm-bundles/org.orbylis.archives.*)
   - {id: org.orbylis.archives,   repo: orbylis/orbylis-archives, manifest: org.orbylis.archives.yml, ref: main, default: true,
      native: true, rpm_bundle: true}
