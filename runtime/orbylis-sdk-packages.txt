@@ -20,8 +20,8 @@ orbylis-marble9-devel
 orbylis-qt-quick
 orbylis-qt-theme
 # Panel indicators of apps are built against it
-orbylis-wingpanel
-orbylis-wingpanel-devel
+orbylis-panel
+orbylis-panel-devel
 libghostty-gtk
 libghostty-vt
 libghostty-vt-devel

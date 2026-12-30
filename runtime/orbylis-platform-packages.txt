@@ -14,7 +14,7 @@ orbylis-marble9
 orbylis-qt-quick
 orbylis-qt-theme
 # Draws an app's panel indicator from inside its sandbox: `org.orbylis.panel --indicator=`
-orbylis-wingpanel
+orbylis-panel
 # GTK 4 terminal widget on libghostty-vt (Orbylis Terminal, Orbylis Code)
 libghostty-gtk
 libghostty-vt
