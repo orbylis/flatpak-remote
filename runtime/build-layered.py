@@ -91,6 +91,9 @@ def retarget_metadata(text, name, version, arch="x86_64"):
         elif section == "[Runtime]" and line.startswith("sdk="):
             line = f"sdk=org.orbylis.Sdk/{arch}/{version}"
         out.append(line)
+        if line == "[Environment]":
+            # Qt apps take the desktop's theme (orbylis-qt-theme, in the runtime); one with its own Qt ignores it
+            out.append("QT_QPA_PLATFORMTHEME=orbylis")
         if fedora and line in unversioned:
             out.append(f"versions={fedora}")
     return "\n".join(out) + "\n"
@@ -113,15 +116,15 @@ def sdk_extension_points(text, names):
                    f"version={fedora}\nadd-ld-path=lib\nno-autodownload=true\n" for name in names)
 
 
-# The SDK extensions Orbylis builds itself (qt6/, cef/): name, the file holding its branch, the key in it
-OWN_SDK_EXTENSIONS = (("qt6", "qt-branch.env", "QT_BRANCH"), ("cef", "cef-branch.env", "CEF_BRANCH"))
+# The SDK extensions Orbylis builds itself (cef/): name, the file holding its branch, the key in it
+OWN_SDK_EXTENSIONS = (("cef", "cef-branch.env", "CEF_BRANCH"),)
 # Where they are mounted. /usr is read-only in a build, so the SDK has to hold these folders: Fedora's extensions sit on a
 # point with `subdirectories`, which flatpak gives a tmpfs, but these do not.
 OWN_SDK_EXTENSION_DIRS = tuple(f"files/lib/sdk/{name}" for name, _, _ in OWN_SDK_EXTENSIONS)
 
 
 def own_sdk_extension_points(version):
-    """Extension points for the SDK extensions Orbylis builds itself (qt6/, cef/), at their branch, so a manifest can
+    """Extension points for the SDK extensions Orbylis builds itself (cef/), at their branch, so a manifest can
     list them under sdk-extensions."""
     out = ""
     for name, env, key in OWN_SDK_EXTENSIONS:

@@ -16,6 +16,9 @@ orbylis-marble7
 orbylis-marble7-devel
 orbylis-marble9
 orbylis-marble9-devel
+# Qt 6 apps: the desktop's theme, for widgets and Qt Quick, on the runtime's Qt (orbylis/orbylis-qt-theme)
+orbylis-qt-quick
+orbylis-qt-theme
 # Panel indicators of apps are built against it
 orbylis-wingpanel
 orbylis-wingpanel-devel

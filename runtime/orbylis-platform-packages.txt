@@ -10,6 +10,9 @@ orbylis-marble-core
 orbylis-marble6
 orbylis-marble7
 orbylis-marble9
+# Qt 6 apps: the desktop's theme, for widgets and Qt Quick, on the runtime's Qt (orbylis/orbylis-qt-theme)
+orbylis-qt-quick
+orbylis-qt-theme
 # Draws an app's panel indicator from inside its sandbox: `org.orbylis.panel --indicator=`
 orbylis-wingpanel
 # GTK 4 terminal widget on libghostty-vt (Orbylis Terminal, Orbylis Code)

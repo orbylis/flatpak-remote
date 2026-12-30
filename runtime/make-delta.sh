@@ -188,6 +188,9 @@ if [ -n "${LIBS_OUT:-}" ]; then
     python3 "$here/list-libs.py" "$work/root/usr" "$LIBS_OUT"
 fi
 
+# The Orbylis theme for Qt loads in this runtime: it is built against one Qt's private parts
+"$here/check-qt.sh" "$work/root"
+
 mkdir -p "$out/files" "$updates_out/files"
 python3 "$here/tree-delta.py" "$work/base/files" "$work/updated" "$updates_out/files"
 python3 "$here/tree-delta.py" "$work/updated" "$work/root/usr" "$out/files"

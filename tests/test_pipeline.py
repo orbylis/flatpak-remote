@@ -487,7 +487,7 @@ class LayeredImageTest(unittest.TestCase):
                 manifest = json.loads(build_layered.blob_path(tmp / name, digest).read_text())
                 with tarfile.open(build_layered.blob_path(tmp / name, manifest["layers"][-1]["digest"])) as tar:
                     dirs = {m.name for m in tar.getmembers() if m.isdir()}
-                for point in ("files/lib/sdk/qt6", "files/lib/sdk/cef"):
+                for point in ("files/lib/sdk/cef",):
                     self.assertEqual(point in dirs, expected, (name, point))
 
     def test_base_layer_is_kept_and_orbylis_layer_added(self):

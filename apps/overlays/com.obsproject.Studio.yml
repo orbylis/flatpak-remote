@@ -1,5 +1,5 @@
 # OBS Studio from upstream's own Flatpak manifest (build-aux/), rebuilt on the Orbylis runtime (docs/adr/0024). Upstream
-# unpacks prebuilt dependency and CEF archives; here Qt and CEF come from our extensions, FFmpeg from the Platform (which
+# unpacks prebuilt dependency and CEF archives; here Qt comes from the runtime, CEF from our extension, FFmpeg from the Platform (which
 # Extra Codecs extends) and the other libraries from Fedora (apps/rpm-bundles/com.obsproject.Studio.*), following Fedora's
 # obs-studio spec. No x264: nothing patent-encumbered is stored on Orbylis's servers. Permissions are upstream's.
 strict: true
@@ -10,29 +10,18 @@ remove-keys:
 
 set:
   sdk-extensions:
-    - org.orbylis.Sdk.Extension.qt6
     - org.orbylis.Sdk.Extension.cef
   add-extensions:
-    org.orbylis.Platform.Qt6:
-      directory: extensions/qt6
-      version: 27.0-6.12
-      add-ld-path: lib64
-      autodownload: true
-      autodelete: false
     org.orbylis.Platform.Cef:
       directory: extensions/cef
       version: 27.0-146
       add-ld-path: lib64
       autodownload: true
       autodelete: false
-  finish-args:
-    # The Orbylis theme for Qt apps (Watson and Stained Glass), from the Qt extension; OBS takes it with its "System" theme
-    - --env=QT_QPA_PLATFORMTHEME=orbylis
-    - --env=QT_PLUGIN_PATH=/app/extensions/qt6/lib64/qt6/plugins
   build-options:
     env:
-      LD_LIBRARY_PATH: /usr/lib/sdk/qt6/lib64:/usr/lib/sdk/cef/lib64/cef:/app/lib
-      CMAKE_PREFIX_PATH: /usr/lib/sdk/qt6:/app
+      LD_LIBRARY_PATH: /usr/lib/sdk/cef/lib64/cef:/app/lib
+      CMAKE_PREFIX_PATH: /app
       SWIG_LIB: /app/share/swig/lib
   cleanup:
     # What only the build needs from the Fedora packages
@@ -47,7 +36,7 @@ set:
     - /bin/swig*
     - /bin/luajit*
   cleanup-commands:
-    - mkdir -p /app/extensions/qt6 /app/extensions/cef
+    - mkdir -p /app/extensions/cef
 
 modules:
   obs-deps-buildstream-base: {remove: true}

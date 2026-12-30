@@ -1,7 +1,7 @@
 # Fedora packages in place of the libraries VLC's manifest builds from source, and Fedora's other VLC build needs. Installed by
 # org.videolan.VLC.sh; the Platform has the rest (scripts/resolve-rpm-bundle.py). Fedora ships no x264, x265 or libdvdcss, so
 # neither does the app: FFmpeg is the Platform's, which Extra Codecs extends.
-# Qt comes from org.orbylis.Platform.Qt6.
+# Qt comes from the Platform.
 SDL_image-devel
 # Named by the .pc files of the packages here, and not in the SDK
 sdl12-compat-devel

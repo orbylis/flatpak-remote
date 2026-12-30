@@ -12,7 +12,6 @@ Users add it with `orbylis.flatpakrepo` (generated into the Pages site; the imag
 | `apps/patches/<id>/` | Optional downstream patches applied before an app is built |
 | `scripts/` | Upstream check, manifest retargeting, app build, publish, mirror, index generation |
 | `nvidia-gl/` | Builds `org.fedoraproject.Platform.GL.nvidia-<driver>`: the NVIDIA GL/EGL/Vulkan libraries Flatpak apps need, matching the host driver exactly |
-| `qt6/` | Fedora's Qt 6 as `org.orbylis.Platform.Qt6` and `org.orbylis.Sdk.Extension.qt6`, at the branch `<release>-<Qt minor>` (`qt6/README.md`) |
 | `cef/` | Fedora's Chromium Embedded Framework as `org.orbylis.Platform.Cef` and `org.orbylis.Sdk.Extension.cef` (`cef/README.md`) |
 | `extra-codecs/` | Builds the opt-in **Extra Codecs** stub app (listed in Orbylis Software) and its extra-data extension that downloads the patent-encumbered RPM Fusion codecs on the user's machine |
 | `android-images/` | Builds the Android image extensions of `org.orbylis.Android`: extra data, fetched by the user's machine from Waydroid's servers (`android-images.yml`) |
@@ -132,8 +131,14 @@ preinstalled. TigerVNC itself is built from source (GPL-2.0). The FLTK and PAM t
 Fedora's packages instead (`apps/rpm-bundles/org.tigervnc.vncviewer.*`), so a Fedora update to them rebuilds the app.
 FLTK must stay in the 1.3 series TigerVNC supports (`fltk1.3`); the build fails if it does not.
 
+## Qt 6
+The Platform and SDK hold Fedora's Qt 6 and the desktop's theme for it (`orbylis-qt-quick` and `orbylis-qt-theme` from
+[orbylis-qt-theme](https://github.com/orbylis/orbylis-qt-theme)), and set `QT_QPA_PLATFORMTHEME=orbylis`, so a Qt app
+needs nothing of its own. The theme is built against one Qt's private parts: `runtime/check-qt.sh` loads it in every
+runtime built, and a new Qt is not published until the package has been rebuilt for it.
+
 ## VLC and OBS
-Both are built from source on the Qt 6 extension (`qt6/`), which carries the Orbylis theme, with the other libraries from
+Both are built from source on the runtime's Qt 6 and the Orbylis theme, with the other libraries from
 Fedora's packages (`apps/rpm-bundles/`, the two unpackers kept alike). Neither is preinstalled. Nothing patent-encumbered
 is built or bundled: FFmpeg is the Platform's, so Extra Codecs adds H.264 and H.265 for those who install it.
 

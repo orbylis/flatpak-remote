@@ -56,13 +56,12 @@ class ObsTest(unittest.TestCase):
         major = (ROOT / "runtime" / "cef-branch.env").read_text().split("CEF_BRANCH=")[1].split()[0]
         self.assertIn(f"-DCEF_API_VERSION={major}00", self.build()["modules"][0]["config-opts"])
 
-    def test_qt_and_cef_come_from_the_extensions(self):
+    def test_qt_comes_from_the_runtime_and_cef_from_its_extension(self):
         manifest = self.build()
-        self.assertEqual(manifest["sdk-extensions"],
-                         ["org.orbylis.Sdk.Extension.qt6", "org.orbylis.Sdk.Extension.cef"])
+        self.assertEqual(manifest["sdk-extensions"], ["org.orbylis.Sdk.Extension.cef"])
         self.assertEqual(set(manifest["add-extensions"]), {
-            "org.freedesktop.LinuxAudio.Plugins", "org.orbylis.Platform.Qt6", "org.orbylis.Platform.Cef"})
-        self.assertIn("--env=QT_QPA_PLATFORMTHEME=orbylis", manifest["finish-args"])
+            "org.freedesktop.LinuxAudio.Plugins", "org.orbylis.Platform.Cef"})
+        self.assertFalse([a for a in manifest["finish-args"] if "QT_" in a])
 
     def test_openh264_stands_in_for_x264(self):
         overlay = yaml.safe_load((ROOT / "apps" / "overlays" / f"{APP}.yml").read_text())

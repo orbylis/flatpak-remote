@@ -2,7 +2,7 @@
 # Checks on the built OBS, run by package-app.sh with the checked-out app (files/, metadata).
 #  - OBS, its launcher, the browser source and game capture are there
 #  - nothing patent-encumbered is: no x264, x265 or FFmpeg of its own (Extra Codecs adds what the user installs)
-#  - no CEF or Qt of its own: both come from the extensions
+#  - no CEF or Qt of its own: CEF comes from its extension, Qt from the runtime
 set -euo pipefail
 app=${1:?usage: com.obsproject.Studio.sh <checked-out app>}
 # OBS's own plugins are in obs-modules/core since OBS 33; obs-vkcapture still installs to obs-plugins

@@ -135,3 +135,12 @@ gd
 # The panel program draws an app's indicator on a layer surface
 gtk4-layer-shell
 gtk4-layer-shell-devel
+# Qt 6 to build apps with: the runtime has the libraries, these add headers, CMake files and tools
+qt6-qtmultimedia
+qt6-qtbase-devel
+qt6-qtbase-private-devel
+qt6-qtdeclarative-devel
+qt6-qtmultimedia-devel
+qt6-qtsvg-devel
+qt6-qtwayland-devel
+qt6-linguist

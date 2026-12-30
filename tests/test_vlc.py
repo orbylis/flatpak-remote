@@ -44,9 +44,7 @@ class VlcTest(unittest.TestCase):
 
     def test_only_vlc_is_built_from_source(self):
         modules = self.build()["modules"]
-        # The first only writes where Qt is for VLC's configure; nothing is compiled
-        self.assertEqual([m["name"] for m in modules], ["qt6-pkgconfig", "vlc"])
-        self.assertEqual(modules[0]["buildsystem"], "simple")
+        self.assertEqual([m["name"] for m in modules], ["vlc"])
 
     def test_no_patent_encumbered_codecs_are_built(self):
         opts = self.build()["modules"][-1]["config-opts"]
@@ -55,11 +53,12 @@ class VlcTest(unittest.TestCase):
         removed = {n for n, e in overlay()["modules"].items() if e.get("remove")}
         self.assertLessEqual({"x264", "x265", "ffmpeg", "libdvdcss"}, removed)
 
-    def test_qt_comes_from_the_extension_with_the_orbylis_theme(self):
+    def test_qt_comes_from_the_runtime(self):
         manifest = self.build()
-        self.assertEqual(manifest["sdk-extensions"], ["org.orbylis.Sdk.Extension.qt6"])
-        self.assertEqual(list(manifest["add-extensions"]), ["org.orbylis.Platform.Qt6"])
-        self.assertIn("--env=QT_QPA_PLATFORMTHEME=orbylis", manifest["finish-args"])
+        self.assertFalse(manifest.get("sdk-extensions"))
+        self.assertFalse(manifest.get("add-extensions"))
+        # The runtime names the theme; an app has nothing to say about it
+        self.assertFalse([a for a in manifest["finish-args"] if "QT_" in a])
         self.assertIn("--filesystem=host", manifest["finish-args"])
 
     def test_the_libraries_and_patches_are_there(self):
