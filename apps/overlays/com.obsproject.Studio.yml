@@ -75,6 +75,7 @@ modules:
         - -DENABLE_LIBFDK=ON
         - -DENABLE_QSV11=ON
         - -DENABLE_DECKLINK=OFF
+        - -DENABLE_VST3=OFF
       # Upstream's sign-in keys for Twitch, YouTube and Restream are its own
       secret-opts: []
     patches:
