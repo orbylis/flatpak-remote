@@ -57,6 +57,7 @@
   "com.github.linuxhubit.catfacts": "e2607b63449311f1693c0cc29b708a9317ae72a8:246ca4b288af",
   "com.github.linuxhubit.gitscover": "4f935a316019ab5f1669b122345ea75c24772346:246ca4b288af",
   "com.github.linuxhubit.shouldidoit": "b2e0e5979e50dc120eed463ffc3b731cd625c12d:246ca4b288af",
+  "com.github.louis77.tuner": "ffdebf0f566424214cd6941eec7b3f61e0fa3254:246ca4b288af",
   "com.github.malothebault.trivia": "7dc765b1119c36a15a88d375e007d64528eddc41:246ca4b288af",
   "com.github.manexim.insomnia": "4655d786cb899b459c212c65943f0d3816ffa85e:246ca4b288af",
   "com.github.manexim.typewriter": "ba0140bc92c4d74220da8c9d0ff128b7f2167262:246ca4b288af",
@@ -119,6 +120,7 @@
   "io.github.flodavid.EspaceLibre": "c60ecf763afdd77a62f094824855b6e7061168ee:246ca4b288af",
   "io.github.gloriouseggroll.openbnet": "7bc3e7458ebff9f664677be2bbeaf1330790755e:cdf6c42b2e43:e09ed493fea3773d614ff02b4de00b190424251e:1c3f61f14c62607f",
   "io.github.jhaygood86.big-purple-remote": "c3b44772349fb036c6599227e6dbba8f47f1c674:246ca4b288af",
+  "io.github.jhaygood86.lookout": "197719f089c9e9b64e4a4c808188c16a3318d455:2792caa037e0:1dfbf231023d5af6",
   "io.github.jhaygood86.mauborgne": "b1abb0e55a4624744e7f366a2637baf9ca91a2f9:569cba5a07e0",
   "io.github.leolost2605.detective": "08a375610aad69458cfd0e085f517fa6212c41af:246ca4b288af",
   "io.github.libredeb.hashit": "f29920448f6fb759266d13a0acbd670d72d4bdf4:20ca2064d3a0",
@@ -127,6 +129,7 @@
   "io.github.phase1geo.textshine": "6e95545b14fb2a616bf32815920739f0ff733de4:b0f2c2ef48c7",
   "io.github.ryonakano.louper": "5408e03125be08ed4ff95e38b94291c867b50151:246ca4b288af",
   "io.github.stsdc.gadget_clock": "90d4b3ecd2b8bba9eebb40777eaf2ba908d7b197:519c40fa5ddc",
+  "io.github.wivrn.wivrn": "3778dd266340bace670be7fb35daec3839afcecf:852f56ee535e",
   "io.github.wpkelso.slate": "3ec9c75d1e47cf5e000cdb12475aa01cf2bdb71f:246ca4b288af",
   "io.github.xchan14.larawan": "948d415b68fd6c05ca03884ed726804aa11b6350:86fc5df93a10",
   "io.github.z0o0p.alohomora": "59d8017d1c45b5b68bd139addae587d9ac00829e:246ca4b288af",
@@ -159,12 +162,14 @@
   "org.quadrahq.Quadra": "45454054ad61745729122ea660fcef282b4c487c:f1b1f152fa53",
   "org.small_tech.comet": "5df0e03200984ff073685c54e5edd48e0349f5ad:246ca4b288af",
   "org.tigervnc.vncviewer": "3b85bace02501b9b2193524cd1e41ddcb3ec5ac8:ad8f071ed658:32f257b3f7841676",
+  "org.videolan.VLC": "a0f425f6a9a8f2d11735cf6abf10c64821a50ea2:029d87f1d29e:215bd5af74434832",
   "org.xodusgaming.nexus": "7bc3e7458ebff9f664677be2bbeaf1330790755e:b023a39bfb04:530bed9d763d8a8a",
   "page.codeberg.elly_code.cherrypick": "604d9182dbf5ef0b1d2fd2ec5a01bdf30d1c18cd:246ca4b288af",
   "page.codeberg.elly_code.inscriptions": "6f5016cfb5f304df13bc5318111525da407179ba:246ca4b288af",
   "page.codeberg.elly_code.jorts": "fd89fdc2949d33377390de5e4808d3ad7ae67d98:246ca4b288af",
   "page.codeberg.elly_code.reminduck": "66c23ee3960abc5c561f13b2a8a9a0500c8b3685:c85caea72ec2",
-  "page.codeberg.elly_code.rollit": "2116c8aac3413b5a30d07d6ba672ed6077e9f58d:246ca4b288af"
+  "page.codeberg.elly_code.rollit": "2116c8aac3413b5a30d07d6ba672ed6077e9f58d:246ca4b288af",
+  "us.zoom.Zoom": "5c06a9e286a89aa99a4a2e74cf1a0d846f40d847:32de9c1ceb6c"
  },
  "compat_i386": "4bcd37e5f2215963",
  "deps": {
@@ -1050,6 +1055,54 @@
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
    "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
    "pkgconfig:gtk+-3.0": "7bf0ff57193377b8"
+  },
+  "com.github.louis77.tuner": {
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgdk-3.so.0": "3734c761eebf0ba3",
+   "libgdk_pixbuf-2.0.so.0": "6c6371a41619e824",
+   "libgee-0.8.so.2": "cb3df6f54ec245ec",
+   "libgeoclue-2.so.0": "8ea2a66054b0114e",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite.so.6": "20613b522fe65c9e",
+   "libgstplayer-1.0.so.0": "1277bd983415b37d",
+   "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
+   "libgtk-3.so.0": "dea15ed13aae0666",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libm.so.6": "ca0506c905983263",
+   "libsoup-2.4.so.1": "d86354016941b3ee",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "libz.so.1": "bcc97bb783dd4986",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gobject-introspection-1.0": "c54d7290c57d22c5",
+   "pkgconfig:granite": "00b985e848583aff",
+   "pkgconfig:gstreamer-1.0": "cbb15156557e01c1",
+   "pkgconfig:gstreamer-player-1.0": "352bc64a3903ef99",
+   "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libgeoclue-2.0": "943714bab35c8f09",
+   "pkgconfig:libsoup-2.4": "730ee5133c47df64",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:geoclue2-devel": "2.8.2 2.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gstreamer1-devel": "1.28.10 1.fc45",
+   "rpm:gstreamer1-plugins-bad-free-devel": "1.28.10 1.fc45",
+   "rpm:gstreamer1-plugins-base-devel": "1.28.10 1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libsoup-devel": "2.74.3 12.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 6.fc45"
   },
   "com.github.malothebault.trivia": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -2245,6 +2298,51 @@
    "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
    "pkgconfig:libxml-2.0": "d667fef367fc34f6"
   },
+  "io.github.jhaygood86.lookout": {
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcrypto.so.4": "a0487cac9dcb9643",
+   "libcurl.so.4": "d859f807d730e47d",
+   "libexpat.so.1": "cd93d67beb0d6922",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-7.so.7": "ee373dfc6654a557",
+   "libgraphene-1.0.so.0": "29a71281a520c6ef",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "libgtksourceview-5.so.0": "4776fc7e9b527e49",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libm.so.6": "ca0506c905983263",
+   "libpcre2-8.so.0": "377439dc82a0a178",
+   "libportal.so.1": "dc78a955cd42638e",
+   "libsoup-3.0.so.0": "bd94cfb747e6277b",
+   "libssl.so.4": "e9963607d1314496",
+   "libwingpanel-9.so.0": "dfde64724dcabdc3",
+   "libz.so.1": "bcc97bb783dd4986",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:gio-unix-2.0": "288b5f0cc7faa107",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:granite-7": "b0fc788262956b15",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:gtksourceview-5": "d63119a5e39a4c80",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libportal": "777566b5b8695eb9",
+   "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
+   "pkgconfig:wingpanel-9": "493457c5c42ba42a",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:gtksourceview5-devel": "5.22.0 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libportal-devel": "0.11.0 2.orbylis1.fc45",
+   "rpm:libsoup3-devel": "3.8.2 2.fc45",
+   "rpm:orbylis-granite7-devel": "7.9.0 6.fc45",
+   "rpm:orbylis-wingpanel-devel": "27.0 26.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
+  },
   "io.github.jhaygood86.mauborgne": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -2454,6 +2552,64 @@
    "libstdc++.so.6": "baa3610188cd93ce",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:gtkmm-4.0": "61a8809c3603cad6"
+  },
+  "io.github.wivrn.wivrn": {
+   "ld-linux-x86-64.so.2": "8369872922d30be8",
+   "libGLU.so.1": "73c8b928cc9505a6",
+   "libGLX.so.0": "c218f297ac5dd710",
+   "libOpenGL.so.0": "cb95c8bf78f50159",
+   "libX11.so.6": "1d2e454493d37a1e",
+   "libarchive.so.13": "d02c764cbec33e5f",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libcrypto.so.4": "a0487cac9dcb9643",
+   "libdbus-1.so.3": "7019553d7c11e56f",
+   "libdrm.so.2": "d122dee648037896",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libm.so.6": "ca0506c905983263",
+   "libnotify.so.4": "1d27ca6c15c4d522",
+   "libpipewire-0.3.so.0": "339a8af32eeda6ec",
+   "libpng16.so.16": "fd35e695df31e880",
+   "librsvg-2.so.2": "82924a54cac03e33",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "libsystemd.so.0": "0ee74df555a9c174",
+   "libva-drm.so.2": "50b75ba2032a02f6",
+   "libva-x11.so.2": "1f86dff1f06d6a51",
+   "libva.so.2": "2cd1d4893704cefc",
+   "libvdpau.so.1": "0485b9977bef45cb",
+   "libvulkan.so.1": "d5fd34e8b0dd6e67",
+   "libz.so.1": "bcc97bb783dd4986",
+   "rpm:bzip2-devel": "1.0.8 24.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:dbus-devel": "1.16.6 1.fc45",
+   "rpm:elfutils-debuginfod-client-devel": "0.197 1.fc45",
+   "rpm:gdbm-devel": "1.23 12.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:libX11-devel": "1.8.13 3.fc45",
+   "rpm:libXrandr-devel": "1.5.4 8.fc45",
+   "rpm:libXrender-devel": "0.9.12 5.fc45",
+   "rpm:libarchive-devel": "3.8.9 2.fc45",
+   "rpm:libdrm-devel": "2.4.134 2.fc45",
+   "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1",
+   "rpm:libnotify-devel": "0.8.9 1.fc45",
+   "rpm:libpng-devel": "1.6.59 1.fc45",
+   "rpm:librsvg2-devel": "2.63.4 1.fc45",
+   "rpm:libxcb-devel": "1.17.0 8.fc45",
+   "rpm:libzstd-devel": "1.6.0 1.fc45",
+   "rpm:ncurses-devel": "6.6 3.fc45",
+   "rpm:openssl-devel": "4.0.4 1.fc45",
+   "rpm:pipewire-devel": "1.6.12 1.fc45",
+   "rpm:sdl2-compat-devel": "2.32.76 1.fc45",
+   "rpm:systemd-devel": "262.2 1.fc45",
+   "rpm:vulkan-headers": "1.4.363.0 1.fc45",
+   "rpm:wayland-devel": "1.26.0 3.fc45",
+   "rpm:xorg-x11-proto-devel": "2025.1 3.fc45",
+   "rpm:xz-devel": "5.8.3 2.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 6.fc45"
   },
   "io.github.wpkelso.slate": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -3475,6 +3631,282 @@
    "libswscale.so.10": "6c99efc1bfd8735c",
    "libz.so.1": "bcc97bb783dd4986"
   },
+  "org.videolan.VLC": {
+   "libEGL.so.1": "993f6455b9cc6619",
+   "libFLAC.so.14": "0d9f78332f428e04",
+   "libGL.so.1": "9c832da7174fbd2f",
+   "libGLX.so.0": "c218f297ac5dd710",
+   "libICE.so.6": "88b8ba3dff10884b",
+   "libOpenGL.so.0": "cb95c8bf78f50159",
+   "libQt6Core.so.6": "b8b89825e51340ca",
+   "libQt6Gui.so.6": "df00a7d32700852e",
+   "libQt6Svg.so.6": "f3175aab3351df0a",
+   "libQt6Widgets.so.6": "4527b36c80991d2d",
+   "libSM.so.6": "bedbe27cb6d61c1c",
+   "libX11.so.6": "1d2e454493d37a1e",
+   "libXext.so.6": "d5e5b1e594780db8",
+   "libXinerama.so.1": "b6618e2c8709c782",
+   "libXpm.so.4": "193481a8d5a539c3",
+   "libabsl_base.so.2605.0.0": "06c6c10ea04b7974",
+   "libabsl_city.so.2605.0.0": "e0e2a2e43628ee1d",
+   "libabsl_civil_time.so.2605.0.0": "58a7dcffdd78595d",
+   "libabsl_cord.so.2605.0.0": "6b137e17fe72c297",
+   "libabsl_cord_internal.so.2605.0.0": "5c9f8d11c2ed2ffe",
+   "libabsl_cordz_functions.so.2605.0.0": "d04afab192de1d00",
+   "libabsl_cordz_handle.so.2605.0.0": "f408050ef0969064",
+   "libabsl_cordz_info.so.2605.0.0": "1a98938c43a959ed",
+   "libabsl_crc32c.so.2605.0.0": "dcad6cb14ea1600b",
+   "libabsl_crc_cord_state.so.2605.0.0": "d146093a74ca97f9",
+   "libabsl_crc_cpu_detect.so.2605.0.0": "84045bb0c0c2de7a",
+   "libabsl_crc_internal.so.2605.0.0": "f1f2fdcef724f300",
+   "libabsl_debugging_internal.so.2605.0.0": "5f1671208f83e2f1",
+   "libabsl_decode_rust_punycode.so.2605.0.0": "9c53cf66c2f84db1",
+   "libabsl_demangle_internal.so.2605.0.0": "20ea4be38dae7df3",
+   "libabsl_demangle_rust.so.2605.0.0": "ced7e3a4652c371a",
+   "libabsl_die_if_null.so.2605.0.0": "8a8419f26ded511e",
+   "libabsl_examine_stack.so.2605.0.0": "74bfdb920a5cbc65",
+   "libabsl_exponential_biased.so.2605.0.0": "fda45e448f4b0046",
+   "libabsl_flags_commandlineflag.so.2605.0.0": "7c5322e744cec454",
+   "libabsl_flags_commandlineflag_internal.so.2605.0.0": "99e73541be9eaf50",
+   "libabsl_flags_config.so.2605.0.0": "a4365f93c962f8c2",
+   "libabsl_flags_internal.so.2605.0.0": "f6c2d13b99c2e3b7",
+   "libabsl_flags_marshalling.so.2605.0.0": "8ab82bc2bf753059",
+   "libabsl_flags_private_handle_accessor.so.2605.0.0": "400f54c0c09146ed",
+   "libabsl_flags_program_name.so.2605.0.0": "9ef0341c72fdb256",
+   "libabsl_flags_reflection.so.2605.0.0": "41cb7216b8c6b19c",
+   "libabsl_graphcycles_internal.so.2605.0.0": "eda0097ae6c3f657",
+   "libabsl_hash.so.2605.0.0": "3e428957fc1270f7",
+   "libabsl_hashtablez_sampler.so.2605.0.0": "98769800de1ba6d7",
+   "libabsl_int128.so.2605.0.0": "629ba4734c16aab5",
+   "libabsl_kernel_timeout_internal.so.2605.0.0": "093503ff79328811",
+   "libabsl_leak_check.so.2605.0.0": "9968b135406428dc",
+   "libabsl_log_entry.so.2605.0.0": "81165d7115e7f21b",
+   "libabsl_log_globals.so.2605.0.0": "241d5d628dde46a9",
+   "libabsl_log_initialize.so.2605.0.0": "961c3b589afbb233",
+   "libabsl_log_internal_check_op.so.2605.0.0": "2afd2f84da7868a5",
+   "libabsl_log_internal_conditions.so.2605.0.0": "3e0299e628d45dc8",
+   "libabsl_log_internal_fnmatch.so.2605.0.0": "0564ba43f9b2489f",
+   "libabsl_log_internal_format.so.2605.0.0": "99af816569bc663d",
+   "libabsl_log_internal_globals.so.2605.0.0": "c4919c80ab348fd9",
+   "libabsl_log_internal_log_sink_set.so.2605.0.0": "e0bb16c29ed73045",
+   "libabsl_log_internal_message.so.2605.0.0": "04c5d22aa8163a30",
+   "libabsl_log_internal_nullguard.so.2605.0.0": "8bce27373d4034c1",
+   "libabsl_log_internal_proto.so.2605.0.0": "a6447b6e8f3655ee",
+   "libabsl_log_internal_structured_proto.so.2605.0.0": "17c52d5d0b5bd4d6",
+   "libabsl_log_severity.so.2605.0.0": "174df1d8d57577ca",
+   "libabsl_log_sink.so.2605.0.0": "ab8cfd23e5115af6",
+   "libabsl_malloc_internal.so.2605.0.0": "d501d1e7346fbc72",
+   "libabsl_random_distributions.so.2605.0.0": "14e049196913ea59",
+   "libabsl_random_internal_entropy_pool.so.2605.0.0": "26982591436cfbed",
+   "libabsl_random_internal_platform.so.2605.0.0": "83bb94cbc4da6f8f",
+   "libabsl_random_internal_randen.so.2605.0.0": "230d8b94e37f5a80",
+   "libabsl_random_internal_randen_hwaes.so.2605.0.0": "4b626ae29f43e789",
+   "libabsl_random_internal_randen_hwaes_impl.so.2605.0.0": "92b57cd98b006f8e",
+   "libabsl_random_internal_randen_slow.so.2605.0.0": "2e563d6edba21e32",
+   "libabsl_random_internal_seed_material.so.2605.0.0": "8bce705d68e159c1",
+   "libabsl_random_seed_gen_exception.so.2605.0.0": "cc28a8a73fa26307",
+   "libabsl_random_seed_sequences.so.2605.0.0": "bca01cda3109009b",
+   "libabsl_raw_hash_set.so.2605.0.0": "ce94489c8b7c281c",
+   "libabsl_raw_logging_internal.so.2605.0.0": "20c8a2d8a222b728",
+   "libabsl_source_location.so.2605.0.0": "8bd80cd13e912748",
+   "libabsl_spinlock_wait.so.2605.0.0": "dafba4d8a51880f2",
+   "libabsl_stacktrace.so.2605.0.0": "0e70ba5c0249fae2",
+   "libabsl_status.so.2605.0.0": "d00669de1b929535",
+   "libabsl_statusor.so.2605.0.0": "dce80a92d1a150ea",
+   "libabsl_str_format_internal.so.2605.0.0": "bb9644de1e2e479e",
+   "libabsl_strerror.so.2605.0.0": "e4b503be17594b8a",
+   "libabsl_strings.so.2605.0.0": "87e4e88da0b973cd",
+   "libabsl_strings_internal.so.2605.0.0": "ed6f0434d14695c9",
+   "libabsl_symbolize.so.2605.0.0": "9ea3b5e8733fd8d1",
+   "libabsl_synchronization.so.2605.0.0": "4e2613f817eac42a",
+   "libabsl_throw_delegate.so.2605.0.0": "06ed5a973592fac0",
+   "libabsl_time.so.2605.0.0": "b9ea86bd850c8985",
+   "libabsl_time_zone.so.2605.0.0": "b1cca14aa5415082",
+   "libabsl_tracing_internal.so.2605.0.0": "61bc413eab37891e",
+   "libabsl_utf8_for_code_point.so.2605.0.0": "1c556a69133b89e0",
+   "libabsl_vlog_config_internal.so.2605.0.0": "128a47d15d368d4f",
+   "libaom.so.3": "5df3f5882cd5da1e",
+   "libarchive.so.13": "d02c764cbec33e5f",
+   "libaribb24.so.0": "e67ead6eaf5a273d",
+   "libasound.so.2": "123c94a6e5c22d41",
+   "libass.so.9": "d769b623cce31a2c",
+   "libatk-1.0.so.0": "41cffa846cb91fcf",
+   "libavahi-client.so.3": "7a1bc270e1890370",
+   "libavahi-common.so.3": "8da6a25512a869bf",
+   "libavc1394.so.0": "833dccfdfa07f08d",
+   "libavcodec.so.63": "1a3d2329c3b0a2fb",
+   "libavformat.so.63": "5dc1297cf4b46e4f",
+   "libavutil.so.61": "2411dadf690ed13b",
+   "libbluray.so.3": "cca8bd1974cf1863",
+   "libbz2.so.1": "9911b43735fe9104",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcaca.so.0": "8f47c9d7c07d0d61",
+   "libcairo-gobject.so.2": "da1eed2a674f4b76",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libcdio.so.19": "2c32f22790954199",
+   "libchromaprint.so.1": "d73cbd55c8044a4b",
+   "libcrypto.so.4": "a0487cac9dcb9643",
+   "libdav1d.so.7": "42610cc921ed06e9",
+   "libdbus-1.so.3": "7019553d7c11e56f",
+   "libdc1394.so.26": "4d0872631e70cc43",
+   "libdvdnav.so.4": "c5dd86330feef520",
+   "libdvdread.so.8": "baaf15f451e08a17",
+   "libfaad.so.2": "d0d831783603d662",
+   "libfluidsynth.so.3": "1f6cc065c4455155",
+   "libfontconfig.so.1": "1b0a7e9479518518",
+   "libfreetype.so.6": "c75ae8b7eeff3528",
+   "libfribidi.so.0": "37d9ab02a0edebef",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgcrypt.so.20": "e01310ea2e6d3ae1",
+   "libgdk-3.so.0": "3734c761eebf0ba3",
+   "libgdk_pixbuf-2.0.so.0": "6c6371a41619e824",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgme.so.0": "701360b4f4f69c9b",
+   "libgnutls.so.30": "0fb6693b837fcb7b",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgpg-error.so.0": "7b818268068037c7",
+   "libgpm.so.2": "",
+   "libgssapi_krb5.so.2": "401ec33e2fb3d931",
+   "libgstapp-1.0.so.0": "c7c4aaa2fdcfdf2b",
+   "libgstbase-1.0.so.0": "dd9b8aaae298e04f",
+   "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
+   "libgstvideo-1.0.so.0": "8f7b0fe708643b59",
+   "libgtk-3.so.0": "dea15ed13aae0666",
+   "libharfbuzz.so.0": "297d2ce5526b3a22",
+   "libidn2.so.0": "a59332efddc8ff6c",
+   "libjack.so.0": "6d3953f6d4d69a28",
+   "libjpeg.so.62": "03b3db45f71b9edf",
+   "liblua-5.5.so": "114290944734ce57",
+   "liblzma.so.5": "1d6722b63c8d4cca",
+   "liblzo2.so.2": "d4e4b71879ed955a",
+   "libm.so.6": "ca0506c905983263",
+   "libmicrodns.so.1": "adbf6754f53e7a2a",
+   "libmodplug.so.1": "04030c372c3540b3",
+   "libmpcdec.so.6": "2c22ef015f3b6391",
+   "libmpg123.so.0": "66f273fb6fbea369",
+   "libmysofa.so.1": "a89f9766b7ed2ab3",
+   "libncurses.so.6": "536e3fa05f0e3755",
+   "libncursesw.so.6": "b37fbbbb5b92cbe1",
+   "libnotify.so.4": "1d27ca6c15c4d522",
+   "libogg.so.0": "7700e63a818eed17",
+   "libopus.so.0": "eb311ee652f14282",
+   "libpango-1.0.so.0": "4b3e962630ed49a7",
+   "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
+   "libpng16.so.16": "fd35e695df31e880",
+   "libprotobuf.so.33.5.0": "ce7c453a90b99ebc",
+   "libpulse.so.0": "2e1cecc0bb1ff69a",
+   "libraw1394.so.11": "ecc2931202555bc4",
+   "librist.so.4": "85e4e2d19c1dc9ba",
+   "librom1394.so.0": "b03ffd909e9e1284",
+   "librsvg-2.so.2": "82924a54cac03e33",
+   "libsamplerate.so.0": "0644a5b1df6b6141",
+   "libsecret-1.so.0": "dfa6ffdf0c2b5c30",
+   "libshout.so.3": "87a6defeca39d65e",
+   "libslang.so.2": "2982c354f49fd582",
+   "libsmbclient.so.0": "cad622f13bf51ad5",
+   "libsoxr.so.0": "7ceb9aa546312d35",
+   "libspeex.so.1": "0e930a1c0f512fad",
+   "libspeexdsp.so.1": "edb590fb9ff0580d",
+   "libsrt.so.1.5": "cb578898523c5946",
+   "libssh2.so.1": "3ea37d2b14655e04",
+   "libssl.so.4": "e9963607d1314496",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "libswscale.so.10": "6c99efc1bfd8735c",
+   "libsystemd.so.0": "0ee74df555a9c174",
+   "libtag.so.2": "a80f9ce305bde7a2",
+   "libtheoradec.so.1": "abfa096dc5baa87a",
+   "libtheoraenc.so.1": "c169e52080048c95",
+   "libtiff.so.6": "82880a014a9d8876",
+   "libtinfo.so.6": "b67a48b0dfb951e8",
+   "libtwolame.so.0": "3ebcfa6df4cd645c",
+   "libudev.so.1": "cada9c8fd68f2a02",
+   "libusb-1.0.so.0": "73ee32b638c22801",
+   "libutf8_range.so.33.5.0": "e4547bb9f77ae99a",
+   "libutf8_validity.so.33.5.0": "c73c08576aa3f8d4",
+   "libva-drm.so.2": "50b75ba2032a02f6",
+   "libva-x11.so.2": "1f86dff1f06d6a51",
+   "libva.so.2": "2cd1d4893704cefc",
+   "libvmaf.so.3": "3c827f43ed623227",
+   "libvorbis.so.0": "9c7e60da7bb76c0d",
+   "libvorbisenc.so.2": "308e5409b03cd63d",
+   "libvpl.so.2": "2efdeb019c213030",
+   "libvpx.so.12": "adecc614134bc4ac",
+   "libxcb-composite.so.0": "4dffdd4d0e3ddd28",
+   "libxcb-keysyms.so.1": "04a632992bae6ad4",
+   "libxcb-randr.so.0": "8bb404fae3a6ed45",
+   "libxcb-shm.so.0": "e96fbcba1569948a",
+   "libxcb-xv.so.0": "488c6b43bc8faf84",
+   "libxcb.so.1": "cd800f594475187f",
+   "libxml2.so.16": "06b1884fd69ed14a",
+   "libz.so.1": "bcc97bb783dd4986",
+   "libzstd.so.1": "b706a8be84f39a47",
+   "libzvbi.so.0": "426784b7cb3fd71b",
+   "rpm:abseil-cpp-devel": "20260526.0 3.fc45",
+   "rpm:alsa-lib-devel": "1.2.16.1 2.fc45",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:avahi-devel": "0.9~rc2 9.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:dbus-devel": "1.16.6 1.fc45",
+   "rpm:flac-devel": "1.5.0 9.fc45",
+   "rpm:fluidsynth-devel": "2.6.3 1.fc45",
+   "rpm:fontconfig-devel": "2.18.4 1.fc45",
+   "rpm:freetype-devel": "2.14.3 3.fc45",
+   "rpm:fribidi-devel": "1.0.18 1.fc45",
+   "rpm:game-music-emu-devel": "0.6.5 2.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gnutls-devel": "3.8.14 1.fc45",
+   "rpm:gstreamer1-devel": "1.28.10 1.fc45",
+   "rpm:gstreamer1-plugins-base-devel": "1.28.10 1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libX11-devel": "1.8.13 3.fc45",
+   "rpm:libXext-devel": "1.3.6 6.fc45",
+   "rpm:libXinerama-devel": "1.1.5 11.fc45",
+   "rpm:libXpm-devel": "3.5.19 4.fc45",
+   "rpm:libaom-devel": "3.15.3 1.fc45",
+   "rpm:libarchive-devel": "3.8.9 2.fc45",
+   "rpm:libavcodec-free-devel": "9.0.3 1.fc45",
+   "rpm:libavformat-free-devel": "9.0.3 1.fc45",
+   "rpm:libavutil-free-devel": "9.0.3 1.fc45",
+   "rpm:libdav1d-devel": "1.5.5 1.fc45",
+   "rpm:libgcrypt-devel": "1.12.2 2.fc45",
+   "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1",
+   "rpm:libgpg-error-devel": "1.61 2.fc45",
+   "rpm:libidn2-devel": "2.3.8 4.fc45",
+   "rpm:libjpeg-turbo-devel": "3.1.4.1 2.fc45",
+   "rpm:libnotify-devel": "0.8.9 1.fc45",
+   "rpm:libogg-devel": "1.3.6 4.fc45",
+   "rpm:libpng-devel": "1.6.59 1.fc45",
+   "rpm:librsvg2-devel": "2.63.4 1.fc45",
+   "rpm:libsamplerate-devel": "0.2.2 13.fc45",
+   "rpm:libsecret-devel": "0.21.8.2 2.fc45",
+   "rpm:libssh2-devel": "1.11.1 10.fc45",
+   "rpm:libswscale-free-devel": "9.0.3 1.fc45",
+   "rpm:libtheora-devel": "1.1.1 42.fc45",
+   "rpm:libva-devel": "2.24.1 2.fc45",
+   "rpm:libvdpau-devel": "1.5 12.fc45",
+   "rpm:libvorbis-devel": "1.3.7 21.fc45",
+   "rpm:libvpx-devel": "1.17.0 1.fc45",
+   "rpm:libxcb-devel": "1.17.0 8.fc45",
+   "rpm:libxml2-devel": "2.15.4 1.fc45",
+   "rpm:lua-devel": "5.5.1 2.fc45",
+   "rpm:mpg123-devel": "1.33.6 3.fc45",
+   "rpm:ncurses-devel": "6.6 3.fc45",
+   "rpm:openssl-devel": "4.0.4 1.fc45",
+   "rpm:opus-devel": "1.6 3.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:pipewire-jack-audio-connection-kit-devel": "1.6.12 1.fc45",
+   "rpm:pulseaudio-libs-devel": "17.0 11.fc45",
+   "rpm:speex-devel": "1.2.0 22.fc45",
+   "rpm:speexdsp-devel": "1.2.1 11.fc45",
+   "rpm:systemd-devel": "262.2 1.fc45",
+   "rpm:taglib-devel": "2.3.2 3.fc45",
+   "rpm:xcb-util-keysyms-devel": "0.4.1 10.fc45",
+   "rpm:xorg-x11-proto-devel": "2025.1 3.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 6.fc45"
+  },
   "org.xodusgaming.nexus": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -3588,9 +4020,35 @@
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:granite-7": "b0fc788262956b15",
    "pkgconfig:gtk4": "215c67ee933bb259"
+  },
+  "us.zoom.Zoom": {
+   "libOpenGL.so.0": "cb95c8bf78f50159",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libm.so.6": "ca0506c905983263",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "pkgconfig:opengl": "cd11179a17c9a6d8",
+   "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1"
   }
  },
- "failed": {},
+ "failed": {
+  "com.obsproject.Studio": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "5c7e065d5724090b2f13a6d271f3cc4236b8e6b8:264167905a73:1479eb066d659368"
+  },
+  "org.orbylis.cellmere": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "4da61db1b94846a880fd1e7c95565bf76536d8d4:b28d1c013396"
+  },
+  "org.orbylis.lectern": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "7538701c610a4ddd45fbf14c487de67686e4721e:b28d1c013396"
+  },
+  "org.orbylis.quill": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "eab20b519c3964c129f987504e0700849f2ab4f6:b28d1c013396"
+  }
+ },
  "fedora": {
   "com.epicgames.launcher": {
    "modules": [
@@ -4000,6 +4458,35 @@
     "libxt-dev": "libXt 1.3.1 5.fc45, libXt-devel 1.3.1 5.fc45"
    }
   },
+  "com.github.louis77.tuner": {
+   "modules": [
+    {
+     "name": "taglib",
+     "sources": [
+      {
+       "url": "https://github.com/taglib/taglib/releases/download/v1.12/taglib-1.12.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libgeocode-glib0",
+     "sources": [
+      {
+       "url": "https://gitlab.gnome.org/GNOME/geocode-glib/-/archive/3.26.2/geocode-glib-3.26.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "tuner",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "com.github.philip_scott.spice-up": {
    "modules": [
     {
@@ -4313,6 +4800,19 @@
     "canberra": "libcanberra 0.30 52.fc45, libcanberra-devel 0.30 52.fc45"
    }
   },
+  "io.github.jhaygood86.lookout": {
+   "modules": [
+    {
+     "name": "lookout",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "io.github.jhaygood86.mauborgne": {
    "modules": [
     {
@@ -4339,6 +4839,178 @@
       {
        "path": "."
       }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "io.github.wivrn.wivrn": {
+   "modules": [
+    {
+     "name": "crosstool",
+     "sources": [
+      {
+       "url": "https://github.com/crosstool-ng/crosstool-ng/archive/620b909cd0713f68084378b63cf61b5232757b90.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "rsync",
+     "sources": [
+      {
+       "url": "https://github.com/RsyncProject/rsync/releases/download/v3.4.1/rsync-3.4.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "toolchain",
+     "sources": [
+      {
+       "url": "https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.177.tar.xz"
+      },
+      {
+       "url": "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.xz"
+      },
+      {
+       "url": "https://github.com/facebook/zstd/releases/download/v1.5.6/zstd-1.5.6.tar.gz"
+      },
+      {
+       "url": "https://ftpmirror.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz"
+      },
+      {
+       "url": "https://www.mpfr.org/mpfr-4.2.1/mpfr-4.2.1.tar.xz"
+      },
+      {
+       "url": "https://sourceforge.net/projects/libisl/files/isl-0.26.tar.xz/download"
+      },
+      {
+       "url": "https://ftpmirror.gnu.org/gnu/mpc/mpc-1.3.1.tar.gz"
+      },
+      {
+       "url": "https://invisible-mirror.net/archives/ncurses/ncurses-6.4.tar.gz"
+      },
+      {
+       "url": "https://ftpmirror.gnu.org/gnu/libiconv/libiconv-1.16.tar.gz"
+      },
+      {
+       "url": "https://ftpmirror.gnu.org/gnu/gettext/gettext-0.23.1.tar.xz"
+      },
+      {
+       "url": "https://ftpmirror.gnu.org/gnu/binutils/binutils-2.43.1.tar.xz"
+      },
+      {
+       "url": "https://ftpmirror.gnu.org/gnu/gcc/gcc-11.5.0/gcc-11.5.0.tar.xz"
+      },
+      {
+       "url": "https://ftpmirror.gnu.org/gnu/glibc/glibc-2.35.tar.xz"
+      },
+      {
+       "path": "ct-ng-x86_64.config"
+      },
+      {
+       "path": "ct-ng-aarch64.config"
+      }
+     ]
+    },
+    {
+     "name": "libavahi-client",
+     "sources": [
+      {
+       "url": "https://github.com/avahi/avahi/releases/download/v0.8/avahi-0.8.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "x264",
+     "sources": [
+      {
+       "url": "https://code.videolan.org/videolan/x264/-/archive/31e19f92f00c7003fa115047ce50978bc98c3a0d/x264-31e19f92f00c7003fa115047ce50978bc98c3a0d.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "ffmpeg-libdrm",
+     "sources": [
+      {
+       "url": "https://ffmpeg.org/releases/ffmpeg-7.1.4.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "eigen3",
+     "sources": [
+      {
+       "url": "https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "nlohmann_json",
+     "sources": [
+      {
+       "url": "https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "cli11",
+     "sources": [
+      {
+       "url": "https://github.com/CLIUtils/CLI11/archive/refs/tags/v2.6.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "opencomposite",
+     "sources": [
+      {
+       "url": "https://gitlab.com/znixian/OpenOVR/-/archive/cff07db75c4823afe93ed7027b03d5f7bc86f164/OpenOVR-cff07db75c4823afe93ed7027b03d5f7bc86f164.tar.gz"
+      },
+      {
+       "url": "https://github.com/KhronosGroup/OpenXR-SDK/archive/91a8a8d9d70f4b469bca0726122c3b5a6096010e.tar.gz"
+      },
+      {
+       "url": "https://github.com/g-truc/glm/archive/bf71a834948186f4097caa076cd2663c69a10e1e.tar.gz"
+      },
+      {
+       "url": "https://github.com/libunwind/libunwind/archive/f27f6a860335fc6c8107702dbde4b215ea74b164.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "xrizer",
+     "sources": [
+      {
+       "url": "https://github.com/Supreeeme/xrizer/archive/a1216c7b53fb562a5bc4de473163e97a483042af.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "wivrn-library",
+     "sources": [
+      {
+       "url": "https://github.com/WiVRn/WiVRn.git"
+      },
+      {
+       "url": "https://gitlab.freedesktop.org/monado/monado/-/archive/8b259763fdd23c46592fd4cdd30b4eea997d4b70/monado-8b259763fdd23c46592fd4cdd30b4eea997d4b70.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "wivrn",
+     "sources": [
+      {
+       "url": "https://github.com/WiVRn/WiVRn.git"
+      },
+      {
+       "url": "https://github.com/boostorg/boost/releases/download/boost-1.89.0/boost-1.89.0-cmake.tar.xz"
+      },
+      {
+       "url": "https://gitlab.freedesktop.org/monado/monado/-/archive/8b259763fdd23c46592fd4cdd30b4eea997d4b70/monado-8b259763fdd23c46592fd4cdd30b4eea997d4b70.tar.gz"
+      },
+      {}
      ]
     }
    ],
@@ -4395,6 +5067,510 @@
      "sources": [
       {
        "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "org.videolan.VLC": {
+   "modules": [
+    {
+     "name": "intltool",
+     "sources": [
+      {
+       "url": "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/org.videolan.VLC/src/shared-modules/intltool/intltool-perl5.26-regex-fixes.patch"
+      }
+     ]
+    },
+    {
+     "name": "SDL1",
+     "sources": [
+      {
+       "url": "https://www.libsdl.org/release/SDL-1.2.15.tar.gz"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/org.videolan.VLC/src/shared-modules/SDL/sdl-libx11-build.patch"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/org.videolan.VLC/src/shared-modules/SDL/sdl-check-for-SDL_VIDEO_X11_BACKINGSTORE.patch"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/org.videolan.VLC/src/shared-modules/SDL/sdl-sysloadso-buffer-length.patch"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/org.videolan.VLC/src/shared-modules/SDL/libsdl-1.2.15-strict-prototypes.patch"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "SDL_image",
+     "sources": [
+      {
+       "url": "https://www.libsdl.org/projects/SDL_image/release/SDL_image-1.2.12.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "lua-5.3",
+     "sources": [
+      {
+       "url": "https://www.lua.org/ftp/lua-5.3.5.tar.gz"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/org.videolan.VLC/src/shared-modules/lua5.3/makefile-add-liblua.so-rule.patch"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/org.videolan.VLC/src/shared-modules/lua5.3/lua.pc.in"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/org.videolan.VLC/src/shared-modules/lua5.3/luaconf.patch"
+      }
+     ]
+    },
+    {
+     "name": "glu",
+     "sources": [
+      {
+       "url": "https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libraw1394",
+     "sources": [
+      {
+       "url": "https://www.kernel.org/pub/linux/libs/ieee1394/libraw1394-2.1.2.tar.xz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libavc1394",
+     "sources": [
+      {
+       "url": "https://downloads.sourceforge.net/sourceforge/libavc1394/libavc1394-0.5.4.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "zvbi",
+     "sources": [
+      {
+       "url": "https://downloads.sourceforge.net/sourceforge/zapping/zvbi/0.2.35/zvbi-0.2.35.tar.bz2"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libdc1394",
+     "sources": [
+      {
+       "url": "https://downloads.sourceforge.net/sourceforge/libdc1394/libdc1394-2/2.2.7/libdc1394-2.2.7.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libshout",
+     "sources": [
+      {
+       "url": "https://downloads.xiph.org/releases/libshout/libshout-2.4.6.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libupnp",
+     "sources": [
+      {
+       "url": "https://downloads.sourceforge.net/sourceforge/pupnp/libupnp-1.14.31.tar.bz2"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "taglib",
+     "sources": [
+      {
+       "url": "https://taglib.org/releases/taglib-1.13.1.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libdvbpsi",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/pub/libdvbpsi/1.3.3/libdvbpsi-1.3.3.tar.bz2"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libkate",
+     "sources": [
+      {
+       "url": "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/libkate/libkate-0.4.1.tar.gz"
+      },
+      {
+       "path": "libkate.patch"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libass",
+     "sources": [
+      {
+       "url": "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "utfcpp",
+     "sources": [
+      {
+       "url": "https://github.com/nemtrif/utfcpp/archive/refs/tags/v4.0.9.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libebml",
+     "sources": [
+      {
+       "url": "https://dl.matroska.org/downloads/libebml/libebml-1.4.7.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libmatroska",
+     "sources": [
+      {
+       "url": "https://dl.matroska.org/downloads/libmatroska/libmatroska-1.7.2.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libssh2",
+     "sources": [
+      {
+       "url": "https://www.libssh2.org/download/libssh2-1.11.1.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libvncserver",
+     "sources": [
+      {
+       "url": "https://github.com/LibVNC/libvncserver/archive/LibVNCServer-0.9.15.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libdvdread",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/videolan/libdvdread/7.1.1/libdvdread-7.1.1.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libdvdnav",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/videolan/libdvdnav/7.0.0/libdvdnav-7.0.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libdvdcss",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/videolan/libdvdcss/1.6.0/libdvdcss-1.6.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libmodplug",
+     "sources": [
+      {
+       "url": "https://downloads.sourceforge.net/sourceforge/modplug-xmms/libmodplug/0.8.9.2/libmodplug-0.8.9.2.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "x264",
+     "sources": [
+      {
+       "url": "https://code.videolan.org/videolan/x264.git"
+      }
+     ]
+    },
+    {
+     "name": "x265",
+     "sources": [
+      {
+       "url": "https://bitbucket.org/multicoreware/x265_git/downloads/x265_4.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "dav1d",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "ffmpeg",
+     "sources": [
+      {
+       "url": "https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libaacs",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/videolan/libaacs/0.12.0/libaacs-0.12.0.tar.bz2"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libbdplus",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/videolan/libbdplus/0.2.0/libbdplus-0.2.0.tar.bz2"
+      },
+      {
+       "path": "libbdplus-gpg-error.patch"
+      },
+      {
+       "path": "gcrypt.diff"
+      }
+     ]
+    },
+    {
+     "name": "libudfread",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/videolan/libudfread/libudfread-1.2.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libbluray",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/videolan/libbluray/1.5.0/libbluray-1.5.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libmtp",
+     "sources": [
+      {
+       "url": "https://github.com/libmtp/libmtp/releases/download/v1.1.23/libmtp-1.1.23.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "chromaprint",
+     "sources": [
+      {
+       "url": "https://github.com/acoustid/chromaprint/releases/download/v1.5.1/chromaprint-1.5.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "fluidlite",
+     "sources": [
+      {
+       "url": "https://github.com/divideconcept/FluidLite.git"
+      }
+     ]
+    },
+    {
+     "name": "libcaca",
+     "sources": [
+      {
+       "url": "https://deb.debian.org/debian/pool/main/libc/libcaca/libcaca_0.99.beta19.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libplacebo",
+     "sources": [
+      {
+       "url": "https://github.com/haasn/libplacebo/archive/refs/tags/v0.2.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "lmdb",
+     "sources": [
+      {
+       "url": "https://github.com/LMDB/lmdb/archive/LMDB_0.9.31.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "parse-yapp",
+     "sources": [
+      {
+       "url": "https://cpan.metacpan.org/authors/id/W/WB/WBRASWELL/Parse-Yapp-1.21.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "smbclient",
+     "sources": [
+      {
+       "url": "https://download.samba.org/pub/samba/stable/samba-4.25.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "microdns",
+     "sources": [
+      {
+       "url": "https://github.com/videolabs/libmicrodns/releases/download/0.2.0/microdns-0.2.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "spatialaudio",
+     "sources": [
+      {
+       "url": "https://github.com/videolabs/libspatialaudio/releases/download/0.3.0/spatialaudio-0.3.0.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "srt",
+     "sources": [
+      {
+       "url": "https://github.com/Haivision/srt/archive/v1.5.7.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "live555",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/contrib/live555/live.2020.11.05.tar.gz"
+      },
+      {
+       "path": "live555-add-pkgconfig-file.patch"
+      },
+      {
+       "path": "live555-nosignal.patch"
+      }
+     ]
+    },
+    {
+     "name": "protobuf",
+     "sources": [
+      {
+       "url": "https://github.com/protocolbuffers/protobuf/releases/download/v21.12/protobuf-cpp-3.21.12.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "vlc",
+     "sources": [
+      {
+       "url": "https://download.videolan.org/videolan/vlc/3.0.24/vlc-3.0.24.tar.xz"
+      },
+      {
+       "path": "vlc-ignore-time-for-cache.patch"
+      },
+      {
+       "path": "vlc.sh"
+      },
+      {
+       "url": "https://src.fedoraproject.org/lookaside/extras/chrpath/chrpath-0.16.tar.gz/2bf8d1d1ee345fc8a7915576f5649982/chrpath-0.16.tar.gz"
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "intltool": "intltool 0.51.0 45.fc45",
+    "libssh2": "libssh2 1.11.1 10.fc45, libssh2-devel 1.11.1 10.fc45"
+   }
+  },
+  "us.zoom.Zoom": {
+   "modules": [
+    {
+     "name": "krb5",
+     "sources": [
+      {
+       "url": "https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "glu",
+     "sources": [
+      {
+       "url": "https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "media-keys",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/gnome-settings-daemon/51/gnome-settings-daemon-51.1.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "zoom",
+     "sources": [
+      {},
+      {
+       "path": "zoom.sh"
+      },
+      {
+       "path": "zoom-wrapper.sh"
+      },
+      {
+       "path": "zoom-ld.so.conf"
+      },
+      {
+       "path": "us.zoom.Zoom.appdata.xml"
+      },
+      {
+       "path": "us.zoom.Zoom.desktop"
+      },
+      {
+       "path": "us.zoom.Zoom.64.png"
+      },
+      {
+       "path": "us.zoom.Zoom.96.png"
+      },
+      {
+       "path": "us.zoom.Zoom.128.png"
+      },
+      {
+       "path": "us.zoom.Zoom.256.png"
+      },
+      {
+       "url": "https://cdn.zoom.us/prod/7.2.5.6661/zoom_x86_64.tar.xz"
       }
      ]
     }
