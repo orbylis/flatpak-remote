@@ -103,6 +103,7 @@
   "com.manexim.codecard": "01518f10faf634f2d8dd7878f1604e6a314c5577:246ca4b288af",
   "com.manexim.home": "3342e88301109815bd0714b7150490afeac29e89:246ca4b288af",
   "com.mongodb.Compass": "14f2533d7d25600e8d6463e892350ab333dd025a:d57d74d95bf0",
+  "com.obsproject.Studio": "5c7e065d5724090b2f13a6d271f3cc4236b8e6b8:33a1e8d757ef:2952bf3c36d8decc",
   "com.slack.Slack": "e10098ca09a454bbbb9b658f92516e53abc1ecbc:dfe9422330c5",
   "com.spotify.Client": "a3afae117b3403923846053fac2bdfbc43a20a7d:fefb1cfb4487",
   "com.valvesoftware.Steam": "6e7846ff7743da4ae2ea28fbfc7ba117182610e8:c6a1c611a596:c392e171e632ede3",
@@ -200,7 +201,7 @@
    "libharfbuzz.so.0": "297d2ce5526b3a22",
    "libpango-1.0.so.0": "4b3e962630ed49a7",
    "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
-   "libz.so.1": "bcc97bb783dd4986"
+   "libz.so.1": "d72b65442532bbd8"
   },
   "com.github.akiraux.akira": {
    "libarchive.so.13": "d02c764cbec33e5f",
@@ -221,7 +222,7 @@
    "libm.so.6": "ca0506c905983263",
    "libpango-1.0.so.0": "4b3e962630ed49a7",
    "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:cairo": "ba230358ee13428a",
    "pkgconfig:gee-0.8": "d06bdd07cd343a82",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
@@ -229,7 +230,19 @@
    "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
    "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
    "pkgconfig:libarchive": "243dd373d60d2de8",
-   "pkgconfig:libxml-2.0": "d667fef367fc34f6"
+   "pkgconfig:libxml-2.0": "d667fef367fc34f6",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libarchive-devel": "3.8.9 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "com.github.alecaddd.sequeler": {},
   "com.github.alexkdeveloper.bmi": {
@@ -632,7 +645,7 @@
    "libgranite-7.so.7": "ee373dfc6654a557",
    "libgtk-4.so.1": "df072dc97a441178",
    "libssl.so.4": "e9963607d1314496",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gee-0.8": "d06bdd07cd343a82",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:granite-7": "b0fc788262956b15",
@@ -650,7 +663,7 @@
    "rpm:openssl-devel": "4.0.4 1.fc45",
    "rpm:orbylis-granite7-devel": "7.9.0 6.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
-   "rpm:zlib-ng-compat-devel": "2.3.3 6.fc45"
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
   },
   "com.github.dbhowell.peeq": {
    "libatk-1.0.so.0": "41cffa846cb91fcf",
@@ -675,13 +688,27 @@
    "libreadline.so.8": "bd2a51e020d94e0f",
    "libssl.so.4": "e9963607d1314496",
    "libxml2.so.16": "06b1884fd69ed14a",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gee-0.8": "d06bdd07cd343a82",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
    "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
    "pkgconfig:granite": "00b985e848583aff",
    "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
-   "pkgconfig:json-glib-1.0": "402e32413d24a7f2"
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libxml2-devel": "2.15.4 1.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:xz-devel": "5.8.3 2.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
   },
   "com.github.dcharles525.crypt": {},
   "com.github.donadigo.appeditor": {
@@ -881,7 +908,7 @@
    "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
    "libportal-gtk3.so.1": "b84370efc10d8c3e",
    "libportal.so.1": "dc78a955cd42638e",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:ayatana-appindicator3-0.1": "422a3e42cd028816",
    "pkgconfig:gee-0.8": "d06bdd07cd343a82",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
@@ -931,7 +958,7 @@
    "libpython3.15.so.1.0": "6d29a5273f1b0dbd",
    "libstdc++.so.6": "baa3610188cd93ce",
    "libxcb.so.1": "cd800f594475187f",
-   "libz.so.1": "bcc97bb783dd4986"
+   "libz.so.1": "d72b65442532bbd8"
   },
   "com.github.hezral.keystrokes": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -1077,7 +1104,7 @@
    "libm.so.6": "ca0506c905983263",
    "libsoup-2.4.so.1": "d86354016941b3ee",
    "libstdc++.so.6": "baa3610188cd93ce",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gee-0.8": "d06bdd07cd343a82",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
@@ -1105,7 +1132,7 @@
    "rpm:libsoup-devel": "2.74.3 12.fc45",
    "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
-   "rpm:zlib-ng-compat-devel": "2.3.3 6.fc45"
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
   },
   "com.github.malothebault.trivia": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -1437,7 +1464,7 @@
    "libtiff.so.6": "82880a014a9d8876",
    "libwebp.so.7": "bcac506c18925c85",
    "libwebpmux.so.3": "0332caf47c7701ac",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gdk-pixbuf-2.0": "c650a342afe5718a",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
@@ -1445,7 +1472,35 @@
    "pkgconfig:granite": "00b985e848583aff",
    "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
    "pkgconfig:libhandy-1": "6359e71106b6091c",
-   "pkgconfig:libportal": "777566b5b8695eb9"
+   "pkgconfig:libportal": "777566b5b8695eb9",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:bzip2-devel": "1.0.8 24.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:freetype-devel": "2.14.3 3.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:giflib-devel": "6.1.3 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libX11-devel": "1.8.13 3.fc45",
+   "rpm:libXcomposite-devel": "0.4.6 8.fc45",
+   "rpm:libXext-devel": "1.3.6 6.fc45",
+   "rpm:libXfixes-devel": "6.0.1 8.fc45",
+   "rpm:libarchive-devel": "3.8.9 2.fc45",
+   "rpm:libcurl-devel": "8.21.0 13.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libhandy-devel": "1.8.3 16.fc45",
+   "rpm:libjpeg-turbo-devel": "3.1.4.1 2.fc45",
+   "rpm:libpng-devel": "1.6.59 1.fc45",
+   "rpm:libportal-devel": "0.11.0 2.orbylis1.fc45",
+   "rpm:libtiff-devel": "4.7.2 3.fc45",
+   "rpm:libwebp-devel": "1.6.0 4.fc45",
+   "rpm:openjpeg-devel": "2.5.4 5.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:xorg-x11-proto-devel": "2025.1 3.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
   },
   "com.github.rkoesters.xkcd-gtk": {
    "libatk-1.0.so.0": "41cffa846cb91fcf",
@@ -1464,7 +1519,7 @@
    "libpango-1.0.so.0": "4b3e962630ed49a7",
    "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
    "libresolv.so.2": "2a3b62ae9e753603",
-   "libz.so.1": "bcc97bb783dd4986"
+   "libz.so.1": "d72b65442532bbd8"
   },
   "com.github.ryonakano.atlas": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
@@ -1659,7 +1714,7 @@
    "libreadline.so.8": "bd2a51e020d94e0f",
    "libsndfile.so.1": "b170f032b456cae0",
    "libstdc++.so.6": "baa3610188cd93ce",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
    "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
@@ -1668,7 +1723,34 @@
    "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
    "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
    "pkgconfig:libhandy-1": "6359e71106b6091c",
-   "pkgconfig:libsoup-2.4": "730ee5133c47df64"
+   "pkgconfig:libsoup-2.4": "730ee5133c47df64",
+   "rpm:alsa-lib-devel": "1.2.16.1 2.fc45",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:dbus-devel": "1.16.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gstreamer1-devel": "1.28.10 1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:ladspa-devel": "1.17 10.fc45",
+   "rpm:lash-devel": "0.5.4 60.fc45",
+   "rpm:libX11-devel": "1.8.13 3.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libhandy-devel": "1.8.3 16.fc45",
+   "rpm:libinstpatch-devel": "1.1.8 1.fc45",
+   "rpm:libsndfile-devel": "1.2.2 12.fc45",
+   "rpm:libuuid-devel": "2.42.4 1.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:pipewire-jack-audio-connection-kit-devel": "1.6.12 1.fc45",
+   "rpm:pulseaudio-libs-devel": "17.0 11.fc45",
+   "rpm:readline-devel": "8.3 6.fc45",
+   "rpm:sdl2-compat-devel": "2.32.76 1.fc45",
+   "rpm:systemd-devel": "262.2 1.fc45",
+   "rpm:xorg-x11-proto-devel": "2025.1 3.fc45"
   },
   "com.github.subhadeepjasu.pebbles": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
@@ -1689,7 +1771,7 @@
    "libpython3.15.so.1.0": "6d29a5273f1b0dbd",
    "libsoup-3.0.so.0": "bd94cfb747e6277b",
    "libstdc++.so.6": "baa3610188cd93ce",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gee-0.8": "d06bdd07cd343a82",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
@@ -1735,7 +1817,7 @@
    "libpython3.15.so.1.0": "6d29a5273f1b0dbd",
    "libsoup-2.4.so.1": "d86354016941b3ee",
    "libxml2.so.16": "06b1884fd69ed14a",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:avahi-gobject": "f65ee8ce001957ca",
    "pkgconfig:dbus-1": "23f593fcc2833090",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
@@ -1745,7 +1827,23 @@
    "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
    "pkgconfig:libsoup-2.4": "730ee5133c47df64",
    "pkgconfig:libxml-2.0": "d667fef367fc34f6",
-   "pkgconfig:python-3.15": "48499d0a58c8f911"
+   "pkgconfig:python-3.15": "48499d0a58c8f911",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:dbus-devel": "1.16.6 1.fc45",
+   "rpm:gdbm-devel": "1.23 12.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libsoup-devel": "2.74.3 12.fc45",
+   "rpm:libxml2-devel": "2.15.4 1.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:python3-devel": "3.15.3 1.fc45",
+   "rpm:python3-libs": "3.15.3 1.fc45"
   },
   "com.github.tenderowl.frog": {
    "libICE.so.6": "88b8ba3dff10884b",
@@ -1771,8 +1869,20 @@
    "libwebpdemux.so.2": "5431c5e99158974e",
    "libwebpmux.so.3": "0332caf47c7701ac",
    "libxcb.so.1": "cd800f594475187f",
-   "libz.so.1": "bcc97bb783dd4986",
-   "pkgconfig:gio-2.0": "f82c8a7710f47420"
+   "libz.so.1": "d72b65442532bbd8",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "rpm:giflib-devel": "6.1.3 3.fc45",
+   "rpm:libX11-devel": "1.8.13 3.fc45",
+   "rpm:libXext-devel": "1.3.6 6.fc45",
+   "rpm:libarchive-devel": "3.8.9 2.fc45",
+   "rpm:libcurl-devel": "8.21.0 13.fc45",
+   "rpm:libjpeg-turbo-devel": "3.1.4.1 2.fc45",
+   "rpm:libpng-devel": "1.6.59 1.fc45",
+   "rpm:libtiff-devel": "4.7.2 3.fc45",
+   "rpm:libwebp-devel": "1.6.0 4.fc45",
+   "rpm:openjpeg-devel": "2.5.4 5.fc45",
+   "rpm:xorg-x11-proto-devel": "2025.1 3.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
   },
   "com.github.tenderowl.norka": {
    "libatk-1.0.so.0": "41cffa846cb91fcf",
@@ -1794,12 +1904,21 @@
    "libpython3.15.so.1.0": "6d29a5273f1b0dbd",
    "libxml2.so.16": "06b1884fd69ed14a",
    "libxslt.so.1": "bf41353f8127236f",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:gtksourceview-5": "d63119a5e39a4c80",
-   "pkgconfig:libadwaita-1": "52499630798821ca"
+   "pkgconfig:libadwaita-1": "52499630798821ca",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:enchant2-devel": "2.8.22 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libicu-devel": "78.3 9.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "com.github.tenderowl.turtle": {
    "libpython3.15.so.1.0": "6d29a5273f1b0dbd",
@@ -1906,7 +2025,7 @@
    "libdbus-1.so.3": "7019553d7c11e56f",
    "libdl.so.2": "0be536daee3c0f3c",
    "libexpat.so.1": "cd93d67beb0d6922",
-   "libgbm.so.1": "a2ad86fb34461053",
+   "libgbm.so.1": "292ca1e0b36a644b",
    "libgcc_s.so.1": "91e0dd0a46dcb5ab",
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
@@ -1925,6 +2044,100 @@
    "libxcb.so.1": "cd800f594475187f",
    "libxkbcommon.so.0": "e26f44dd67b57cc2"
   },
+  "com.obsproject.Studio": {
+   "libEGL.so.1": "993f6455b9cc6619",
+   "libGLX.so.0": "c218f297ac5dd710",
+   "libOpenGL.so.0": "cb95c8bf78f50159",
+   "libQt6Core.so.6": "b8b89825e51340ca",
+   "libQt6DBus.so.6": "789a1d1fbf306656",
+   "libQt6Gui.so.6": "df00a7d32700852e",
+   "libQt6Network.so.6": "04194d3586cd8194",
+   "libQt6Svg.so.6": "f3175aab3351df0a",
+   "libQt6Widgets.so.6": "4527b36c80991d2d",
+   "libQt6Xml.so.6": "872dc5c2e1a82255",
+   "libX11-xcb.so.1": "96fc7b6c0b80dca3",
+   "libX11.so.6": "1d2e454493d37a1e",
+   "libavcodec.so.63": "1a3d2329c3b0a2fb",
+   "libavdevice.so.63": "92a60d881d30f129",
+   "libavformat.so.63": "5dc1297cf4b46e4f",
+   "libavutil.so.61": "2411dadf690ed13b",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcef.so": "",
+   "libcurl.so.4": "d859f807d730e47d",
+   "libdrm.so.2": "d122dee648037896",
+   "libfdk-aac.so.2": "b5c5af32113610c4",
+   "libfontconfig.so.1": "1b0a7e9479518518",
+   "libfreetype.so.6": "c75ae8b7eeff3528",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgnutls.so.30": "0fb6693b837fcb7b",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libjack.so.0": "6d3953f6d4d69a28",
+   "libjansson.so.4": "08e49a5f0ede71d9",
+   "libm.so.6": "ca0506c905983263",
+   "libnettle.so.8": "16195f453705b53a",
+   "libnice.so.10": "aef1809223324a95",
+   "libpci.so.3": "20669caa5c647d8c",
+   "libpipewire-0.3.so.0": "339a8af32eeda6ec",
+   "libpulse.so.0": "2e1cecc0bb1ff69a",
+   "libpython3.15.so.1.0": "6d29a5273f1b0dbd",
+   "librist.so.4": "85e4e2d19c1dc9ba",
+   "libspeexdsp.so.1": "edb590fb9ff0580d",
+   "libsrt.so.1.5": "cb578898523c5946",
+   "libsrtp2.so.1": "a37883588da32a4a",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "libswresample.so.7": "37fb113b252e6088",
+   "libswscale.so.10": "6c99efc1bfd8735c",
+   "libudev.so.1": "cada9c8fd68f2a02",
+   "libuuid.so.1": "be9b46a14a7200ef",
+   "libv4l2.so.0": "c75efc655cbf3957",
+   "libva-drm.so.2": "50b75ba2032a02f6",
+   "libva.so.2": "2cd1d4893704cefc",
+   "libvpl.so.2": "2237f836a50eddd1",
+   "libwayland-client.so.0": "7d7724511688fa71",
+   "libwayland-egl.so.1": "909ad1caa4a344f8",
+   "libxcb-composite.so.0": "4dffdd4d0e3ddd28",
+   "libxcb-randr.so.0": "8bb404fae3a6ed45",
+   "libxcb-shm.so.0": "e96fbcba1569948a",
+   "libxcb-xfixes.so.0": "78058191e6dc5c6c",
+   "libxcb-xinerama.so.0": "646a5afb29b13c04",
+   "libxcb-xinput.so.0": "bbed5fc7671a4202",
+   "libxcb.so.1": "cd800f594475187f",
+   "libxkbcommon.so.0": "e26f44dd67b57cc2",
+   "libz.so.1": "d72b65442532bbd8",
+   "rpm:fontconfig-devel": "2.18.4 1.fc45",
+   "rpm:freetype-devel": "2.14.3 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:libX11-devel": "1.8.13 3.fc45",
+   "rpm:libavcodec-free-devel": "9.0.3 1.fc45",
+   "rpm:libavdevice-free-devel": "9.0.3 1.fc45",
+   "rpm:libavfilter-free-devel": "9.0.3 1.fc45",
+   "rpm:libavformat-free-devel": "9.0.3 1.fc45",
+   "rpm:libavutil-free-devel": "9.0.3 1.fc45",
+   "rpm:libcurl-devel": "8.21.0 13.fc45",
+   "rpm:libdrm-devel": "2.4.134 2.fc45",
+   "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1",
+   "rpm:libswresample-free-devel": "9.0.3 1.fc45",
+   "rpm:libswscale-free-devel": "9.0.3 1.fc45",
+   "rpm:libuuid-devel": "2.42.4 1.fc45",
+   "rpm:libv4l-devel": "1.32.0 4.fc45",
+   "rpm:libva-devel": "2.24.1 2.fc45",
+   "rpm:libxcb-devel": "1.17.0 8.fc45",
+   "rpm:libxkbcommon-devel": "1.13.1 4.fc45",
+   "rpm:pciutils-devel": "3.15.0 2.fc45",
+   "rpm:pipewire-devel": "1.6.12 1.fc45",
+   "rpm:pipewire-jack-audio-connection-kit-devel": "1.6.12 1.fc45",
+   "rpm:pulseaudio-libs-devel": "17.0 11.fc45",
+   "rpm:python3-devel": "3.15.3 1.fc45",
+   "rpm:python3-libs": "3.15.3 1.fc45",
+   "rpm:speexdsp-devel": "1.2.1 11.fc45",
+   "rpm:systemd-devel": "262.2 1.fc45",
+   "rpm:vulkan-headers": "1.4.363.0 1.fc45",
+   "rpm:wayland-devel": "1.26.0 3.fc45",
+   "rpm:xorg-x11-proto-devel": "2025.1 3.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
+  },
   "com.slack.Slack": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgcc_s.so.1": "91e0dd0a46dcb5ab",
@@ -1932,7 +2145,7 @@
    "liblzma.so.5": "1d6722b63c8d4cca",
    "liblzo2.so.2": "d4e4b71879ed955a",
    "libm.so.6": "ca0506c905983263",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "libzstd.so.1": "b706a8be84f39a47"
   },
   "com.spotify.Client": {
@@ -1948,7 +2161,7 @@
    "libva-x11.so.2": "1f86dff1f06d6a51",
    "libva.so.2": "2cd1d4893704cefc",
    "libvdpau.so.1": "0485b9977bef45cb",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "libzstd.so.1": "b706a8be84f39a47"
   },
   "com.valvesoftware.Steam": {
@@ -1985,7 +2198,7 @@
    "libepoxy.so.0": "9ad94bc4fdb2a6f3",
    "libfmt.so.12": "8f5dd82d10854d79",
    "libfreetype.so.6": "c75ae8b7eeff3528",
-   "libgbm.so.1": "a2ad86fb34461053",
+   "libgbm.so.1": "292ca1e0b36a644b",
    "libgcc_s.so.1": "91e0dd0a46dcb5ab",
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
@@ -2022,10 +2235,19 @@
    "libxcb.so.1": "cd800f594475187f",
    "libxkbcommon.so.0": "e26f44dd67b57cc2",
    "libxshmfence.so.1": "5d642baab261c1f2",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "libzstd.so.1": "b706a8be84f39a47",
    "pkgconfig:libudev": "f1ce68b271766378",
-   "pkgconfig:libusb-1.0": "f254d04b7b204155"
+   "pkgconfig:libusb-1.0": "f254d04b7b204155",
+   "rpm:libX11-devel": "1.8.13 3.fc45",
+   "rpm:libXrandr-devel": "1.5.4 8.fc45",
+   "rpm:libXrender-devel": "0.9.12 5.fc45",
+   "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1",
+   "rpm:libusb1-devel": "1.0.30 2.fc45",
+   "rpm:libxcb-devel": "1.17.0 8.fc45",
+   "rpm:systemd-devel": "262.2 1.fc45",
+   "rpm:vulkan-headers": "1.4.363.0 1.fc45",
+   "rpm:xorg-x11-proto-devel": "2025.1 3.fc45"
   },
   "dev.mysh.valapad": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -2191,7 +2413,7 @@
    "libssl.so.4": "e9963607d1314496",
    "libxml2.so.16": "06b1884fd69ed14a",
    "libxslt.so.1": "bf41353f8127236f",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "libzstd.so.1": "b706a8be84f39a47",
    "pkgconfig:gee-0.8": "d06bdd07cd343a82",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
@@ -2202,7 +2424,21 @@
    "pkgconfig:gtksourceview-4": "a80cba0d9faece2c",
    "pkgconfig:libsecret-1": "e386683928f229de",
    "pkgconfig:libssh2": "30c5e2c405f632bd",
-   "pkgconfig:libxml-2.0": "d667fef367fc34f6"
+   "pkgconfig:libxml-2.0": "d667fef367fc34f6",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:gtksourceview4-devel": "4.8.4 13.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libsecret-devel": "0.21.8.2 2.fc45",
+   "rpm:libssh2-devel": "1.11.1 10.fc45",
+   "rpm:libxml2-devel": "2.15.4 1.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "io.github.ellie_commons.taxi": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
@@ -2320,7 +2556,7 @@
    "libsoup-3.0.so.0": "bd94cfb747e6277b",
    "libssl.so.4": "e9963607d1314496",
    "libwingpanel-9.so.0": "dfde64724dcabdc3",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:gio-unix-2.0": "288b5f0cc7faa107",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
@@ -2584,7 +2820,7 @@
    "libva.so.2": "2cd1d4893704cefc",
    "libvdpau.so.1": "0485b9977bef45cb",
    "libvulkan.so.1": "d5fd34e8b0dd6e67",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "rpm:bzip2-devel": "1.0.8 24.fc45",
    "rpm:cairo-devel": "1.18.6 1.fc45",
    "rpm:dbus-devel": "1.16.6 1.fc45",
@@ -2612,7 +2848,7 @@
    "rpm:wayland-devel": "1.26.0 3.fc45",
    "rpm:xorg-x11-proto-devel": "2025.1 3.fc45",
    "rpm:xz-devel": "5.8.3 2.fc45",
-   "rpm:zlib-ng-compat-devel": "2.3.3 6.fc45"
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
   },
   "io.github.wpkelso.slate": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -2681,7 +2917,7 @@
    "libfmt.so.12": "8f5dd82d10854d79",
    "libfontconfig.so.1": "1b0a7e9479518518",
    "libfreetype.so.6": "c75ae8b7eeff3528",
-   "libgbm.so.1": "a2ad86fb34461053",
+   "libgbm.so.1": "292ca1e0b36a644b",
    "libgcc_s.so.1": "91e0dd0a46dcb5ab",
    "libgd.so.3": "70fa506f31430f97",
    "libgdk-3.so.0": "3734c761eebf0ba3",
@@ -2765,7 +3001,7 @@
    "libxshmfence.so.1": "5d642baab261c1f2",
    "libxslt.so.1": "bf41353f8127236f",
    "libyaml-0.so.2": "efa649ee3bd3765f",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "libzstd.so.1": "b706a8be84f39a47"
   },
   "org.flatpak.Builder": {
@@ -2798,7 +3034,7 @@
    "libwayland-client.so.0": "7d7724511688fa71",
    "libxml2.so.16": "06b1884fd69ed14a",
    "libyaml-0.so.2": "efa649ee3bd3765f",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "libzstd.so.1": "b706a8be84f39a47"
   },
   "org.gnome.Papers": {
@@ -3030,7 +3266,7 @@
    "libwavpack.so.1": "74a60a4b29c2b4d6",
    "libxml2.so.16": "06b1884fd69ed14a",
    "libxslt.so.1": "bf41353f8127236f",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:gio-unix-2.0": "288b5f0cc7faa107",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
@@ -3039,7 +3275,21 @@
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
    "pkgconfig:libarchive": "243dd373d60d2de8",
-   "pkgconfig:marble-9": "71e47cc442adbcee"
+   "pkgconfig:marble-9": "71e47cc442adbcee",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libarchive-devel": "3.8.9 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 20.fc45",
+   "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
+   "rpm:orbylis-marble9-devel": "27.0 23.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.calculator": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -3760,11 +4010,23 @@
    "libharfbuzz.so.0": "297d2ce5526b3a22",
    "libpango-1.0.so.0": "4b3e962630ed49a7",
    "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:granite": "00b985e848583aff",
    "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
-   "pkgconfig:libhandy-1": "6359e71106b6091c"
+   "pkgconfig:libhandy-1": "6359e71106b6091c",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:enchant2-devel": "2.8.22 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libhandy-devel": "1.8.3 16.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.tigervnc.vncviewer": {
    "libX11.so.6": "1d2e454493d37a1e",
@@ -3791,7 +4053,34 @@
    "libpng16.so.16": "fd35e695df31e880",
    "libstdc++.so.6": "baa3610188cd93ce",
    "libswscale.so.10": "6c99efc1bfd8735c",
-   "libz.so.1": "bcc97bb783dd4986"
+   "libz.so.1": "d72b65442532bbd8",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gmp-devel": "6.3.0 6.fc45",
+   "rpm:gnutls-devel": "3.8.14 1.fc45",
+   "rpm:gtest-devel": "1.17.0 3.fc45",
+   "rpm:libX11-devel": "1.8.13 3.fc45",
+   "rpm:libXdamage-devel": "1.1.6 8.fc45",
+   "rpm:libXext-devel": "1.3.6 6.fc45",
+   "rpm:libXfixes-devel": "6.0.1 8.fc45",
+   "rpm:libXi-devel": "1.8.4 1.fc45",
+   "rpm:libXrandr-devel": "1.5.4 8.fc45",
+   "rpm:libXrender-devel": "0.9.12 5.fc45",
+   "rpm:libXtst-devel": "1.2.5 5.fc45",
+   "rpm:libavcodec-free-devel": "9.0.3 1.fc45",
+   "rpm:libavutil-free-devel": "9.0.3 1.fc45",
+   "rpm:libjpeg-turbo-devel": "3.1.4.1 2.fc45",
+   "rpm:libpwquality-devel": "1.4.5 18.fc45",
+   "rpm:libselinux-devel": "3.11 5.fc45",
+   "rpm:libswscale-free-devel": "9.0.3 1.fc45",
+   "rpm:libuuid-devel": "2.42.4 1.fc45",
+   "rpm:libxkbcommon-devel": "1.13.1 4.fc45",
+   "rpm:nettle-devel": "4.0 5.fc45",
+   "rpm:pipewire-devel": "1.6.12 1.fc45",
+   "rpm:pixman-devel": "0.46.2 4.fc45",
+   "rpm:systemd-devel": "262.2 1.fc45",
+   "rpm:wayland-devel": "1.26.0 3.fc45",
+   "rpm:xorg-x11-proto-devel": "2025.1 3.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
   },
   "org.videolan.VLC": {
    "libEGL.so.1": "993f6455b9cc6619",
@@ -3992,7 +4281,7 @@
    "libvmaf.so.3": "3c827f43ed623227",
    "libvorbis.so.0": "9c7e60da7bb76c0d",
    "libvorbisenc.so.2": "308e5409b03cd63d",
-   "libvpl.so.2": "2efdeb019c213030",
+   "libvpl.so.2": "2237f836a50eddd1",
    "libvpx.so.12": "adecc614134bc4ac",
    "libxcb-composite.so.0": "4dffdd4d0e3ddd28",
    "libxcb-keysyms.so.1": "04a632992bae6ad4",
@@ -4001,7 +4290,7 @@
    "libxcb-xv.so.0": "488c6b43bc8faf84",
    "libxcb.so.1": "cd800f594475187f",
    "libxml2.so.16": "06b1884fd69ed14a",
-   "libz.so.1": "bcc97bb783dd4986",
+   "libz.so.1": "d72b65442532bbd8",
    "libzstd.so.1": "b706a8be84f39a47",
    "libzvbi.so.0": "426784b7cb3fd71b",
    "rpm:abseil-cpp-devel": "20260526.0 3.fc45",
@@ -4067,7 +4356,7 @@
    "rpm:taglib-devel": "2.3.2 3.fc45",
    "rpm:xcb-util-keysyms-devel": "0.4.1 10.fc45",
    "rpm:xorg-x11-proto-devel": "2025.1 3.fc45",
-   "rpm:zlib-ng-compat-devel": "2.3.3 6.fc45"
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
   },
   "org.xodusgaming.nexus": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
@@ -4193,12 +4482,7 @@
    "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1"
   }
  },
- "failed": {
-  "com.obsproject.Studio": {
-   "fp": "e114a9877543b2d5e5f7f8536baf993cdbbb9a40f78108dd21c955909110a507",
-   "key": "5c7e065d5724090b2f13a6d271f3cc4236b8e6b8:21cfbc2d0b25:2952bf3c36d8decc"
-  }
- },
+ "failed": {},
  "fedora": {
   "com.epicgames.launcher": {
    "modules": [
@@ -4279,6 +4563,27 @@
     "intltool": "intltool 0.51.0 45.fc45"
    }
   },
+  "com.github.akiraux.akira": {
+   "modules": [
+    {
+     "name": "goocanvas",
+     "sources": [
+      {
+       "url": "https://gitlab.gnome.org/GNOME/goocanvas"
+      }
+     ]
+    },
+    {
+     "name": "akira",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "com.github.bcedu.valasimplehttpserver": {
    "modules": [
     {
@@ -4344,6 +4649,43 @@
    "replaced": {
     "libevent": "libevent 2.1.13 1.fc45, libevent-devel 2.1.13 1.fc45"
    }
+  },
+  "com.github.dbhowell.peeq": {
+   "modules": [
+    {
+     "name": "gtksourceview",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/gtksourceview/3.24/gtksourceview-3.24.11.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libxml2",
+     "sources": [
+      {
+       "url": "http://xmlsoft.org/sources/libxml2-2.9.12.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "postgresql-13.3",
+     "sources": [
+      {
+       "url": "https://ftp.postgresql.org/pub/source/v13.3/postgresql-13.3.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "peeq",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
   },
   "com.github.gabutakut.gabutdm": {
    "modules": [
@@ -4542,6 +4884,53 @@
     "libxt-dev": "libXt 1.3.1 5.fc45, libXt-devel 1.3.1 5.fc45"
    }
   },
+  "com.github.hezral.inspektor": {
+   "modules": [
+    {
+     "name": "exiftool",
+     "sources": []
+    },
+    {
+     "name": "exiftool",
+     "sources": [
+      {
+       "tag": "12.30",
+       "url": "https://github.com/exiftool/exiftool.git"
+      }
+     ]
+    },
+    {
+     "name": "perl",
+     "sources": [
+      {
+       "tag": "v5.34.0",
+       "url": "https://github.com/Perl/perl5.git"
+      }
+     ]
+    },
+    {
+     "name": "attr",
+     "sources": [
+      {
+       "url": "https://git.savannah.nongnu.org/git/attr.git"
+      }
+     ]
+    },
+    {
+     "name": "opencv-python",
+     "sources": []
+    },
+    {
+     "name": "inspektor",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "com.github.hezral.stashed": {
    "modules": [
     {
@@ -4678,6 +5067,231 @@
     "libsoup": "libsoup 2.74.3 12.fc45, libsoup-devel 2.74.3 12.fc45"
    }
   },
+  "com.github.rajsolai.textsnatcher": {
+   "modules": [
+    {
+     "name": "libportal",
+     "sources": [
+      {
+       "url": "https://github.com/flatpak/libportal/releases/download/0.5/libportal-0.5.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "tesseract",
+     "sources": [
+      {
+       "url": "https://github.com/tesseract-ocr/tesseract/archive/4.1.1.tar.gz"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/jpn.traineddata"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/rus.traineddata"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/fra.traineddata"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/ara.traineddata"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/chi_sim.traineddata"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/spa.traineddata"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/tur.traineddata"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/nld.traineddata"
+      },
+      {
+       "url": "https://github.com/tesseract-ocr/tessdata_best/raw/main/deu.traineddata"
+      }
+     ]
+    },
+    {
+     "name": "leptonica",
+     "sources": [
+      {
+       "url": "https://github.com/DanBloomberg/leptonica/releases/download/1.79.0/leptonica-1.79.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libbsd",
+     "sources": [
+      {
+       "url": "https://libbsd.freedesktop.org/releases/libbsd-0.9.1.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "imlib2",
+     "sources": [
+      {
+       "url": "https://github.com/kkoudev/imlib2.git"
+      }
+     ]
+    },
+    {
+     "name": "scrot",
+     "sources": [
+      {
+       "url": "https://github.com/resurrecting-open-source-projects/scrot/archive/refs/tags/1.7.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "com.github.rajsolai.textsnatcher",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "libportal": "libportal 0.11.0 2.orbylis1.fc45, libportal-devel 0.11.0 2.orbylis1.fc45, libportal-gtk4 0.11.0 2.orbylis1.fc45, libportal-gtk4-devel 0.11.0 2.orbylis1.fc45"
+   }
+  },
+  "com.github.rkoesters.xkcd-gtk": {
+   "modules": [
+    {
+     "name": "com.github.rkoesters.xkcd-gtk",
+     "sources": [
+      {
+       "path": "."
+      },
+      {
+       "path": "flatpak/modules.txt"
+      },
+      {
+       "url": "https://go.dev/dl/go1.25.1.linux-amd64.tar.gz"
+      },
+      {
+       "url": "https://go.dev/dl/go1.25.1.linux-arm64.tar.gz"
+      },
+      {
+       "tag": "v2.4.5",
+       "url": "https://github.com/RoaringBitmap/roaring.git"
+      },
+      {
+       "tag": "v1.22.0",
+       "url": "https://github.com/bits-and-blooms/bitset.git"
+      },
+      {
+       "tag": "v2.5.3",
+       "url": "https://github.com/blevesearch/bleve.git"
+      },
+      {
+       "tag": "v1.2.8",
+       "url": "https://github.com/blevesearch/bleve_index_api.git"
+      },
+      {
+       "tag": "v0.2.4",
+       "url": "https://github.com/blevesearch/geo.git"
+      },
+      {
+       "tag": "v1.0.3",
+       "url": "https://github.com/blevesearch/go-porterstemmer.git"
+      },
+      {
+       "tag": "v0.1.1",
+       "url": "https://github.com/blevesearch/gtreap.git"
+      },
+      {
+       "tag": "v1.0.4",
+       "url": "https://github.com/blevesearch/mmap-go.git"
+      },
+      {
+       "tag": "v2.3.10",
+       "url": "https://github.com/blevesearch/scorch_segment_api.git"
+      },
+      {
+       "tag": "v0.9.1",
+       "url": "https://github.com/blevesearch/segment.git"
+      },
+      {
+       "tag": "v0.9.0",
+       "url": "https://github.com/blevesearch/snowballstem.git"
+      },
+      {
+       "tag": "v1.0.2",
+       "url": "https://github.com/blevesearch/upsidedown_store_api.git"
+      },
+      {
+       "tag": "v1.1.0",
+       "url": "https://github.com/blevesearch/vellum.git"
+      },
+      {
+       "tag": "v11.4.2",
+       "url": "https://github.com/blevesearch/zapx.git"
+      },
+      {
+       "tag": "v12.4.2",
+       "url": "https://github.com/blevesearch/zapx.git"
+      },
+      {
+       "tag": "v13.4.2",
+       "url": "https://github.com/blevesearch/zapx.git"
+      },
+      {
+       "tag": "v14.4.2",
+       "url": "https://github.com/blevesearch/zapx.git"
+      },
+      {
+       "tag": "v15.4.2",
+       "url": "https://github.com/blevesearch/zapx.git"
+      },
+      {
+       "tag": "v16.2.4",
+       "url": "https://github.com/blevesearch/zapx.git"
+      },
+      {
+       "tag": "v1.18.1",
+       "url": "https://github.com/emirpasic/gods.git"
+      },
+      {
+       "tag": "v1.3.2",
+       "url": "https://github.com/golang/protobuf.git"
+      },
+      {
+       "tag": "v0.0.4",
+       "url": "https://github.com/golang/snappy.git"
+      },
+      {
+       "url": "https://github.com/gotk3/gotk3.git"
+      },
+      {
+       "url": "https://github.com/json-iterator/go.git"
+      },
+      {
+       "tag": "v0.0.1",
+       "url": "https://github.com/rkoesters/xdg.git"
+      },
+      {
+       "tag": "v1.4.0",
+       "url": "https://github.com/rkoesters/xkcd.git"
+      },
+      {
+       "tag": "v1.4.3",
+       "url": "https://github.com/etcd-io/bbolt.git"
+      },
+      {
+       "tag": "v0.29.0",
+       "url": "https://go.googlesource.com/sys.git"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "com.github.ryonakano.pinit": {
    "modules": [
     {
@@ -4701,6 +5315,94 @@
    "replaced": {
     "blueprint-compiler": "blueprint-compiler 0.22.2 1.fc45"
    }
+  },
+  "com.github.subhadeepjasu.ensembles": {
+   "modules": [
+    {
+     "name": "lv2",
+     "sources": [
+      {
+       "url": "https://lv2plug.in/spec/lv2-1.18.2.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "lilv",
+     "sources": [
+      {
+       "url": "https://download.drobilla.net/lilv-0.24.12.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "serd",
+     "sources": [
+      {
+       "url": "https://download.drobilla.net/serd-0.30.10.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "sord",
+     "sources": [
+      {
+       "url": "https://download.drobilla.net/sord-0.16.8.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "sratom",
+     "sources": [
+      {
+       "url": "https://download.drobilla.net/sratom-0.6.8.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "suil",
+     "sources": [
+      {
+       "url": "http://download.drobilla.net/suil-0.10.10.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "fluidsynth",
+     "sources": [
+      {
+       "url": "https://github.com/FluidSynth/fluidsynth/archive/v2.2.4.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "portmidi",
+     "sources": [
+      {
+       "url": "https://sourceforge.net/projects/portmedia/files/portmidi/217/portmidi-src-217.zip"
+      },
+      {
+       "path": "patches/portmidi-no-java.patch"
+      }
+     ]
+    },
+    {
+     "name": "ensembles",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    },
+    {
+     "name": "ensemblesGMSoundfonts",
+     "sources": [
+      {
+       "url": "https://gitlab.com/SubhadeepJasu/ensemblesgmsoundfont/-/archive/v0.0.3/ensemblesgmsoundfont-v0.0.3.tar.gz"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
   },
   "com.github.subhadeepjasu.pebbles": {
    "modules": [
@@ -4790,6 +5492,321 @@
    "replaced": {
     "blueprint-compiler": "blueprint-compiler 0.22.2 1.fc45"
    }
+  },
+  "com.github.syfds.soundy": {
+   "modules": [
+    {
+     "name": "python-dbus",
+     "sources": [
+      {
+       "url": "https://dbus.freedesktop.org/releases/dbus-python/dbus-python-1.2.16.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libnss-mdns",
+     "sources": [
+      {
+       "tag": "v0.14.1",
+       "url": "https://github.com/lathiat/nss-mdns"
+      }
+     ]
+    },
+    {
+     "name": "avahi",
+     "sources": [
+      {
+       "tag": "v0.8",
+       "url": "https://github.com/lathiat/avahi"
+      }
+     ]
+    },
+    {
+     "name": "soundy",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "com.github.tenderowl.frog": {
+   "modules": [
+    {
+     "name": "leptonica",
+     "sources": [
+      {
+       "url": "https://github.com/DanBloomberg/leptonica/releases/download/1.82.0/leptonica-1.82.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "tesseract",
+     "sources": [
+      {
+       "url": "https://github.com/tesseract-ocr/tesseract/archive/4.1.3.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python3-pydbus",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/58/56/3e84f2c1f2e39b9ea132460183f123af41e3b9c8befe222a35636baa6a5a/pydbus-0.6.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python3-pytesseract",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/a3/c9/d6e8903482bd6fb994c32722831d15842dd8b614f94ad9ca735807252671/pytesseract-0.3.8.tar.gz"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/7d/2a/2fc11b54e2742db06297f7fa7f420a0e3069fdcf0e4b57dfec33f0b08622/Pillow-8.4.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "zbar",
+     "sources": [
+      {
+       "url": "https://linuxtv.org/downloads/zbar/zbar-0.23.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "python3-pyzbar",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/46/7e/d2ad702facc47c0b3106a494f5dfbc3f296aab7a07dac05d1f30bdad0fab/pyzbar-0.1.8-py2.py3-none-any.whl"
+      }
+     ]
+    },
+    {
+     "name": "frog",
+     "sources": [
+      {
+       "path": ".."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "com.github.tenderowl.norka": {
+   "modules": [
+    {
+     "name": "gtksourceview",
+     "sources": [
+      {
+       "tag": "4.8.2",
+       "url": "https://gitlab.gnome.org/GNOME/gtksourceview.git"
+      }
+     ]
+    },
+    {
+     "name": "gspell",
+     "sources": [
+      {
+       "url": "https://gitlab.gnome.org/GNOME/gspell/-/archive/1.9.1/gspell-1.9.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python3-markdown2",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/0a/81/35c38266bc53f8031fb3fd4c71ed4a69bb77cf8f00c3de0728e79fee76a9/markdown2-2.4.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python3-requests",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/2d/61/08076519c80041bc0ffa1a8af0cbd3bf3e2b62af10435d269a9d0f40564d/requests-2.27.1-py2.py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/37/45/946c02767aabb873146011e665728b680884cd8fe70dde973c640e45b775/certifi-2021.10.8-py2.py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/4e/b8/f5a25b22e803f0578e668daa33ba3701bb37858ec80e08a150bd7d2cf1b1/urllib3-1.26.8-py2.py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/84/3e/1037abe6498e65d645ce7a22d3402605d49a3b2c7f20c3abb027760da4f0/charset_normalizer-2.0.10-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/04/a2/d918dcd22354d8958fe113e1a3630137e0fc8b44859ade3063982eacd2a4/idna-3.3-py3-none-any.whl"
+      }
+     ]
+    },
+    {
+     "name": "python3-htmldocx",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/8f/da/c70fc2ce54c1d1ce7c16f9656589273a6c94cbbc8867b3a512618d977309/htmldocx-0.0.6-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/69/bf/f0f194d3379d3f3347478bd267f754fc68c11cbf2fe302a6ab69447b1417/beautifulsoup4-4.10.0-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/8b/a0/52729ce4aa026f31b74cc877be1d11e4ddeaa361dc7aebec148171644b33/python-docx-0.8.11.tar.gz"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/72/a6/fd01694427f1c3fcadfdc5f1de901b813b9ac756f0806ef470cfed1de281/soupsieve-2.3.1-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/84/74/4a97db45381316cd6e7d4b1eb707d7f60d38cb2985b5dfd7251a340404da/lxml-4.7.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "norka",
+     "sources": [
+      {
+       "url": "https://github.com/TenderOwl/Norka.git"
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "gtksourceview": "gtksourceview4 4.8.4 13.fc45, gtksourceview4-devel 4.8.4 13.fc45"
+   }
+  },
+  "com.mongodb.Compass": {
+   "modules": [
+    {
+     "name": "run",
+     "sources": [
+      {}
+     ]
+    },
+    {
+     "name": "compass",
+     "sources": [
+      {
+       "url": "https://github.com/mongodb-js/compass/releases/download/v1.55.0/mongodb-compass-1.55.0-linux-x64.tar.gz"
+      },
+      {
+       "path": "./com.mongodb.Compass.appdata.xml"
+      },
+      {
+       "path": "./icons/icon-256x256.png"
+      },
+      {
+       "path": "./icons/icon-128x128.png"
+      },
+      {
+       "path": "./icons/icon-64x64.png"
+      },
+      {
+       "path": "./mongodb-compass.desktop"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "com.obsproject.Studio": {
+   "modules": [
+    {
+     "name": "obs-deps-buildstream-base",
+     "sources": [
+      {
+       "url": "https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-base-x86_64-2026-09-24.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "obs-deps-buildstream-devel",
+     "sources": [
+      {
+       "url": "https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-devel-x86_64-2026-09-24.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "obs-deps-buildstream-devtools",
+     "sources": [
+      {
+       "url": "https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-devtools-x86_64-2026-09-24.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "obs-deps-buildstream-qt",
+     "sources": [
+      {
+       "url": "https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-qt-x86_64-2026-09-24.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "cef",
+     "sources": [
+      {
+       "url": "https://cdn-fastly.obsproject.com/downloads/cef_binary_7871_linux_x86_64_v2.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "obs",
+     "sources": [
+      {
+       "path": "../"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "com.slack.Slack": {
+   "modules": [
+    {
+     "name": "squashfs-tools",
+     "sources": [
+      {
+       "tag": "4.7.5",
+       "url": "https://github.com/plougher/squashfs-tools.git"
+      }
+     ]
+    },
+    {
+     "name": "lsb_release",
+     "sources": [
+      {
+       "tag": "v3.3",
+       "url": "https://github.com/thkukuk/lsb-release_os-release.git"
+      }
+     ]
+    },
+    {
+     "name": "slack",
+     "sources": [
+      {
+       "url": "https://api.snapcraft.io/api/v1/snaps/download/JUJH91Ved74jd4ZgJCpzMBtYbPOzTlsD_272.snap"
+      },
+      {
+       "path": "com.slack.Slack.metainfo.xml"
+      },
+      {
+       "path": "slack.desktop"
+      },
+      {
+       "path": "slack.sh"
+      },
+      {
+       "path": "slack.svg"
+      },
+      {}
+     ]
+    }
+   ],
+   "replaced": {}
   },
   "com.spotify.Client": {
    "modules": [
@@ -4906,6 +5923,234 @@
     "lzo": "lzo 2.10 17.fc45, lzo-devel 2.10 17.fc45"
    }
   },
+  "com.valvesoftware.Steam": {
+   "modules": [
+    {
+     "name": "modules",
+     "sources": []
+    },
+    {
+     "name": "zlib-ng",
+     "sources": [
+      {
+       "url": "https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.3.3.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "hwdata",
+     "sources": [
+      {
+       "tag": "v0.411",
+       "url": "https://github.com/vcrhonek/hwdata"
+      }
+     ]
+    },
+    {
+     "name": "usbutils",
+     "sources": [
+      {
+       "tag": "v019",
+       "url": "https://github.com/gregkh/usbutils"
+      }
+     ]
+    },
+    {
+     "name": "lsof",
+     "sources": [
+      {
+       "tag": "4.99.7",
+       "url": "https://github.com/lsof-org/lsof"
+      }
+     ]
+    },
+    {
+     "name": "rapidjson",
+     "sources": [
+      {
+       "url": "https://github.com/miloyip/rapidjson/archive/v1.1.0.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "discord-rpc",
+     "sources": []
+    },
+    {
+     "name": "xrandr",
+     "sources": [
+      {
+       "url": "https://xorg.freedesktop.org/archive/individual/app/xrandr-1.5.4.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libmd",
+     "sources": [
+      {
+       "url": "https://libbsd.freedesktop.org/releases/libmd-1.2.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libbsd",
+     "sources": [
+      {
+       "url": "https://libbsd.freedesktop.org/releases/libbsd-0.12.2.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "shared-library-guard",
+     "sources": []
+    },
+    {
+     "name": "py3cairo",
+     "sources": [
+      {
+       "url": "https://github.com/pygobject/pycairo/archive/refs/tags/v1.29.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "modules-32bit",
+     "sources": []
+    },
+    {
+     "name": "discord-rpc-32bit",
+     "sources": []
+    },
+    {
+     "name": "google-perfools",
+     "sources": [
+      {
+       "tag": "gperftools-2.18.1",
+       "url": "https://github.com/gperftools/gperftools.git"
+      }
+     ]
+    },
+    {
+     "name": "shared-library-guard-32bit",
+     "sources": []
+    },
+    {
+     "name": "python3-requirements",
+     "sources": []
+    },
+    {
+     "name": "python3-jsonschema",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/ce/81/9a91c0111ce1758c92516a3e44776920b579d9a7c09b2b06b642d4de3f0f/rpds_py-0.30.0-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl"
+      }
+     ]
+    },
+    {
+     "name": "python3-PyYAML",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python3-vdf",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/96/60/6456b687cf55cf60020dcd01f9bc51561c3cc84f05fd8e0feb71ce60f894/vdf-3.4-py2.py3-none-any.whl"
+      }
+     ]
+    },
+    {
+     "name": "python3-meson-python",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/1d/0b/da4851b1e2d9c40c9bd74c0abd94510a7d797da9ccde0a90e8953751ed4a/pyproject_metadata-0.11.0-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/df/b2/87e62e8c3e2f4b32e5fe99e0b86d576da1312593b39f47d8ceef365e95ed/packaging-26.2-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/16/7f/d1b0c65b267a1463d752b324f11d3470e30889daefc4b9ec83029bfa30b5/meson_python-0.19.0-py3-none-any.whl"
+      }
+     ]
+    },
+    {
+     "name": "python3-PyGObject",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/a2/80/09247a2be28af2c2240132a0af6c1005a2b1d089242b13a2cd782d2de8d7/pygobject-3.56.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "dotconf",
+     "sources": [
+      {
+       "url": "https://github.com/williamh/dotconf/archive/refs/tags/v1.4.1.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libspeechd",
+     "sources": [
+      {
+       "url": "https://github.com/brailcom/speechd/releases/download/0.12.1/speech-dispatcher-0.12.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "steam_wrapper",
+     "sources": [
+      {
+       "path": "steam_wrapper"
+      }
+     ]
+    },
+    {
+     "name": "steam",
+     "sources": [
+      {
+       "url": "https://repo.steampowered.com/steam/archive/stable/steam_1.0.0.87.tar.gz"
+      },
+      {
+       "path": "com.valvesoftware.Steam.metainfo.xml"
+      }
+     ]
+    },
+    {
+     "name": "steamcmd",
+     "sources": [
+      {
+       "url": "https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "platform-bootstrap",
+     "sources": [
+      {
+       "path": "resources"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "hr.from.josipantolis.life": {
    "modules": [
     {
@@ -4926,6 +6171,101 @@
     }
    ],
    "replaced": {}
+  },
+  "io.github.ellie_commons.sequeler": {
+   "modules": [
+    {
+     "name": "gtksourceview",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/gtksourceview/4.8/gtksourceview-4.8.4.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libgda",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/libgda/5.2/libgda-5.2.9.tar.xz"
+      },
+      {
+       "path": "build-aux/0001-Explicit-parameters-in-function-declaration.patch"
+      }
+     ]
+    },
+    {
+     "name": "postgresql-libs",
+     "sources": [
+      {
+       "url": "https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "jemalloc",
+     "sources": [
+      {
+       "url": "https://github.com/jemalloc/jemalloc/archive/5.4.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libaio",
+     "sources": [
+      {
+       "url": "https://codeberg.org/jmoyer/libaio/archive/libaio-0.3.113.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "mariadb",
+     "sources": [
+      {
+       "tag": "mariadb-13.1.1",
+       "url": "https://github.com/MariaDB/server.git"
+      }
+     ]
+    },
+    {
+     "name": "intltool",
+     "sources": [
+      {
+       "url": "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libssh2",
+     "sources": [
+      {
+       "url": "https://www.libssh2.org/download/libssh2-1.11.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libfiposix",
+     "sources": [
+      {
+       "url": "https://github.com/sionescu/libfixposix/archive/v0.5.1.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "sequeler",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "gtksourceview": "gtksourceview4 4.8.4 13.fc45, gtksourceview4-devel 4.8.4 13.fc45",
+    "intltool": "intltool 0.51.0 45.fc45",
+    "libaio": "libaio 0.3.111 24.fc45, libaio-devel 0.3.111 24.fc45",
+    "libssh2": "libssh2 1.11.1 10.fc45, libssh2-devel 1.11.1 10.fc45"
+   }
   },
   "io.github.ellie_commons.tomato": {
    "modules": [
@@ -5166,10 +6506,950 @@
    ],
    "replaced": {}
   },
+  "net.lutris.Lutris": {
+   "modules": [
+    {
+     "name": "qt5-15",
+     "sources": []
+    },
+    {
+     "name": "qt5-qtbase",
+     "sources": [
+      {
+       "url": "https://invent.kde.org/qt/qt/qtbase.git"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/net.lutris.Lutris/src/modules/patches/qtbase-avoid-hardcoding-kernel-version.patch"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/net.lutris.Lutris/src/modules/patches/qtbase-use-wayland-on-gnome.patch"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/net.lutris.Lutris/src/modules/patches/qtbase-revert-qstandardpaths-dont-change-permissions-on-xdg-runtime-dir.patch"
+      },
+      {},
+      {}
+     ]
+    },
+    {
+     "name": "qtwayland",
+     "sources": [
+      {
+       "url": "https://invent.kde.org/qt/qt/qtwayland.git"
+      }
+     ]
+    },
+    {
+     "name": "qtquickcontrols",
+     "sources": [
+      {
+       "url": "https://invent.kde.org/qt/qt/qtquickcontrols.git"
+      }
+     ]
+    },
+    {
+     "name": "qtx11extras",
+     "sources": [
+      {
+       "url": "https://invent.kde.org/qt/qt/qtx11extras.git"
+      }
+     ]
+    },
+    {
+     "name": "qt5-qttools",
+     "sources": [
+      {
+       "url": "https://invent.kde.org/qt/qt/qttools.git"
+      }
+     ]
+    },
+    {
+     "name": "qt3d",
+     "sources": [
+      {
+       "url": "https://invent.kde.org/qt/qt/qt3d.git"
+      }
+     ]
+    },
+    {
+     "name": "libbz2",
+     "sources": [
+      {
+       "url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "vulkan-tools",
+     "sources": [
+      {
+       "url": "https://github.com/KhronosGroup/Vulkan-Tools/archive/v1.3.297/Vulkan-Tools-1.3.297.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "volk",
+     "sources": [
+      {
+       "url": "https://github.com/zeux/volk/archive/vulkan-sdk-1.3.296.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "vulkan-headers",
+     "sources": [
+      {
+       "url": "https://github.com/KhronosGroup/Vulkan-Headers/archive/v1.3.297/Vulkan-Headers-v1.3.297.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "glu",
+     "sources": [
+      {
+       "url": "https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "glu-32bit",
+     "sources": [
+      {
+       "url": "https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "OpenCL",
+     "sources": [
+      {
+       "url": "https://github.com/KhronosGroup/OpenCL-Headers/archive/v2023.04.17/OpenCL-Headers-v2023.04.17.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libpcap",
+     "sources": [
+      {
+       "url": "http://www.tcpdump.org/release/libpcap-1.11.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libpcap-32bit",
+     "sources": [
+      {
+       "url": "http://www.tcpdump.org/release/libpcap-1.11.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "v4l2-utils",
+     "sources": [
+      {
+       "url": "https://linuxtv.org/downloads/v4l-utils/v4l-utils-1.20.0.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "v4l2-utils-32bit",
+     "sources": [
+      {
+       "url": "https://linuxtv.org/downloads/v4l-utils/v4l-utils-1.20.0.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "libgphoto2",
+     "sources": [
+      {
+       "url": "https://sourceforge.net/projects/gphoto/files/libgphoto/2.5.31/libgphoto2-2.5.31.tar.xz"
+      },
+      {
+       "path": "patches/libgphoto-gcc14.patch"
+      }
+     ]
+    },
+    {
+     "name": "libgphoto2-32bit",
+     "sources": [
+      {
+       "url": "https://sourceforge.net/projects/gphoto/files/libgphoto/2.5.31/libgphoto2-2.5.31.tar.xz"
+      },
+      {
+       "path": "patches/libgphoto-gcc14.patch"
+      }
+     ]
+    },
+    {
+     "name": "libcapi20",
+     "sources": [
+      {
+       "url": "http://deb.debian.org/debian/pool/main/libc/libcapi20-3/libcapi20-3_3.27.orig.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "libcapi20-32bit",
+     "sources": [
+      {
+       "url": "http://deb.debian.org/debian/pool/main/libc/libcapi20-3/libcapi20-3_3.27.orig.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "libvlc",
+     "sources": [
+      {
+       "url": "https://get.videolan.org/vlc/3.0.24/vlc-3.0.24.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libbsd",
+     "sources": [
+      {
+       "url": "https://libbsd.freedesktop.org/releases/libbsd-0.10.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libbsd-32bit",
+     "sources": [
+      {
+       "url": "https://libbsd.freedesktop.org/releases/libbsd-0.10.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "sndio11",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/universe/s/sndio/sndio_1.1.0.orig.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "sndio11-32bit",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/universe/s/sndio/sndio_1.1.0.orig.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "sndio15",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/universe/s/sndio/sndio_1.5.0.orig.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "sndio15-32bit",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/universe/s/sndio/sndio_1.5.0.orig.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "gamemode",
+     "sources": [
+      {
+       "url": "https://github.com/FeralInteractive/gamemode/releases/download/1.8.2/gamemode-1.8.2.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "gamemode-32bit",
+     "sources": [
+      {
+       "url": "https://github.com/FeralInteractive/gamemode/releases/download/1.8.2/gamemode-1.8.2.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libcaca",
+     "sources": [
+      {
+       "url": "http://caca.zoy.org/files/libcaca/libcaca-0.99.beta19.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libcaca-32bit",
+     "sources": [
+      {
+       "url": "http://caca.zoy.org/files/libcaca/libcaca-0.99.beta19.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libxmu",
+     "sources": [
+      {
+       "url": "https://xorg.freedesktop.org/releases/individual/lib/libXmu-1.2.1.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libxmu-32bit",
+     "sources": [
+      {
+       "url": "https://xorg.freedesktop.org/releases/individual/lib/libXmu-1.2.1.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libjpeg",
+     "sources": [
+      {
+       "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/archive/refs/tags/3.1.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libjpeg-32bit",
+     "sources": [
+      {
+       "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/archive/refs/tags/3.1.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libcurl-gnutls-hack",
+     "sources": []
+    },
+    {
+     "name": "libcurl-gnutls-hack-32bit",
+     "sources": []
+    },
+    {
+     "name": "hwdata",
+     "sources": [
+      {
+       "url": "https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.349.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "pciutils",
+     "sources": [
+      {
+       "url": "https://mirrors.edge.kernel.org/pub/software/utils/pciutils/pciutils-3.7.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "usbutils",
+     "sources": [
+      {
+       "url": "https://mirrors.edge.kernel.org/pub/linux/utils/usb/usbutils/usbutils-013.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "xrandr",
+     "sources": [
+      {
+       "url": "https://xorg.freedesktop.org/archive/individual/app/xrandr-1.5.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "setxkbmap",
+     "sources": [
+      {
+       "url": "https://xorg.freedesktop.org/archive/individual/app/setxkbmap-1.3.3.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "mesa-demos",
+     "sources": [
+      {
+       "url": "https://mesa.freedesktop.org/archive/demos/mesa-demos-8.4.0.tar.bz2"
+      }
+     ]
+    },
+    {
+     "name": "glew",
+     "sources": [
+      {
+       "url": "https://github.com/nigels-com/glew/releases/download/glew-2.3.1/glew-2.3.1.tgz"
+      }
+     ]
+    },
+    {
+     "name": "psmisc",
+     "sources": [
+      {
+       "url": "https://downloads.sourceforge.net/psmisc/psmisc-23.4.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "zenity",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/zenity/3.41/zenity-3.41.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libayatana-appindicator",
+     "sources": [
+      {
+       "tag": "0.6.1",
+       "url": "https://github.com/AyatanaIndicators/libayatana-appindicator.git"
+      }
+     ]
+    },
+    {
+     "name": "intltool",
+     "sources": [
+      {
+       "url": "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/net.lutris.Lutris/src/shared-modules/intltool/intltool-perl5.26-regex-fixes.patch"
+      }
+     ]
+    },
+    {
+     "name": "libdbusmenu",
+     "sources": [
+      {
+       "url": "https://launchpad.net/libdbusmenu/16.04/16.04.0/+download/libdbusmenu-16.04.0.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "ayatana-ido",
+     "sources": [
+      {
+       "tag": "0.10.4",
+       "url": "https://github.com/AyatanaIndicators/ayatana-ido.git"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libayatana-indicator",
+     "sources": [
+      {
+       "tag": "0.9.5",
+       "url": "https://github.com/AyatanaIndicators/libayatana-indicator.git"
+      }
+     ]
+    },
+    {
+     "name": "fluidsynth",
+     "sources": [
+      {
+       "url": "https://github.com/FluidSynth/fluidsynth/archive/v2.3.5.tar.gz"
+      },
+      {
+       "path": "patches/fluidsynth-cmake-policy.patch"
+      }
+     ]
+    },
+    {
+     "name": "fluid-soundfont",
+     "sources": [
+      {
+       "url": "http://deb.debian.org/debian/pool/main/f/fluid-soundfont/fluid-soundfont_3.1.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "gnome-themes-extra",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/gnome-themes-extra/3.28/gnome-themes-extra-3.28.tar.xz"
+      },
+      {},
+      {}
+     ]
+    },
+    {
+     "name": "intltool",
+     "sources": [
+      {
+       "url": "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/net.lutris.Lutris/src/shared-modules/intltool/intltool-perl5.26-regex-fixes.patch"
+      }
+     ]
+    },
+    {
+     "name": "gtk2",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/gtk+/2.24/gtk+-2.24.33.tar.xz"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/net.lutris.Lutris/src/shared-modules/gtk2/gtk2-use-adwaita-theme.patch"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "ibus-gtk2",
+     "sources": [
+      {
+       "url": "https://github.com/ibus/ibus/releases/download/1.5.23/ibus-1.5.23.tar.gz"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/net.lutris.Lutris/src/shared-modules/gtk2/ibus-gcc15.patch"
+      }
+     ]
+    },
+    {
+     "name": "dbus-glib",
+     "sources": [
+      {
+       "url": "https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-0.116.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "gconf",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/GConf/3.2/GConf-3.2.6.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libspeechd",
+     "sources": [
+      {
+       "url": "https://github.com/brailcom/speechd/releases/download/0.12.1/speech-dispatcher-0.12.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "dotconf",
+     "sources": [
+      {
+       "url": "https://github.com/williamh/dotconf/archive/refs/tags/v1.3.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "lutris-app-environment",
+     "sources": [
+      {
+       "path": "ld.so.conf"
+      }
+     ]
+    },
+    {
+     "name": "perl",
+     "sources": [
+      {
+       "url": "https://www.cpan.org/src/5.0/perl-5.42.0.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "librsync",
+     "sources": [
+      {
+       "tag": "v2.3.4",
+       "url": "https://github.com/librsync/librsync.git"
+      }
+     ]
+    },
+    {
+     "name": "kitty",
+     "sources": [
+      {
+       "url": "https://github.com/kovidgoyal/kitty/releases/download/v0.45.0/kitty-0.45.0-x86_64.txz"
+      }
+     ]
+    },
+    {
+     "name": "sdl12-compat",
+     "sources": [
+      {
+       "url": "https://github.com/libsdl-org/sdl12-compat/archive/refs/tags/release-1.2.68.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "sdl12-compat-32bit",
+     "sources": [
+      {
+       "url": "https://github.com/libsdl-org/sdl12-compat/archive/refs/tags/release-1.2.68.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "java17",
+     "sources": []
+    },
+    {
+     "name": "dosbox-staging",
+     "sources": [
+      {
+       "url": "https://github.com/dosbox-staging/dosbox-staging/archive/v0.79.1.tar.gz"
+      },
+      {
+       "path": "patches/dosbox-staging-libdos-sdl2-net.patch"
+      }
+     ]
+    },
+    {
+     "name": "SDL2_net",
+     "sources": [
+      {
+       "url": "https://github.com/libsdl-org/SDL_net/releases/download/release-2.4.0/SDL2_net-2.4.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "iir1",
+     "sources": [
+      {
+       "url": "https://github.com/berndporr/iir1/archive/refs/tags/1.10.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libslirp",
+     "sources": [
+      {
+       "url": "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.1/libslirp-v4.9.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "munt",
+     "sources": [
+      {
+       "url": "https://github.com/munt/munt/archive/libmt32emu_2_7_2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "mono",
+     "sources": []
+    },
+    {
+     "name": "ncurses",
+     "sources": [
+      {
+       "url": "http://ftp.gnu.org/gnu/ncurses/ncurses-6.5.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "ncurses-32bits",
+     "sources": [
+      {
+       "url": "http://ftp.gnu.org/gnu/ncurses/ncurses-6.5.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-flit-core",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/e7/91/add211b38c357bf1b94900b4f79c34661a92be65c0243d2b0a3393c5092d/flit_core-4.1.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-ninja",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/37/2c/d717d13a413d6f7579cdaa1e28e6e2c98de95461549b08d311c8a5bf4c51/ninja-1.11.1.1.tar.gz"
+      },
+      {
+       "url": "https://github.com/Kitware/ninja/archive/v1.11.1.g95dee.kitware.jobserver-1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-skbuild",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/9e/e2/2e440c30e93fc5b505ee56169a4396b05e797a1daadb721aba429adbfd51/scikit-build-0.15.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-setuptools-scm",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/d0/43/f038b5009f93bcd77b1b8da9e6d424b739ab17aec9726f3a99eba23d53ca/setuptools_scm-7.0.5.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-typing-extensions",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/9e/1d/d128169ff58c501059330f1ad96ed62b79114a2eb30b8238af63a2e27f70/typing_extensions-4.3.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-tomli",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/c0/3f/d7af728f075fb08564c5949a9c95e44352e23dee646869fa104a3b2060a3/tomli-2.0.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-distro",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/b5/7e/ddfbd640ac9a82e60718558a3de7d5988a7d4648385cf00318f60a8b073a/distro-1.7.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-meson",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/a7/f0/565f731cd138a516c2dba8439e47c5622493c82f41c4845d287617ef6ec9/meson-0.63.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-six",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-xlib",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/fc/b8/ff33610932e0ee81ae7f1269c890f697d56ff74b9f5b2ee5d9b7fa2c5355/python_xlib-0.33-py2.py3-none-any.whl"
+      }
+     ]
+    },
+    {
+     "name": "lutris",
+     "sources": [
+      {
+       "url": "https://github.com/lutris/lutris.git"
+      }
+     ]
+    },
+    {
+     "name": "maturin",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/ad/1c/1d0fd54bb2d068d0f9d513b0fdfb089a0fe8d20f020e673de0a0cda4f485/maturin-1.7.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/61/f4/6f4023c9653256fbcf2ef1ab6926f9fd4260390d25c258108ddfd45978d3/maturin-1.7.1-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64.whl"
+      }
+     ]
+    },
+    {
+     "name": "python-requests",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/a5/61/a867851fd5ab77277495a8709ddda0861b28163c4613b011bc00228cc724/requests-2.28.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-urllib3",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/b2/56/d87d6d3c4121c0bcec116919350ca05dc3afd2eeb7dc88d07e8083f8ea94/urllib3-1.26.12.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-charset-normalizer",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/a1/34/44964211e5410b051e4b8d2869c470ae8a68ae274953b1c7de6d98bbcf94/charset-normalizer-2.1.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-certifi",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/a6/bd/1436c50cc46699de0230fbaacc1d1de7bfec413176099949e9d5112e88f2/certifi-2026.10.19.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-idna",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/8b/e1/43beb3d38dba6cb420cefa297822eac205a277ab43e5ba5d5c46faf96438/idna-3.4.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "gnome-desktop",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/gnome-desktop/44/gnome-desktop-44.1.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "python-evdev",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/dd/49/d75ac71f54c6c32ac3c63828541740db74d9c764a82496be97b82314d355/evdev-1.6.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-dbus",
+     "sources": [
+      {
+       "url": "https://dbus.freedesktop.org/releases/dbus-python/dbus-python-1.3.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-yaml",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/54/ed/79a089b6be93607fa5cdaedf301d7dfb23af5f25c398d5ead2525b063e17/pyyaml-6.0.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-magic",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/da/db/0b3e28ac047452d079d375ec6798bf76a036a08182dbb39ed38116a49130/python-magic-0.4.27.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-lxml",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/80/61/d3dc048cd6c7be6fe45b80cedcbdd4326ba4d550375f266d9f4246d0f4bc/lxml-5.3.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-pillow",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/af/cb/bb5c01fcd2a69335b86c22142b2bccfc3464087efb7fd382eee5ffc7fdf7/pillow-11.2.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-pypresence",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/58/df/be2dbd7ed2262791536278295d3c4e56d5c17d4291666f35fd6190a7f2ab/pypresence-4.2.1.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-setproctitle",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/b5/47/ac709629ddb9779fee29b7d10ae9580f60a4b37e49bce72360ddf9a79cdc/setproctitle-1.3.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "python-protobuf",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/8d/14/619e24a4c70df2901e1f4dbc50a6291eb63a759172558df326347dce1f0d/protobuf-3.20.3-py2.py3-none-any.whl"
+      }
+     ]
+    },
+    {
+     "name": "soupsieve",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/49/37/673d6490efc51ec46d198c75903d99de59baffdd47aea3d071b80a9e4e89/soupsieve-2.4.1-py3-none-any.whl"
+      }
+     ]
+    },
+    {
+     "name": "beautifulsoup4",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/21/0a/47fdf541c97fd9b6a610cb5fd518175308a7cc60569962e776ac52420387/beautifulsoup4-4.6.3-py3-none-any.whl"
+      }
+     ]
+    },
+    {
+     "name": "python-moddb",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/a0/04/6158888baf7666db1fdba230ffbd3a66883fed9fea4bc0ab75ec1aac5ece/moddb-0.13.0-py3-none-any.whl"
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "intltool": "intltool 0.51.0 45.fc45",
+    "libayatana-indicator": "libayatana-indicator-gtk3 0.9.5 1.fc45, libayatana-indicator-gtk3-devel 0.9.5 1.fc45"
+   }
+  },
+  "org.flatpak.Builder": {
+   "modules": [
+    {
+     "name": "wrapper",
+     "sources": [
+      {
+       "path": "flatpak-builder-wrapper.sh"
+      },
+      {
+       "path": "flatpak-validate-icon.sh"
+      },
+      {
+       "path": "org.flatpak.Builder.metainfo.xml"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "org.orbylis.Android": {
    "modules": [
     {
      "name": "android",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "org.orbylis.archives": {
+   "modules": [
+    {
+     "name": "archives",
      "sources": [
       {
        "path": "."
@@ -5266,6 +7546,68 @@
      "sources": [
       {
        "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "org.small_tech.comet": {
+   "modules": [
+    {
+     "name": "gspell-1",
+     "sources": [
+      {
+       "url": "https://download.gnome.org/sources/gspell/1.8/gspell-1.8.3.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "comet",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "org.tigervnc.vncviewer": {
+   "modules": [
+    {
+     "name": "fltk",
+     "sources": [
+      {
+       "tag": "release-1.3.11",
+       "url": "https://github.com/fltk/fltk.git"
+      }
+     ]
+    },
+    {
+     "name": "pam",
+     "sources": [
+      {
+       "tag": "v1.7.3",
+       "url": "https://github.com/linux-pam/linux-pam.git"
+      }
+     ]
+    },
+    {
+     "name": "vncviewer",
+     "sources": [
+      {
+       "tag": "v1.16.2",
+       "url": "https://github.com/TigerVNC/tigervnc.git"
+      },
+      {
+       "url": "https://raw.githubusercontent.com/TigerVNC/tigervnc/b555312d70d7ff017f866649a7e7167af4eb8fca/vncviewer/org.tigervnc.vncviewer.metainfo.xml.in"
+      },
+      {
+       "path": "metainfo.patch"
+      },
+      {
+       "path": "nettle4-compat.patch"
       }
      ]
     }
@@ -5778,6 +8120,6 @@
   }
  },
  "pending": [],
- "runtime": "d418ee104dd83b48993b0c31b118eb5f5fc01b84064ed2e4dbc7ccc550f2dab4",
- "runtime_content": "e114a9877543b2d5e5f7f8536baf993cdbbb9a40f78108dd21c955909110a507"
+ "runtime": "b2c1236ada52220892feaf7658eaab325e1efb1234df40841878868995c1abbf",
+ "runtime_content": "00b68027b52096cc6376b72947ae0650f409e22775929b5f2756e2d2232a51f3"
 }

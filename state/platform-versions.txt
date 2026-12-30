@@ -1,5 +1,5 @@
-ImageMagick 7.1.2.38 2.fc45
-ImageMagick-libs 7.1.2.38 2.fc45
+ImageMagick 7.1.2.39 1.fc45
+ImageMagick-libs 7.1.2.39 1.fc45
 LibRaw 0.22.3 1.fc45
 OpenCL-ICD-Loader 3.1 1.20260519gitb7bd280.fc45
 SDL3 3.4.22 1.fc45
@@ -132,7 +132,7 @@ file 5.48 3.fc45
 file-libs 5.48 3.fc45
 filesystem 3.18 59.fc45
 findutils 4.11.0 2.fc45
-fips-provider 1.5.3 2.fc45
+fips-provider 1.5.5 1.fc45
 flac 1.5.0 9.fc45
 flac-libs 1.5.0 9.fc45
 flatpak-runtime-config 45 1.fc45runtime1
@@ -966,7 +966,7 @@ libverto 0.3.2 13.fc45
 libvisual 0.4.2 4.fc44
 libvmaf 3.2.1 1.fc45
 libvorbis 1.3.7 21.fc45
-libvpl 2.17.0 2.fc45
+libvpl 2.18.0 1.fc45
 libvpx 1.17.0 1.fc45
 libwacom 2.20.1 1.fc45
 libwacom-data 2.20.1 1.fc45
@@ -1005,9 +1005,9 @@ lzip 1.26 2.fc45
 lzo 2.10 17.fc45
 mailcap 2.1.54 11.fc45
 malcontent-libs 0.14.0 8.orbylis1.fc45
-mesa-filesystem 26.3.2 2.fc45
+mesa-filesystem 26.3.3 1.fc45
 mesa-libGLU 9.0.3 9.fc45
-mesa-libgbm 26.3.2 2.fc45
+mesa-libgbm 26.3.3 1.fc45
 mjpegtools-libs 2.2.1 13.fc45
 mkfontscale 1.2.4 5.fc45
 mozjs140 140.17.0 3.fc45
@@ -1278,8 +1278,8 @@ zeromq 4.3.5 24.fc45
 zimg 3.0.6 3.fc44
 zip 3.0 46.fc45
 zix 0.8.0 3.fc45
-zlib-ng 2.3.3 6.fc45
-zlib-ng-compat 2.3.3 6.fc45
+zlib-ng 2.3.3 7.fc45
+zlib-ng-compat 2.3.3 7.fc45
 zstd 1.6.0 1.fc45
 zvbi 0.2.46 1.fc45
 zxing-cpp 2.2.1 9.fc45
