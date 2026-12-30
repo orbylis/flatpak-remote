@@ -1093,7 +1093,7 @@ orbylis-marble6 27.0 23.fc45
 orbylis-marble7 27.0 23.fc45
 orbylis-marble9 27.0 23.fc45
 orbylis-stylesheet 27.0 10.fc45
-orbylis-wingpanel 27.0 26.fc45
+orbylis-wingpanel 27.0 27.fc45
 orc 0.4.41 4.fc45
 p11-kit 0.26.6 1.fc45
 p11-kit-client 0.26.6 1.fc45
