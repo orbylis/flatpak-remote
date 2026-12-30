@@ -1,6 +1,6 @@
 name: Fedora apps
 
-# Firefox, Chromium, LibreOffice (with its translations) and GIMP: Fedora's Flatpak builds, republished on the Orbylis runtime
+# Firefox, Chromium, LibreOffice (with its translations), GIMP and Fedora Media Writer: Fedora's Flatpak builds, republished on the Orbylis runtime
 # (scripts/retarget-app.py). Their layers are Fedora's, untouched; one small layer points an app at our runtime and, for a
 # browser, adds the place where `flatpak run` binds the browser policy for users with a website filter. Not preinstalled.
 # Republished when Fedora's image changes.

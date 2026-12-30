@@ -8,3 +8,4 @@ chromium org.chromium.Chromium
 libreoffice org.libreoffice.LibreOffice
 libreoffice-langpacks org.libreoffice.LibreOffice.Locale
 gimp org.gimp.GIMP
+mediawriter org.fedoraproject.MediaWriter

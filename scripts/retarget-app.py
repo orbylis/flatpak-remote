@@ -3,7 +3,7 @@
 
 usage: retarget-app.py <src-oci-dir> <out-oci-dir> <orbylis-version>
 
-Fedora builds its Flatpak apps (Firefox, Chromium, LibreOffice, GIMP) on org.fedoraproject.Platform, which Orbylis machines do not have: our
+Fedora builds its Flatpak apps (Firefox, Chromium, LibreOffice, GIMP, Media Writer) on org.fedoraproject.Platform, which Orbylis machines do not have: our
 runtime is Fedora's, renamed. Like retarget-extension.py, this keeps Fedora's layers untouched (referenced by digest) and adds
 one small layer. The new layer carries:
   - `metadata`, with [Application] runtime= and sdk= pointing at the Orbylis runtime and SDK;
@@ -46,7 +46,7 @@ PLACEHOLDERS = {
 
 
 # Apps that are not browsers: no placeholder and no marker
-NO_POLICY = {"org.libreoffice.LibreOffice", "org.gimp.GIMP"}
+NO_POLICY = {"org.libreoffice.LibreOffice", "org.gimp.GIMP", "org.fedoraproject.MediaWriter"}
 # Extensions of those apps without extra data: nothing in them runs in a runtime (as in retarget-extension.py)
 EXTENSIONS = {"org.libreoffice.LibreOffice.Locale"}
 

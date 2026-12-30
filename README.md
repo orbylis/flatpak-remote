@@ -210,16 +210,16 @@ Two extensions of `org.orbylis.Platform` (docs ADR 0033), mounted into each app 
 - The shop's web pane is left out (it needs WPE WebKit 2.54, which Fedora doesn't package); shop pages open in the browser.
 - A second drive is in the sandbox only when the user flags it "Use For Games" in Disks settings (ADR 0036); a launcher that is already open must be restarted.
 
-## Fedora's apps: Firefox, Chromium, LibreOffice and GIMP
+## Fedora's apps: Firefox, Chromium, LibreOffice, GIMP and Media Writer
 `org.mozilla.firefox`, `org.chromium.Chromium`, `org.libreoffice.LibreOffice` (with `.Locale`, its translations; the offline
-help is left out) and `org.gimp.GIMP` are Fedora's Flatpaks, republished on the Orbylis runtime (docs ADR 0023). Not
+help is left out), `org.gimp.GIMP` and `org.fedoraproject.MediaWriter` are Fedora's Flatpaks, republished on the Orbylis runtime (docs ADR 0023). Not
 preinstalled. `.github/workflows/fedora-apps.yml` runs `scripts/mirror-fedora-apps.sh` daily (`apps/fedora-apps.txt` lists them) and
 publishes only when Fedora's image or the retarget script changed (`state/fedora-apps.json`).
 
 - `scripts/retarget-app.py`: Fedora's layers stay as they are. One layer points `[Application]` at the Orbylis runtime and SDK
   (also in the AppStream `<bundle>`), and holds the **policy placeholder**: Firefox's `distribution/policies.json` (empty
   policies) and Chromium's empty `chromium/policies/policies/managed/`.
-- LibreOffice and GIMP are not browsers: they use the system resolver, so the website filter applies, and they get neither the
+- LibreOffice, GIMP and Media Writer are not browsers: they use the system resolver, so the website filter applies, and they get neither the
   placeholder nor the marker below.
 - A browser's AppStream data gets `<custom><value key="org.orbylis.bypasses-parental-controls">web</value></custom>`;
   Orbylis Software and the family service warn on it.
