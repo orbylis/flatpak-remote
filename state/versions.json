@@ -2,6 +2,7 @@
  "apps": {
   "com.anthropic.ClaudeDesktop": "2dda4addbd5fffb79210b37de18079513f08e48d:24cbc29267f2",
   "com.discordapp.Discord": "287f45fc496ac3a5df84f336abdfa19d66311d2f:64d5305800d2",
+  "com.epicgames.launcher": "f1c08735ab16a15434c2c8d9ab3cc1a8b9a0c685:f26b7db6d551:67feda4c43d86743",
   "com.github.akiraux.akira": "c26a02cb649a7f8de342e57ffdef9b7a60fb128a:2a62c6ad8d77",
   "com.github.alecaddd.sequeler": "a0ff2796a915c24da3073d71318b29febdf66d1a:63888d6a740c",
   "com.github.alexkdeveloper.bmi": "e483a1caba6ca6501bdc5afaf5040bac3f78a288:246ca4b288af",
@@ -13,6 +14,7 @@
   "com.github.avojak.iridium": "edf293bd5f8dc9642671b588ba267f05f35eaa51:246ca4b288af",
   "com.github.avojak.paint-spill": "a0088dc5578fa2c495c5efc26e7fab219f110a0f:246ca4b288af",
   "com.github.avojak.warble": "de3778e915edbb945d122dca1f74aaa2c6423e53:246ca4b288af",
+  "com.github.bcedu.valasimplehttpserver": "3e7c976df62b8f6d1c5eec0523f762a9a353eb79:e826fc4e62a2",
   "com.github.bernardodsanderson.vido": "73dbfb3abaf63711bb8d8d8145782eb68f2513b3:246ca4b288af",
   "com.github.bluesabre.darkbar": "304b282bf50565badab0ac152f3ae66665e97840:b5aebadf651d",
   "com.github.brain-child.moobo": "59f9746272308a65e3efc3d6e59c1c855aa0e9f7:d2a38ef7a90f",
@@ -27,6 +29,7 @@
   "com.github.ckruse.ColorMate": "3fdc1dd76099c8996d7eec4de7a7127235664c2c:246ca4b288af",
   "com.github.dahenson.agenda": "3100a4a5a9a9b0fde53561440aa102f7bfcab0c0:246ca4b288af",
   "com.github.danrabbit.lookbook": "8d7be2020b90d1f84eaa340d8ea0481cbb79ee83:246ca4b288af",
+  "com.github.davidmhewitt.torrential": "86556ffc6b75fa9e51a51f1c33b0bb2bf10d16be:b1a9a020f6d7",
   "com.github.dbhowell.peeq": "695d8121bf38c5f13d8f1dccb1bfaa3605e4b708:65125b25ad4a",
   "com.github.dcharles525.crypt": "5872ef52458da9543be160976a729e046913e334:eb18b65ce01d",
   "com.github.donadigo.appeditor": "8612fc8f8f812bc50002d4086afa304228a72cae:2b2d76c45fb1",
@@ -37,10 +40,14 @@
   "com.github.elliegames.sanctify-game": "859ae4bd7e25013ef83ba0a8c2a53b4757f735c5:c54525b6733f",
   "com.github.erkielbrecht.sticky": "1ff4b6294f85d79dadebb6e57ccb99257555e1e8:246ca4b288af",
   "com.github.fleury08.prettifier": "58cd2b3606446c26d09a197a226edb8e1cfa7274:246ca4b288af",
+  "com.github.gabutakut.gabutdm": "b0d9850b379079a1900d6c2c3e217933ef5ca4d2:246ca4b288af",
   "com.github.gijsgoudzwaard.image-optimizer": "05aadced7a8b51540ce8f12ce3558d7193be452d:221861055657",
+  "com.github.gylangsatria.clipstory": "857a1c669e01837078d1e1c0f489b189659abf94:c16cd2cf329a",
+  "com.github.hezral.clips": "3f10e988befeed23b6dad59dc0af473dc90581a4:b9873208e71d",
   "com.github.hezral.inspektor": "08eb92982b4477d05a48fe04763ebb2b9f246c32:5d112df776a7",
   "com.github.hezral.keystrokes": "50796df47c5f4d7aedc25a876289e54875c5e122:246ca4b288af",
   "com.github.hezral.quickword": "c402f5a7e3935e78319f75e128b25f2c8fa1cc7e:246ca4b288af",
+  "com.github.hezral.stashed": "74eaeb9b2ffd400872a7c51f4b741790f117f84e:1509e5e2a730",
   "com.github.jeremypw.gnonograms": "cfe59dde259569c541a5f15d373eda07d1087c6a:246ca4b288af",
   "com.github.jeysonflores.hasher": "2bba8a2cc1864fc2d6fef745ddaae9c0c1c7272b:246ca4b288af",
   "com.github.jeysonflores.switcher": "a681bf398d91cf7bb749b8dff0feb738b77eec4f:246ca4b288af",
@@ -62,6 +69,7 @@
   "com.github.phase1geo.annotator": "b5271405d380ba263f07dc72948a882d102915c9:246ca4b288af",
   "com.github.phase1geo.journaler": "e87e6d48a80d2880dea86e5abe4442304efd6861:c6b0e9daf763",
   "com.github.philip_scott.notes-up": "7c7e26a8e67a49a92885f304fc5fa8ccb4be1d05:c6e51dafb585",
+  "com.github.philip_scott.spice-up": "6186bcd06bc6a77b6d06f11358877b9798ae59a4:246ca4b288af",
   "com.github.phoneybadger.picker": "7f244e145529b696ea06b1461a050fde93477e2f:246ca4b288af",
   "com.github.phoneybadger.trimmer": "af85cb9b47157b024bc06540cf80f3fbf45d9d2a:b5aa78a28c45",
   "com.github.raibtoffoletto.litteris": "b30fcaa1da250f02612297cf9adff35c10fa2ff7:246ca4b288af",
@@ -71,6 +79,7 @@
   "com.github.rkoesters.xkcd-gtk": "885489f1b67a5e1d8e5361e35440adfbd0177c79:246ca4b288af",
   "com.github.ryonakano.atlas": "f14b913152678ca947ec04070f324d58a4c11f57:246ca4b288af",
   "com.github.ryonakano.konbucase": "9900a25083ad868b5b3ccc74ced4af746d925599:246ca4b288af",
+  "com.github.ryonakano.pinit": "b1ac66870e9ffada2f463abd626ac132ab0d7357:246ca4b288af",
   "com.github.ryonakano.reco": "1f2dcee8a8db90c67a08b7c0072cdbf72ef742a9:246ca4b288af",
   "com.github.sdv43.whaler": "f1abedec12737d541e8fd07a64c04325d7018a3b:246ca4b288af",
   "com.github.sergius02.qrit": "53edcfad435f7b1d7ac0bdc4848f02ab8c4c8cb0:246ca4b288af",
@@ -78,6 +87,7 @@
   "com.github.skarva.lockbox": "a4739deb0616e5d4c925a1ca7df1c22e147f49d1:141336ea1037",
   "com.github.subhadeepjasu.enigma": "60d2413f36bed1b9eb468deb9806ed10d9073afd:246ca4b288af",
   "com.github.subhadeepjasu.ensembles": "56517f1e3f0f50d37377ecbbb02084fa7b077cb9:458e909484e7",
+  "com.github.subhadeepjasu.pebbles": "1b79ef93240b0666948e8ca8318708119eec96d7:326750e93c61",
   "com.github.suzie97.communique": "5c093b21c9f1a9aaec0dd62d912ac217df91c5cb:f78d7f790cb0",
   "com.github.syfds.soundy": "8087d981311f17b78cb9886cb45025d44265e213:ef18251ccbec",
   "com.github.tenderowl.frog": "f9255fcbb5d792512c4996128741b3bd13295a5b:fdbfeb7fb622",
@@ -93,8 +103,10 @@
   "com.manexim.home": "3342e88301109815bd0714b7150490afeac29e89:246ca4b288af",
   "com.mongodb.Compass": "14f2533d7d25600e8d6463e892350ab333dd025a:d57d74d95bf0",
   "com.slack.Slack": "e10098ca09a454bbbb9b658f92516e53abc1ecbc:dfe9422330c5",
+  "com.spotify.Client": "a3afae117b3403923846053fac2bdfbc43a20a7d:fefb1cfb4487",
   "com.valvesoftware.Steam": "6e7846ff7743da4ae2ea28fbfc7ba117182610e8:c6a1c611a596:c392e171e632ede3",
   "dev.mysh.valapad": "3503a075b343fda4cc04313666fd8f0849d3997c:246ca4b288af",
+  "hr.from.josipantolis.life": "bff09fff3c58ded5dca3f4d1e70270f42aee6df8:246ca4b288af",
   "hr.from.josipantolis.sage": "c38afe025c3cdc485d6c90ecd462b1aede96d3c0:246ca4b288af",
   "hr.from.josipantolis.starfish": "c67d3efd7867cd3889df337a015d8e49ab6b4b44:246ca4b288af",
   "io.github.alessandro_mattos.purrify": "2448839b3f6c3410b238f9105b336b9a6640a9f1:246ca4b288af",
@@ -103,9 +115,11 @@
   "io.github.ellie_commons.app-generator": "2ed5fa0df3e33efa0400b24fc890df063315b0f2:5f265bae1c03",
   "io.github.ellie_commons.sequeler": "260c62841dff8d453d54e9743dcda443b54bd4b1:1ec7c8a9ef81:547a24aee515f16f",
   "io.github.ellie_commons.taxi": "98820d29c556083ffbac69ff70b8d4177be6fb66:246ca4b288af",
+  "io.github.ellie_commons.tomato": "61dde94c3251b1c7104b1aec40332ca5e8358614:246ca4b288af",
   "io.github.flodavid.EspaceLibre": "c60ecf763afdd77a62f094824855b6e7061168ee:246ca4b288af",
   "io.github.gloriouseggroll.openbnet": "7bc3e7458ebff9f664677be2bbeaf1330790755e:cdf6c42b2e43:e09ed493fea3773d614ff02b4de00b190424251e:1c3f61f14c62607f",
   "io.github.jhaygood86.big-purple-remote": "c3b44772349fb036c6599227e6dbba8f47f1c674:246ca4b288af",
+  "io.github.jhaygood86.mauborgne": "b1abb0e55a4624744e7f366a2637baf9ca91a2f9:569cba5a07e0",
   "io.github.leolost2605.detective": "08a375610aad69458cfd0e085f517fa6212c41af:246ca4b288af",
   "io.github.libredeb.hashit": "f29920448f6fb759266d13a0acbd670d72d4bdf4:20ca2064d3a0",
   "io.github.phase1geo.minder": "f3ac7369d6734401da5abce4a54f36c52ff3a0fd:246ca4b288af",
@@ -119,6 +133,7 @@
   "net.lutris.Lutris": "2f1c1e211f52bea4bb467c02c8fadfb16fb35cf6:7daeb39fbb9b:23b2aaa432985932",
   "org.flatpak.Builder": "7bc3e7458ebff9f664677be2bbeaf1330790755e:1b0810909ba1:d48281e86aa1e068",
   "org.gnome.Papers": "2d1517d351038563ffd9f6ccc79f7324367054cd:7261fcb7463b",
+  "org.orbylis.Android": "41b523a80c280936172a7a54741f896df7d32d6a:2f697cf05ea1",
   "org.orbylis.Atelier": "63989f4df36183f9c85054db573d6fe70804a839:b28d1c013396",
   "org.orbylis.Cabinet": "32b401ee7cc64410398a9e46bb13c875a5b9fefb:b28d1c013396",
   "org.orbylis.Drift": "739e848f99e4001a396b7f126c69dfa5825c0dfc:b28d1c013396",
@@ -127,6 +142,7 @@
   "org.orbylis.archives": "b79aa093230eb6f69c52b8a0c7b8ca4b0af77dad:aab1841ee5df:eb511ca0f6894344",
   "org.orbylis.calculator": "9d8fdbc2ed3b04a99cd31cf2ea8d6756268d5ebc:246ca4b288af",
   "org.orbylis.calendar": "913b3c4530b3895bdd18da3a721437a5251eee7c:d58da2232f4a",
+  "org.orbylis.camera": "021721a0504c1e72fa3c01019116b2958be0b411:246ca4b288af",
   "org.orbylis.capnet-assist": "c49d2beb5b4df1a1194c80b99de46019c7edbdb9:246ca4b288af",
   "org.orbylis.code": "d9ebe0c597a19ccca05269f2f5a7956ffd6915a9:0b4cd87410fd",
   "org.orbylis.containers": "e89a966f2e36e04bbb8e68c661d671b5e8ad2c91:b28d1c013396",
@@ -136,6 +152,7 @@
   "org.orbylis.music": "6c411da11b4a3dc5b9d626ef1f2a1fdce6ea12fc:f53de806c259",
   "org.orbylis.photos": "82187f18d96236f35f3ac51c1063107d45191b53:b7a734af5d6d",
   "org.orbylis.screenshot": "5e3a8f6f4a02ffb0eb4366b05b27eabeaf2881de:246ca4b288af",
+  "org.orbylis.strata": "7a8cc3133d44cca164f62bd520624cea98ba9c46:2f697cf05ea1",
   "org.orbylis.tasks": "0cb13512f4697aefd04b8c03096f14bec5e7b9fb:246ca4b288af",
   "org.orbylis.videos": "0233c3dff89b9b27b7c737ebb2b1f35323ef20e9:f53de806c259",
   "org.orbylis.web": "db0f3ecab05dd554090f867dc6823b2fcdd2b64b:b28d1c013396",
@@ -158,6 +175,24 @@
    "libbrotlidec.so.1": "5a3925de59317b5a",
    "libbrotlienc.so.1": "88a5828392b55995",
    "libc.so.6": "1c4ece44dbbcedb2"
+  },
+  "com.epicgames.launcher": {
+   "libatk-1.0.so.0": "41cffa846cb91fcf",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo-gobject.so.2": "da1eed2a674f4b76",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libdbusmenu-glib.so.4": "5b83bf99f1f99883",
+   "libdbusmenu-gtk3.so.4": "448a5a6e55f83298",
+   "libgdk-3.so.0": "3734c761eebf0ba3",
+   "libgdk_pixbuf-2.0.so.0": "6c6371a41619e824",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgtk-3.so.0": "dea15ed13aae0666",
+   "libharfbuzz.so.0": "297d2ce5526b3a22",
+   "libpango-1.0.so.0": "4b3e962630ed49a7",
+   "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
+   "libz.so.1": "bcc97bb783dd4986"
   },
   "com.github.akiraux.akira": {
    "libarchive.so.13": "d02c764cbec33e5f",
@@ -325,6 +360,42 @@
    "pkgconfig:granite-7": "b0fc788262956b15",
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:libadwaita-1": "52499630798821ca"
+  },
+  "com.github.bcedu.valasimplehttpserver": {
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libgdk-3.so.0": "3734c761eebf0ba3",
+   "libgee-0.8.so.2": "cb3df6f54ec245ec",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite.so.6": "20613b522fe65c9e",
+   "libgtk-3.so.0": "dea15ed13aae0666",
+   "libhandy-1.so.0": "04813f86b90537d4",
+   "libpng16.so.16": "fd35e695df31e880",
+   "libsoup-3.0.so.0": "bd94cfb747e6277b",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
+   "pkgconfig:granite": "00b985e848583aff",
+   "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
+   "pkgconfig:libhandy-1": "6359e71106b6091c",
+   "pkgconfig:libqrencode": "0042ffa74acc6357",
+   "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libhandy-devel": "1.8.3 16.fc45",
+   "rpm:libpng-devel": "1.6.59 1.fc45",
+   "rpm:libsoup3-devel": "3.8.2 2.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "com.github.bernardodsanderson.vido": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -541,6 +612,38 @@
    "pkgconfig:gtksourceview-4": "a80cba0d9faece2c",
    "pkgconfig:libhandy-1": "6359e71106b6091c"
   },
+  "com.github.davidmhewitt.torrential": {
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcrypto.so.4": "a0487cac9dcb9643",
+   "libcurl.so.4": "d859f807d730e47d",
+   "libevent-2.1.so.7": "71cb4551cd06381c",
+   "libgee-0.8.so.2": "cb3df6f54ec245ec",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-7.so.7": "ee373dfc6654a557",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "libssl.so.4": "e9963607d1314496",
+   "libz.so.1": "bcc97bb783dd4986",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:granite-7": "b0fc788262956b15",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libcurl-devel": "8.21.0 13.fc45",
+   "rpm:libevent-devel": "2.1.13 1.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:openssl-devel": "4.0.4 1.fc45",
+   "rpm:orbylis-granite7-devel": "7.9.0 6.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 6.fc45"
+  },
   "com.github.dbhowell.peeq": {
    "libatk-1.0.so.0": "41cffa846cb91fcf",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -685,6 +788,56 @@
    "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
    "pkgconfig:libxml-2.0": "d667fef367fc34f6"
   },
+  "com.github.gabutakut.gabutdm": {
+   "libX11.so.6": "1d2e454493d37a1e",
+   "libXtst.so.6": "3b60e0cab284ec9b",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libgdk-3.so.0": "3734c761eebf0ba3",
+   "libgee-0.8.so.2": "cb3df6f54ec245ec",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgtk-3.so.0": "dea15ed13aae0666",
+   "libhandy-1.so.0": "04813f86b90537d4",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libpango-1.0.so.0": "4b3e962630ed49a7",
+   "libqrencode.so.4": "56b18a310484862a",
+   "libsoup-2.4.so.1": "d86354016941b3ee",
+   "libsqlite3.so.0": "a7daf3b149e57c2c",
+   "pkgconfig:cairo": "ba230358ee13428a",
+   "pkgconfig:gdk-pixbuf-2.0": "c650a342afe5718a",
+   "pkgconfig:gdk-x11-3.0": "02e46a7f99d731ba",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libcanberra": "aea19a3b121dbe38",
+   "pkgconfig:libhandy-1": "6359e71106b6091c",
+   "pkgconfig:libqrencode": "0042ffa74acc6357",
+   "pkgconfig:libsoup-2.4": "730ee5133c47df64",
+   "pkgconfig:sqlite3": "138380ce5c2c76fa",
+   "pkgconfig:x11": "bbbfb238ad375a69",
+   "pkgconfig:xtst": "375468cb4df001f8",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libX11-devel": "1.8.13 3.fc45",
+   "rpm:libXi-devel": "1.8.4 1.fc45",
+   "rpm:libXtst-devel": "1.2.5 5.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libhandy-devel": "1.8.3 16.fc45",
+   "rpm:libsoup-devel": "2.74.3 12.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:qrencode-devel": "4.1.1 13.fc45",
+   "rpm:sqlite-devel": "3.54.1 2.fc45",
+   "rpm:xorg-x11-proto-devel": "2025.1 3.fc45"
+  },
   "com.github.gijsgoudzwaard.image-optimizer": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgcc_s.so.1": "91e0dd0a46dcb5ab",
@@ -698,6 +851,57 @@
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
    "pkgconfig:gtk4": "215c67ee933bb259"
+  },
+  "com.github.gylangsatria.clipstory": {
+   "libatk-1.0.so.0": "41cffa846cb91fcf",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo-gobject.so.2": "da1eed2a674f4b76",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgdk-3.so.0": "3734c761eebf0ba3",
+   "libgdk_pixbuf-2.0.so.0": "6c6371a41619e824",
+   "libgee-0.8.so.2": "cb3df6f54ec245ec",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgmodule-2.0.so.0": "c79d6cbea0cf3945",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgtk-3.so.0": "dea15ed13aae0666",
+   "libharfbuzz.so.0": "297d2ce5526b3a22",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libm.so.6": "ca0506c905983263",
+   "libpango-1.0.so.0": "4b3e962630ed49a7",
+   "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
+   "libportal-gtk3.so.1": "b84370efc10d8c3e",
+   "libportal.so.1": "dc78a955cd42638e",
+   "libz.so.1": "bcc97bb783dd4986",
+   "pkgconfig:ayatana-appindicator3-0.1": "422a3e42cd028816",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:granite": "00b985e848583aff",
+   "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libportal": "777566b5b8695eb9",
+   "pkgconfig:libportal-gtk3": "dc1b2c900edfca7c",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libportal-devel": "0.11.0 2.orbylis1.fc45",
+   "rpm:libportal-gtk3-devel": "0.11.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
+  },
+  "com.github.hezral.clips": {
+   "ld-linux-x86-64.so.2": "8369872922d30be8",
+   "libX11.so.6": "1d2e454493d37a1e",
+   "libXmu.so.6": "a9d78c0b9f1149cb",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libpthread.so.0": "f86a49ea5a8f95b5",
+   "libpython3.15.so.1.0": "6d29a5273f1b0dbd"
   },
   "com.github.hezral.inspektor": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
@@ -731,6 +935,12 @@
    "libpthread.so.0": "f86a49ea5a8f95b5",
    "libpulse-simple.so.0": "a68fa9818af2020f",
    "libpulse.so.0": "2e1cecc0bb1ff69a",
+   "libpython3.15.so.1.0": "6d29a5273f1b0dbd"
+  },
+  "com.github.hezral.stashed": {
+   "libX11.so.6": "1d2e454493d37a1e",
+   "libXmu.so.6": "a9d78c0b9f1149cb",
+   "libc.so.6": "1c4ece44dbbcedb2",
    "libpython3.15.so.1.0": "6d29a5273f1b0dbd"
   },
   "com.github.jeremypw.gnonograms": {
@@ -1029,6 +1239,46 @@
    "pkgconfig:webkitgtk-6.0": "82fa2819ce0c860d"
   },
   "com.github.philip_scott.notes-up": {},
+  "com.github.philip_scott.spice-up": {
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libevdev.so.2": "6cf136f6056113e4",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgdk-3.so.0": "3734c761eebf0ba3",
+   "libgdk_pixbuf-2.0.so.0": "6c6371a41619e824",
+   "libgee-0.8.so.2": "cb3df6f54ec245ec",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite.so.6": "20613b522fe65c9e",
+   "libgtk-3.so.0": "dea15ed13aae0666",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libpango-1.0.so.0": "4b3e962630ed49a7",
+   "libudev.so.1": "cada9c8fd68f2a02",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
+   "pkgconfig:granite": "00b985e848583aff",
+   "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
+   "pkgconfig:gudev-1.0": "145a37caabd708ea",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libevdev": "28b1a1f54ae435fa",
+   "pkgconfig:libsoup-2.4": "730ee5133c47df64",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libevdev-devel": "1.13.7 1.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:systemd-devel": "262.2 1.fc45"
+  },
   "com.github.phoneybadger.picker": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgdk-3.so.0": "3734c761eebf0ba3",
@@ -1197,6 +1447,34 @@
    "pkgconfig:gtksourceview-5": "d63119a5e39a4c80",
    "pkgconfig:libadwaita-1": "52499630798821ca"
   },
+  "com.github.ryonakano.pinit": {
+   "libadwaita-1.so.0": "ea4adf30f1a35669",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libgee-0.8.so.2": "cb3df6f54ec245ec",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-7.so.7": "ee373dfc6654a557",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:gio-unix-2.0": "288b5f0cc7faa107",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:granite-7": "b0fc788262956b15",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:libadwaita-1": "52499630798821ca",
+   "pkgconfig:pango": "e37146fc6b99cfd0",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:orbylis-granite7-devel": "7.9.0 6.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
+  },
   "com.github.ryonakano.reco": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -1335,6 +1613,49 @@
    "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
    "pkgconfig:libhandy-1": "6359e71106b6091c",
    "pkgconfig:libsoup-2.4": "730ee5133c47df64"
+  },
+  "com.github.subhadeepjasu.pebbles": {
+   "ld-linux-x86-64.so.2": "8369872922d30be8",
+   "libadwaita-1.so.0": "ea4adf30f1a35669",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libdl.so.2": "0be536daee3c0f3c",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgdk_pixbuf-2.0.so.0": "6c6371a41619e824",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-7.so.7": "ee373dfc6654a557",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libm.so.6": "ca0506c905983263",
+   "libpthread.so.0": "f86a49ea5a8f95b5",
+   "libpython3.15.so.1.0": "6d29a5273f1b0dbd",
+   "libsoup-3.0.so.0": "bd94cfb747e6277b",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "libz.so.1": "bcc97bb783dd4986",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
+   "pkgconfig:granite-7": "b0fc788262956b15",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libadwaita-1": "52499630798821ca",
+   "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libsoup3-devel": "3.8.2 2.fc45",
+   "rpm:orbylis-granite7-devel": "7.9.0 6.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "com.github.suzie97.communique": {},
   "com.github.syfds.soundy": {
@@ -1558,6 +1879,22 @@
    "libz.so.1": "bcc97bb783dd4986",
    "libzstd.so.1": "b706a8be84f39a47"
   },
+  "com.spotify.Client": {
+   "libX11.so.6": "1d2e454493d37a1e",
+   "libbz2.so.1": "9911b43735fe9104",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "liblz4.so.1": "e062452e97b4a9ca",
+   "liblzma.so.5": "1d6722b63c8d4cca",
+   "liblzo2.so.2": "d4e4b71879ed955a",
+   "libm.so.6": "ca0506c905983263",
+   "libva-drm.so.2": "50b75ba2032a02f6",
+   "libva-x11.so.2": "1f86dff1f06d6a51",
+   "libva.so.2": "2cd1d4893704cefc",
+   "libvdpau.so.1": "0485b9977bef45cb",
+   "libz.so.1": "bcc97bb783dd4986",
+   "libzstd.so.1": "b706a8be84f39a47"
+  },
   "com.valvesoftware.Steam": {
    "libEGL.so.1": "993f6455b9cc6619",
    "libGL.so.1": "9c832da7174fbd2f",
@@ -1651,6 +1988,35 @@
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:pango": "e37146fc6b99cfd0",
    "pkgconfig:pangocairo": "c6d0d1b9f3d87cfd"
+  },
+  "hr.from.josipantolis.life": {
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libgdk-3.so.0": "3734c761eebf0ba3",
+   "libgee-0.8.so.2": "cb3df6f54ec245ec",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite.so.6": "20613b522fe65c9e",
+   "libgtk-3.so.0": "dea15ed13aae0666",
+   "libhandy-1.so.0": "04813f86b90537d4",
+   "libm.so.6": "ca0506c905983263",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:granite": "00b985e848583aff",
+   "pkgconfig:gtk+-3.0": "7bf0ff57193377b8",
+   "pkgconfig:libhandy-1": "6359e71106b6091c",
+   "rpm:atk-devel": "2.62.2 1.fc45",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gtk3-devel": "3.24.52 7.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libhandy-devel": "1.8.3 16.fc45",
+   "rpm:orbylis-granite6-devel": "6.3.0 2.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "hr.from.josipantolis.sage": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -1799,6 +2165,32 @@
    "pkgconfig:libadwaita-1": "52499630798821ca",
    "pkgconfig:libsoup-3.0": "716f41ba4ed61225"
   },
+  "io.github.ellie_commons.tomato": {
+   "libadwaita-1.so.0": "ea4adf30f1a35669",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcanberra.so.0": "d02b2e7c633f4d91",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-7.so.7": "ee373dfc6654a557",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:granite-7": "b0fc788262956b15",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:libadwaita-1": "52499630798821ca",
+   "pkgconfig:libcanberra": "aea19a3b121dbe38",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libcanberra-devel": "0.30 52.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:orbylis-granite7-devel": "7.9.0 6.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
+  },
   "io.github.flodavid.EspaceLibre": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -1852,6 +2244,59 @@
    "pkgconfig:libhandy-1": "6359e71106b6091c",
    "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
    "pkgconfig:libxml-2.0": "d667fef367fc34f6"
+  },
+  "io.github.jhaygood86.mauborgne": {
+   "ld-linux-x86-64.so.2": "8369872922d30be8",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgcrypt.so.20": "e01310ea2e6d3ae1",
+   "libgdk_pixbuf-2.0.so.0": "6c6371a41619e824",
+   "libgee-0.8.so.2": "cb3df6f54ec245ec",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgnutls.so.30": "0fb6693b837fcb7b",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-9.so.9": "4d41ba3260afb6bf",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libmarble-9.so.1": "c3d036744325d803",
+   "libsecret-1.so.0": "dfa6ffdf0c2b5c30",
+   "libsoup-3.0.so.0": "bd94cfb747e6277b",
+   "libwebkitgtk-6.0.so.4": "720841d88e3b07b5",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:gio-unix-2.0": "288b5f0cc7faa107",
+   "pkgconfig:gnutls": "ba95ce25bc5c66f7",
+   "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
+   "pkgconfig:granite-9": "f90bbd4db837ef99",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libportal": "777566b5b8695eb9",
+   "pkgconfig:libportal-gtk4": "f554643389015b02",
+   "pkgconfig:libsecret-1": "e386683928f229de",
+   "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
+   "pkgconfig:marble-9": "71e47cc442adbcee",
+   "pkgconfig:webkitgtk-6.0": "82fa2819ce0c860d",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:gnutls-devel": "3.8.14 1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:javascriptcoregtk6.0-devel": "2.54.5 1.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libgcrypt-devel": "1.12.2 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libgpg-error-devel": "1.61 2.fc45",
+   "rpm:libsecret-devel": "0.21.8.2 2.fc45",
+   "rpm:libsoup3-devel": "3.8.2 2.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 20.fc45",
+   "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
+   "rpm:orbylis-marble9-devel": "27.0 23.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:webkitgtk6.0-devel": "2.54.5 1.fc45"
   },
   "io.github.leolost2605.detective": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -2238,6 +2683,41 @@
    "pkgconfig:poppler-glib": "dcc2258af352dd59",
    "pkgconfig:sysprof-capture-4": "b07187147b72392e"
   },
+  "org.orbylis.Android": {
+   "libarchive.so.13": "d02c764cbec33e5f",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcrypto.so.4": "a0487cac9dcb9643",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-9.so.9": "4d41ba3260afb6bf",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libsoup-3.0.so.0": "bd94cfb747e6277b",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:gio-unix-2.0": "288b5f0cc7faa107",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
+   "pkgconfig:granite-9": "f90bbd4db837ef99",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libarchive": "243dd373d60d2de8",
+   "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libarchive-devel": "3.8.9 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libsoup3-devel": "3.8.2 2.fc45",
+   "rpm:openssl-devel": "4.0.4 1.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 20.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
+  },
   "org.orbylis.Atelier": {
    "libc.so.6": "1c4ece44dbbcedb2",
    "libgio-2.0.so.0": "37c62bf5440c0baf",
@@ -2454,6 +2934,41 @@
    "pkgconfig:libportal": "777566b5b8695eb9",
    "pkgconfig:libportal-gtk4": "f554643389015b02",
    "pkgconfig:shumate-1.0": "dd0c887aea3d51f8"
+  },
+  "org.orbylis.camera": {
+   "ld-linux-x86-64.so.2": "8369872922d30be8",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcanberra.so.0": "d02b2e7c633f4d91",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-9.so.9": "4d41ba3260afb6bf",
+   "libgraphene-1.0.so.0": "29a71281a520c6ef",
+   "libgstpbutils-1.0.so.0": "114c691937766e42",
+   "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
+   "libgstvideo-1.0.so.0": "8f7b0fe708643b59",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "pkgconfig:gee-0.8": "d06bdd07cd343a82",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:granite-9": "f90bbd4db837ef99",
+   "pkgconfig:gstreamer-1.0": "cbb15156557e01c1",
+   "pkgconfig:gstreamer-pbutils-1.0": "9ccdb9001c848955",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:libcanberra": "aea19a3b121dbe38",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gstreamer1-devel": "1.28.10 1.fc45",
+   "rpm:gstreamer1-plugins-base-devel": "1.28.10 1.orbylis1.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:libcanberra-devel": "0.30 52.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 20.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.capnet-assist": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
@@ -2740,6 +3255,37 @@
    "pkgconfig:granite-9": "f90bbd4db837ef99",
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:libportal": "777566b5b8695eb9"
+  },
+  "org.orbylis.strata": {
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-9.so.9": "4d41ba3260afb6bf",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libmarble-9.so.1": "c3d036744325d803",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
+   "pkgconfig:granite-9": "f90bbd4db837ef99",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:marble-9": "71e47cc442adbcee",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 20.fc45",
+   "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
+   "rpm:orbylis-marble9-devel": "27.0 23.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.tasks": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
@@ -3044,11 +3590,856 @@
    "pkgconfig:gtk4": "215c67ee933bb259"
   }
  },
- "failed": {},
- "pending": [
-  "org.orbylis.Android",
-  "org.orbylis.strata"
- ],
- "runtime": "04b899dd150c2f3f68a7c1e613457cdb37417467448d7c656fd92dbff24ba058",
- "runtime_content": "d5e207f6a5cf14a1d393647a08f631209f7acd045fae8450349f7267ff1ebf48"
+ "failed": {
+  "com.github.louis77.tuner": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "ffdebf0f566424214cd6941eec7b3f61e0fa3254:246ca4b288af"
+  },
+  "com.obsproject.Studio": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "5c7e065d5724090b2f13a6d271f3cc4236b8e6b8:264167905a73:1479eb066d659368"
+  },
+  "io.github.jhaygood86.lookout": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "197719f089c9e9b64e4a4c808188c16a3318d455:0e1ade4d1213:1dfbf231023d5af6"
+  },
+  "io.github.wivrn.wivrn": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "3778dd266340bace670be7fb35daec3839afcecf:d911a5373dc2"
+  },
+  "org.orbylis.cellmere": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "4da61db1b94846a880fd1e7c95565bf76536d8d4:b28d1c013396"
+  },
+  "org.orbylis.lectern": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "7538701c610a4ddd45fbf14c487de67686e4721e:b28d1c013396"
+  },
+  "org.orbylis.quill": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "eab20b519c3964c129f987504e0700849f2ab4f6:b28d1c013396"
+  },
+  "org.videolan.VLC": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "a0f425f6a9a8f2d11735cf6abf10c64821a50ea2:029d87f1d29e:215bd5af74434832"
+  },
+  "us.zoom.Zoom": {
+   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
+   "key": "5c06a9e286a89aa99a4a2e74cf1a0d846f40d847:32de9c1ceb6c"
+  }
+ },
+ "fedora": {
+  "com.epicgames.launcher": {
+   "modules": [
+    {
+     "name": "libappindicator",
+     "sources": [
+      {
+       "url": "https://launchpad.net/libappindicator/12.10/12.10.0/+download/libappindicator-12.10.0.tar.gz"
+      },
+      {},
+      {}
+     ]
+    },
+    {
+     "name": "intltool",
+     "sources": [
+      {
+       "url": "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz"
+      },
+      {
+       "path": "/work/lane-work/com.epicgames.launcher/src/shared-modules/intltool/intltool-perl5.26-regex-fixes.patch"
+      }
+     ]
+    },
+    {
+     "name": "dbus-glib",
+     "sources": [
+      {
+       "url": "https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-0.116.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libdbusmenu",
+     "sources": [
+      {
+       "url": "https://launchpad.net/libdbusmenu/16.04/16.04.0/+download/libdbusmenu-16.04.0.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libindicator",
+     "sources": [
+      {
+       "url": "https://launchpad.net/libindicator/12.10/12.10.1/+download/libindicator-12.10.1.tar.gz"
+      },
+      {},
+      {}
+     ]
+    },
+    {
+     "name": "EpicGamesLauncher",
+     "sources": [
+      {
+       "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.139.0%2Bg4a988bb/Linux/EpicGamesLauncher-x86_64.deb?launcherfilename=EpicGamesLauncher-x86_64.deb"
+      },
+      {
+       "path": "com.epicgames.launcher.metainfo.xml"
+      }
+     ]
+    },
+    {
+     "name": "umu",
+     "sources": [
+      {
+       "url": "https://github.com/Open-Wine-Components/umu-launcher/releases/download/1.4.4/umu-launcher-1.4.4-zipapp.tar"
+      },
+      {
+       "url": "https://github.com/Open-Wine-Components/egl-umu.git"
+      },
+      {
+       "path": "epic-games-launcher.sh"
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "intltool": "intltool 0.51.0 45.fc45"
+   }
+  },
+  "com.github.bcedu.valasimplehttpserver": {
+   "modules": [
+    {
+     "name": "libqrencode",
+     "sources": [
+      {
+       "url": "https://github.com/fukuchi/libqrencode"
+      }
+     ]
+    },
+    {
+     "name": "Soup",
+     "sources": [
+      {
+       "tag": "3.0.3",
+       "url": "https://gitlab.gnome.org/GNOME/libsoup"
+      }
+     ]
+    },
+    {
+     "name": "VServer",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "Soup": "libsoup3 3.8.2 2.fc45, libsoup3-devel 3.8.2 2.fc45"
+   }
+  },
+  "com.github.davidmhewitt.torrential": {
+   "modules": [
+    {
+     "name": "libevent",
+     "sources": [
+      {
+       "url": "https://github.com/libevent/libevent/releases/download/release-2.1.12-stable/libevent-2.1.12-stable.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "transmission",
+     "sources": [
+      {
+       "url": "https://github.com/transmission/transmission/releases/download/3.00/transmission-3.00.tar.xz"
+      },
+      {
+       "path": "transmission-legacy-ssl.patch"
+      }
+     ]
+    },
+    {
+     "name": "torrential",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "libevent": "libevent 2.1.13 1.fc45, libevent-devel 2.1.13 1.fc45"
+   }
+  },
+  "com.github.gabutakut.gabutdm": {
+   "modules": [
+    {
+     "name": "libcanberra",
+     "sources": [
+      {
+       "tag": "master",
+       "url": "git://git.0pointer.net/libcanberra.git"
+      }
+     ]
+    },
+    {
+     "name": "llibqrencode4",
+     "sources": [
+      {
+       "tag": "v4.0.0",
+       "url": "https://github.com/fukuchi/libqrencode.git"
+      }
+     ]
+    },
+    {
+     "name": "aria2",
+     "sources": [
+      {
+       "url": "https://github.com/aria2/aria2/releases/download/release-1.36.0/aria2-1.36.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "gabutdm",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "aria2": "aria2 1.37.0 12.fc45",
+    "libcanberra": "libcanberra 0.30 52.fc45, libcanberra-devel 0.30 52.fc45",
+    "llibqrencode4": "qrencode-libs 4.1.1 13.fc45, qrencode-devel 4.1.1 13.fc45"
+   }
+  },
+  "com.github.gylangsatria.clipstory": {
+   "modules": [
+    {
+     "name": "libayatana-appindicator",
+     "sources": [
+      {
+       "tag": "0.6.1",
+       "url": "https://github.com/AyatanaIndicators/libayatana-appindicator.git"
+      }
+     ]
+    },
+    {
+     "name": "intltool",
+     "sources": [
+      {
+       "url": "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/com.github.gylangsatria.clipstory/src/shared-modules/intltool/intltool-perl5.26-regex-fixes.patch"
+      }
+     ]
+    },
+    {
+     "name": "libdbusmenu",
+     "sources": [
+      {
+       "url": "https://launchpad.net/libdbusmenu/16.04/16.04.0/+download/libdbusmenu-16.04.0.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "ayatana-ido",
+     "sources": [
+      {
+       "tag": "0.10.4",
+       "url": "https://github.com/AyatanaIndicators/ayatana-ido.git"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libayatana-indicator",
+     "sources": [
+      {
+       "tag": "0.9.5",
+       "url": "https://github.com/AyatanaIndicators/libayatana-indicator.git"
+      }
+     ]
+    },
+    {
+     "name": "clipstory",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "intltool": "intltool 0.51.0 45.fc45"
+   }
+  },
+  "com.github.hezral.clips": {
+   "modules": [
+    {
+     "name": "chardet",
+     "sources": []
+    },
+    {
+     "name": "pydbus",
+     "sources": []
+    },
+    {
+     "name": "requests",
+     "sources": []
+    },
+    {
+     "name": "python-keyring",
+     "sources": []
+    },
+    {
+     "name": "python-xlib",
+     "sources": []
+    },
+    {
+     "name": "pynput",
+     "sources": []
+    },
+    {
+     "name": "libx11-dev",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libx11/libx11_1.6.9.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libxmu-headers",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxmu/libxmu_1.1.3.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libxt-dev",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxt/libxt_1.1.5.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libxmu-dev",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxmu/libxmu_1.1.3.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "xclip",
+     "sources": [
+      {
+       "url": "https://github.com/astrand/xclip.git"
+      }
+     ]
+    },
+    {
+     "name": "libpwquality",
+     "sources": [
+      {
+       "url": "https://github.com/libpwquality/libpwquality.git"
+      }
+     ]
+    },
+    {
+     "name": "clips",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "libpwquality": "libpwquality 1.4.5 18.fc45, libpwquality-devel 1.4.5 18.fc45",
+    "libx11-dev": "libX11 1.8.13 3.fc45, libX11-devel 1.8.13 3.fc45",
+    "libxmu-dev": "libXmu 1.2.1 6.fc45, libXmu-devel 1.2.1 6.fc45",
+    "libxmu-headers": "libXmu 1.2.1 6.fc45, libXmu-devel 1.2.1 6.fc45",
+    "libxt-dev": "libXt 1.3.1 5.fc45, libXt-devel 1.3.1 5.fc45"
+   }
+  },
+  "com.github.hezral.stashed": {
+   "modules": [
+    {
+     "name": "libx11-dev",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libx11/libx11_1.6.9.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libxmu-headers",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxmu/libxmu_1.1.3.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libxt-dev",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxt/libxt_1.1.5.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libxmu-dev",
+     "sources": [
+      {
+       "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxmu/libxmu_1.1.3.orig.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "xclip",
+     "sources": [
+      {
+       "url": "https://github.com/astrand/xclip.git"
+      }
+     ]
+    },
+    {
+     "name": "python-xlib",
+     "sources": []
+    },
+    {
+     "name": "pynput",
+     "sources": []
+    },
+    {
+     "name": "stashed",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "libx11-dev": "libX11 1.8.13 3.fc45, libX11-devel 1.8.13 3.fc45",
+    "libxmu-dev": "libXmu 1.2.1 6.fc45, libXmu-devel 1.2.1 6.fc45",
+    "libxmu-headers": "libXmu 1.2.1 6.fc45, libXmu-devel 1.2.1 6.fc45",
+    "libxt-dev": "libXt 1.3.1 5.fc45, libXt-devel 1.3.1 5.fc45"
+   }
+  },
+  "com.github.philip_scott.spice-up": {
+   "modules": [
+    {
+     "name": "gudev",
+     "sources": [
+      {
+       "tag": "234",
+       "url": "https://gitlab.gnome.org/GNOME/libgudev.git"
+      }
+     ]
+    },
+    {
+     "name": "libevdev",
+     "sources": [
+      {
+       "url": "https://www.freedesktop.org/software/libevdev/libevdev-1.12.0.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "libsoup",
+     "sources": [
+      {
+       "url": "https://gitlab.gnome.org/GNOME/libsoup/-/archive/2.68.2/libsoup-2.68.2.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "spice-up",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "libevdev": "libevdev 1.13.7 1.fc45, libevdev-devel 1.13.7 1.fc45",
+    "libsoup": "libsoup 2.74.3 12.fc45, libsoup-devel 2.74.3 12.fc45"
+   }
+  },
+  "com.github.ryonakano.pinit": {
+   "modules": [
+    {
+     "name": "blueprint-compiler",
+     "sources": [
+      {
+       "tag": "0.19.0",
+       "url": "https://gitlab.gnome.org/GNOME/blueprint-compiler.git"
+      }
+     ]
+    },
+    {
+     "name": "pinit",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "blueprint-compiler": "blueprint-compiler 0.22.2 1.fc45"
+   }
+  },
+  "com.github.subhadeepjasu.pebbles": {
+   "modules": [
+    {
+     "name": "python-dependencies",
+     "sources": [
+      {
+       "url": "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/c2/22/82184e9a5b50a4a298e9f8fe0bd8cfc483672dbfea8a3b57c78e2376b139/numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/78/f9/b6831508960d559581c448532ba4df312217072975486dbf2b24fcc5b76f/contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/0f/cc/cb989599eec12fda312e127eb8e04a8b21a7a6c94bf7ff1bc68273334a42/contourpy-1.4.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/2c/47/c99d5268f354002ce80f8d029cd9d7d872969da1de8b93d32de4dc56d6f4/fonttools-4.63.0-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/fc/f4/dadfec469313c7f428efa7e84b4aba9732f813c13ea7131a24b7b008ef57/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/6f/35/09c58daac34e6f6ea5c6dee0094b422118e5a7c265586008a95fd135ac5f/kiwisolver-1.5.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/e9/9e/c05e19657fd57841e476be1ab46c4d501bffbadbafdc31a6d665f8b737b6/pillow-12.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/de/af/4e8e6869cbed569d43c416fad3dc4ecb944cb5d9492defaed89ddd6fe871/pillow-12.2.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/10/bd/c038d7cc38edc1aa5bf91ab8068b63d4308c66c4c8bb3cbba7dfbc049f9c/pyparsing-3.3.2-py3-none-any.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/b8/90/2b3fd67ee273163faeda6d514be70b5596eaa0fd77b60ffc294ad0b34f5f/matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+      },
+      {
+       "url": "https://files.pythonhosted.org/packages/f4/84/32549e7a462dc311aed2ab62e5d2538028840b5c53a8be0195c789937c3d/matplotlib-3.11.2-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl"
+      }
+     ]
+    },
+    {
+     "name": "libsass",
+     "sources": [
+      {
+       "url": "https://github.com/sass/libsass/archive/3.5.4.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "sassc",
+     "sources": [
+      {
+       "url": "https://github.com/sass/sassc/archive/3.5.0.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "blueprint-compiler",
+     "sources": [
+      {
+       "tag": "v0.14.0",
+       "url": "https://gitlab.gnome.org/jwestman/blueprint-compiler"
+      }
+     ]
+    },
+    {
+     "name": "pebbles",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "blueprint-compiler": "blueprint-compiler 0.22.2 1.fc45"
+   }
+  },
+  "com.spotify.Client": {
+   "modules": [
+    {
+     "name": "squashfs-tools",
+     "sources": [
+      {
+       "tag": "4.7",
+       "url": "https://github.com/plougher/squashfs-tools.git"
+      }
+     ]
+    },
+    {
+     "name": "lzo",
+     "sources": [
+      {
+       "url": "https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "libayatana-appindicator",
+     "sources": [
+      {
+       "tag": "0.5.94",
+       "url": "https://github.com/AyatanaIndicators/libayatana-appindicator.git"
+      }
+     ]
+    },
+    {
+     "name": "intltool",
+     "sources": [
+      {
+       "url": "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz"
+      },
+      {
+       "path": "/__w/flatpak-remote/flatpak-remote/lane-work/com.spotify.Client/src/shared-modules/intltool/intltool-perl5.26-regex-fixes.patch"
+      }
+     ]
+    },
+    {
+     "name": "libdbusmenu",
+     "sources": [
+      {
+       "url": "https://launchpad.net/libdbusmenu/16.04/16.04.0/+download/libdbusmenu-16.04.0.tar.gz"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "ayatana-ido",
+     "sources": [
+      {
+       "tag": "0.10.4",
+       "url": "https://github.com/AyatanaIndicators/ayatana-ido.git"
+      },
+      {}
+     ]
+    },
+    {
+     "name": "libayatana-indicator",
+     "sources": [
+      {
+       "tag": "0.9.4",
+       "url": "https://github.com/AyatanaIndicators/libayatana-indicator.git"
+      }
+     ]
+    },
+    {
+     "name": "ffmpeg-4.4",
+     "sources": [
+      {
+       "url": "https://ffmpeg.org/releases/ffmpeg-4.4.8.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "spotify-preload",
+     "sources": [
+      {
+       "path": "spotify-preload.c"
+      }
+     ]
+    },
+    {
+     "name": "spotify",
+     "sources": [
+      {},
+      {
+       "path": "com.spotify.Client.desktop"
+      },
+      {
+       "path": "com.spotify.Client.appdata.xml"
+      },
+      {
+       "path": "com.spotify.Client.svg"
+      },
+      {
+       "path": "com.spotify.Client-symbolic.svg"
+      },
+      {
+       "path": "spotify-bin"
+      },
+      {
+       "url": "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_99.snap"
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "intltool": "intltool 0.51.0 45.fc45",
+    "libayatana-appindicator": "libayatana-appindicator-gtk3 0.6.0 1.fc45, libayatana-appindicator-gtk3-devel 0.6.0 1.fc45",
+    "libayatana-indicator": "libayatana-indicator-gtk3 0.9.5 1.fc45, libayatana-indicator-gtk3-devel 0.9.5 1.fc45",
+    "lzo": "lzo 2.10 17.fc45, lzo-devel 2.10 17.fc45"
+   }
+  },
+  "hr.from.josipantolis.life": {
+   "modules": [
+    {
+     "name": "gsl",
+     "sources": [
+      {
+       "url": "https://ftp.gnu.org/gnu/gsl/gsl-2.6.tar.gz"
+      }
+     ]
+    },
+    {
+     "name": "life",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "io.github.ellie_commons.tomato": {
+   "modules": [
+    {
+     "name": "canberra",
+     "sources": [
+      {
+       "url": "http://0pointer.de/lennart/projects/libcanberra/libcanberra-0.30.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "tomato",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "canberra": "libcanberra 0.30 52.fc45, libcanberra-devel 0.30 52.fc45"
+   }
+  },
+  "io.github.jhaygood86.mauborgne": {
+   "modules": [
+    {
+     "name": "libcotp",
+     "sources": [
+      {
+       "tag": "v4.2.2",
+       "url": "https://github.com/paolostivanin/libcotp.git"
+      }
+     ]
+    },
+    {
+     "name": "fontawesome",
+     "sources": [
+      {
+       "tag": "7.3.1",
+       "url": "https://github.com/FortAwesome/Font-Awesome.git"
+      }
+     ]
+    },
+    {
+     "name": "mauborgne",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "org.orbylis.Android": {
+   "modules": [
+    {
+     "name": "android",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "org.orbylis.camera": {
+   "modules": [
+    {
+     "name": "gst-plugins-rs",
+     "sources": [
+      {
+       "url": "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs.git"
+      }
+     ]
+    },
+    {
+     "name": "canberra",
+     "sources": [
+      {
+       "url": "http://0pointer.de/lennart/projects/libcanberra/libcanberra-0.30.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "camera",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {
+    "canberra": "libcanberra 0.30 52.fc45, libcanberra-devel 0.30 52.fc45"
+   }
+  },
+  "org.orbylis.strata": {
+   "modules": [
+    {
+     "name": "strata",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  }
+ },
+ "pending": [],
+ "runtime": "77a9e34b508240025c250d852c287109e56e61a79a5d6c8b35e30aa2337d88a2",
+ "runtime_content": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa"
 }
