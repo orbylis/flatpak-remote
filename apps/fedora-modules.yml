@@ -69,8 +69,6 @@ libayatana-indicator: [{packages: [libayatana-indicator-gtk3, libayatana-indicat
 libayatana-appindicator: [{packages: [libayatana-appindicator-gtk3, libayatana-appindicator-gtk3-devel], any-version: true}]
 libevdev:    [{packages: [libevdev, libevdev-devel]}]
 libevent:    [{packages: [libevent, libevent-devel]}]
-glu:         [{packages: [mesa-libGLU, mesa-libGLU-devel]}]
-libgeocode-glib0: [{packages: [geocode-glib, geocode-glib-devel], any-version: true}]
 libpwquality: [{packages: [libpwquality, libpwquality-devel], any-version: true}]
 llibqrencode4: [{packages: [qrencode-libs, qrencode-devel], any-version: true}]
 lzo:         [{packages: [lzo, lzo-devel]}]
