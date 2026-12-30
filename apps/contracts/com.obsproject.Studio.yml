@@ -31,4 +31,4 @@ expect:
   - org.freedesktop.LinuxAudio.Plugins
   env: {}
   module-hashes:
-    obs: cbd13f1884e5964c
+    obs: 07f5e2c53a187028
