@@ -1,6 +1,6 @@
 {
  "apps": {
-  "com.anthropic.ClaudeDesktop": "2dda4addbd5fffb79210b37de18079513f08e48d:24cbc29267f2",
+  "com.anthropic.ClaudeDesktop": "36fe2baf40e1b004d1fc99c991f11b882d655355:24cbc29267f2",
   "com.discordapp.Discord": "287f45fc496ac3a5df84f336abdfa19d66311d2f:64d5305800d2",
   "com.epicgames.launcher": "f1c08735ab16a15434c2c8d9ab3cc1a8b9a0c685:f26b7db6d551:67feda4c43d86743",
   "com.github.akiraux.akira": "c26a02cb649a7f8de342e57ffdef9b7a60fb128a:2a62c6ad8d77",
@@ -98,7 +98,7 @@
   "com.github.treagod.spectator": "a7fe1761c4450ea1521b0af200e3a53b5538fab0:8c58ea98fe28",
   "com.github.watsonprojects.easydocs": "23462d7ad0716606a757300ffd9381c996165788:e9c4ba043e21",
   "com.github.ztefn.haguichi": "7ec5321516525b6b7db5fb9adf157d7c9045ffcb:246ca4b288af",
-  "com.google.AntigravityIDE": "7b5943a6cbee25990cb08f0bd16b656007e80d07:71eb84555bda",
+  "com.google.AntigravityIDE": "36fe2baf40e1b004d1fc99c991f11b882d655355:71eb84555bda",
   "com.google.Chrome": "649b1b787e8bd82a61fee6f5ccef886e046ce191:210c30f6e114",
   "com.manexim.codecard": "01518f10faf634f2d8dd7878f1604e6a314c5577:246ca4b288af",
   "com.manexim.home": "3342e88301109815bd0714b7150490afeac29e89:246ca4b288af",
@@ -4484,6 +4484,51 @@
  },
  "failed": {},
  "fedora": {
+  "com.anthropic.ClaudeDesktop": {
+   "modules": [
+    {
+     "name": "cowork",
+     "sources": [
+      {
+       "path": "cowork-shim.c"
+      },
+      {
+       "path": "cowork-host-helper"
+      }
+     ]
+    },
+    {
+     "name": "claude-desktop",
+     "sources": [
+      {
+       "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.3155.2_amd64.deb"
+      },
+      {
+       "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.3155.2_arm64.deb"
+      },
+      {
+       "path": "apply_extra.sh"
+      },
+      {
+       "path": "claude-desktop-wrapper"
+      },
+      {
+       "path": "../_shared/sdk-extension-launcher.sh"
+      },
+      {
+       "path": "com.anthropic.ClaudeDesktop.desktop"
+      },
+      {
+       "path": "com.anthropic.ClaudeDesktop.metainfo.xml"
+      },
+      {
+       "path": "com.anthropic.ClaudeDesktop.png"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "com.epicgames.launcher": {
    "modules": [
     {
@@ -5676,6 +5721,40 @@
    "replaced": {
     "gtksourceview": "gtksourceview4 4.8.4 13.fc45, gtksourceview4-devel 4.8.4 13.fc45"
    }
+  },
+  "com.google.AntigravityIDE": {
+   "modules": [
+    {
+     "name": "antigravity",
+     "sources": [
+      {
+       "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/linux-x64/Antigravity%20IDE.tar.gz"
+      },
+      {
+       "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/linux-arm/Antigravity%20IDE.tar.gz"
+      },
+      {
+       "path": "apply_extra.sh"
+      },
+      {
+       "path": "antigravity-wrapper"
+      },
+      {
+       "path": "../_shared/sdk-extension-launcher.sh"
+      },
+      {
+       "path": "com.google.AntigravityIDE.desktop"
+      },
+      {
+       "path": "com.google.AntigravityIDE.metainfo.xml"
+      },
+      {
+       "path": "com.google.AntigravityIDE.png"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
   },
   "com.mongodb.Compass": {
    "modules": [
@@ -8120,6 +8199,6 @@
   }
  },
  "pending": [],
- "runtime": "b2c1236ada52220892feaf7658eaab325e1efb1234df40841878868995c1abbf",
+ "runtime": "aac007b0f1830d9f4f66fc07ed669eb80ba498c90114924f43ceba976b4f4885",
  "runtime_content": "00b68027b52096cc6376b72947ae0650f409e22775929b5f2756e2d2232a51f3"
 }
