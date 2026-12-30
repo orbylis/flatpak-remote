@@ -30,6 +30,7 @@ alternatives 1.33 6.fc45
 appstream 1.1.3 4.fc45
 aria2 1.37.0 12.fc45
 aribb24 1.0.3^20160216git5e9be27 6.fc45
+assimp 6.0.6 1.fc45
 at-spi2-atk 2.62.2 1.fc45
 at-spi2-core 2.62.2 1.fc45
 atk 2.62.2 1.fc45
@@ -701,6 +702,7 @@ jbig2dec-libs 0.20 9.fc45
 jbigkit-libs 2.1 34.fc45
 json-c 0.18 9.fc45
 json-glib 1.10.8 11.fc45
+jsoncpp 1.9.6 3.fc44
 kde-filesystem 5 8.fc45
 keyutils-libs 1.6.3 8.fc45
 kf5-filesystem 5.116.0 7.fc45
@@ -1082,9 +1084,10 @@ openssh 10.6p1 1.fc45
 openssh-clients 10.6p1 1.fc45
 openssh-keysign 10.6p1 1.fc45
 openssl-libs 4.0.4 1.fc45
+openxr-libs 1.1.65 1.fc45
 opus 1.6 3.fc45
 opusfile 0.12 20.fc45
-orbylis-granite 9.0.0 20.fc45
+orbylis-granite 9.0.0 21.fc45
 orbylis-granite6 6.3.0 2.fc45
 orbylis-granite7 7.9.0 6.fc45
 orbylis-icons 27.0 10.fc45
@@ -1092,8 +1095,10 @@ orbylis-marble-core 27.0 23.fc45
 orbylis-marble6 27.0 23.fc45
 orbylis-marble7 27.0 23.fc45
 orbylis-marble9 27.0 23.fc45
-orbylis-stylesheet 27.0 10.fc45
-orbylis-wingpanel 27.0 27.fc45
+orbylis-qt-quick 27.0 1.fc45
+orbylis-qt-theme 27.0 1.fc45
+orbylis-stylesheet 27.0 11.fc45
+orbylis-wingpanel 27.0 28.fc45
 orc 0.4.41 4.fc45
 p11-kit 0.26.6 1.fc45
 p11-kit-client 0.26.6 1.fc45
@@ -1121,6 +1126,7 @@ pkgconf-m4 2.5.1 2.fc45runtime1
 pkgconf-pkg-config 2.5.1 2.fc45runtime1
 plutosvg 0.0.8 3.fc45
 plutovg 1.3.3 2.fc45
+poly2tri 0.0^20130501hg26242d0aa7b8 8.fc45
 poppler 26.08.0 2.fc45
 poppler-data 0.4.11 12.fc45
 poppler-glib 26.08.0 2.fc45
@@ -1129,6 +1135,7 @@ procps-ng 4.0.6 2.fc45
 protobuf-cpp 6.33.5 7.fc45
 protobuf3-c 1.5.2 52.fc45
 publicsuffix-list-dafsa 20261213 1.fc45
+pugixml 1.16 2.fc45
 pulseaudio-libs 17.0 11.fc45
 pulseaudio-libs-glib2 17.0 11.fc45
 python-pip-wheel 26.1.2 5.fc45
@@ -1158,6 +1165,10 @@ qt6-qtbase 6.12.1 1.fc45
 qt6-qtbase-common 6.12.1 1.fc45
 qt6-qtbase-gui 6.12.1 1.fc45
 qt6-qtdeclarative 6.12.1 1.fc45
+qt6-qtmultimedia 6.12.1 1.fc45
+qt6-qtquick3d 6.12.1 1.fc45
+qt6-qtquicktimeline 6.12.1 1.fc45
+qt6-qtshadertools 6.12.1 1.fc45
 qt6-qtsvg 6.12.1 1.fc45
 qt6-qttranslations 6.12.1 1.fc45
 qt6-qtwayland 6.12.1 1.fc45
