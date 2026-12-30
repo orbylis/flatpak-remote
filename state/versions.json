@@ -147,13 +147,16 @@
   "org.orbylis.calendar": "913b3c4530b3895bdd18da3a721437a5251eee7c:d58da2232f4a",
   "org.orbylis.camera": "021721a0504c1e72fa3c01019116b2958be0b411:246ca4b288af",
   "org.orbylis.capnet-assist": "c49d2beb5b4df1a1194c80b99de46019c7edbdb9:246ca4b288af",
+  "org.orbylis.cellmere": "002add87ec273aaff9c480aae916853ab10afa15:b28d1c013396",
   "org.orbylis.code": "d9ebe0c597a19ccca05269f2f5a7956ffd6915a9:0b4cd87410fd",
   "org.orbylis.containers": "e89a966f2e36e04bbb8e68c661d671b5e8ad2c91:b28d1c013396",
   "org.orbylis.fonts": "78d86af67ef918499c9cb480604f83bff9c3f838:b28d1c013396",
+  "org.orbylis.lectern": "f338a49b759942c88cbf55b57e7174c2017d4184:b28d1c013396",
   "org.orbylis.mail": "4b38648872cf7bb8b24fe59aed75f75b02f66038:b28d1c013396",
   "org.orbylis.maps": "b9b78f61d28a658e2b719caac1c5d584b0487df0:47d292618e66",
   "org.orbylis.music": "6c411da11b4a3dc5b9d626ef1f2a1fdce6ea12fc:f53de806c259",
   "org.orbylis.photos": "82187f18d96236f35f3ac51c1063107d45191b53:b7a734af5d6d",
+  "org.orbylis.quill": "c7fd754d3d0500cd5e17fc3dfaa13d373fbced69:b28d1c013396",
   "org.orbylis.screenshot": "5e3a8f6f4a02ffb0eb4366b05b27eabeaf2881de:246ca4b288af",
   "org.orbylis.strata": "7a8cc3133d44cca164f62bd520624cea98ba9c46:2f697cf05ea1",
   "org.orbylis.tasks": "0cb13512f4697aefd04b8c03096f14bec5e7b9fb:246ca4b288af",
@@ -162,7 +165,7 @@
   "org.quadrahq.Quadra": "45454054ad61745729122ea660fcef282b4c487c:f1b1f152fa53",
   "org.small_tech.comet": "5df0e03200984ff073685c54e5edd48e0349f5ad:246ca4b288af",
   "org.tigervnc.vncviewer": "3b85bace02501b9b2193524cd1e41ddcb3ec5ac8:ad8f071ed658:32f257b3f7841676",
-  "org.videolan.VLC": "a0f425f6a9a8f2d11735cf6abf10c64821a50ea2:029d87f1d29e:215bd5af74434832",
+  "org.videolan.VLC": "a0f425f6a9a8f2d11735cf6abf10c64821a50ea2:029d87f1d29e:53f6c3183002f5e5",
   "org.xodusgaming.nexus": "7bc3e7458ebff9f664677be2bbeaf1330790755e:b023a39bfb04:530bed9d763d8a8a",
   "page.codeberg.elly_code.cherrypick": "604d9182dbf5ef0b1d2fd2ec5a01bdf30d1c18cd:246ca4b288af",
   "page.codeberg.elly_code.inscriptions": "6f5016cfb5f304df13bc5318111525da407179ba:246ca4b288af",
@@ -171,7 +174,7 @@
   "page.codeberg.elly_code.rollit": "2116c8aac3413b5a30d07d6ba672ed6077e9f58d:246ca4b288af",
   "us.zoom.Zoom": "5c06a9e286a89aa99a4a2e74cf1a0d846f40d847:32de9c1ceb6c"
  },
- "compat_i386": "4bcd37e5f2215963",
+ "compat_i386": "04723180ff8c1ae2",
  "deps": {
   "com.anthropic.ClaudeDesktop": {
    "libc.so.6": "1c4ece44dbbcedb2"
@@ -3145,6 +3148,57 @@
    "pkgconfig:libadwaita-1": "52499630798821ca",
    "pkgconfig:webkitgtk-6.0": "82fa2819ce0c860d"
   },
+  "org.orbylis.cellmere": {
+   "ld-linux-x86-64.so.2": "8369872922d30be8",
+   "libadwaita-1.so.0": "ea4adf30f1a35669",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-9.so.9": "4d41ba3260afb6bf",
+   "libgraphene-1.0.so.0": "29a71281a520c6ef",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libm.so.6": "ca0506c905983263",
+   "libmarble-9.so.1": "c3d036744325d803",
+   "libmarble-core-1.so.1": "118fc5efba3497e8",
+   "libmythes-1.2.so.0": "8b69b7accf6cf2f3",
+   "libpango-1.0.so.0": "4b3e962630ed49a7",
+   "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
+   "libpoppler-glib.so.8": "5e1225ef27375727",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "pkgconfig:gdk-pixbuf-2.0": "c650a342afe5718a",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
+   "pkgconfig:granite-9": "f90bbd4db837ef99",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libadwaita-1": "52499630798821ca",
+   "pkgconfig:marble-9": "71e47cc442adbcee",
+   "pkgconfig:marble-core-1": "3e6c43c956956168",
+   "pkgconfig:mythes": "48a60d89be74983b",
+   "pkgconfig:pangocairo": "c6d0d1b9f3d87cfd",
+   "pkgconfig:poppler-glib": "dcc2258af352dd59",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:mythes-devel": "1.2.6 1.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 20.fc45",
+   "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
+   "rpm:orbylis-marble9-devel": "27.0 23.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:poppler-glib-devel": "26.08.0 2.fc45"
+  },
   "org.orbylis.code": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -3244,6 +3298,63 @@
    "pkgconfig:libarchive": "243dd373d60d2de8",
    "pkgconfig:libsoup-3.0": "716f41ba4ed61225",
    "pkgconfig:marble-9": "71e47cc442adbcee"
+  },
+  "org.orbylis.lectern": {
+   "ld-linux-x86-64.so.2": "8369872922d30be8",
+   "libadwaita-1.so.0": "ea4adf30f1a35669",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-9.so.9": "4d41ba3260afb6bf",
+   "libgraphene-1.0.so.0": "29a71281a520c6ef",
+   "libgstapp-1.0.so.0": "c7c4aaa2fdcfdf2b",
+   "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libm.so.6": "ca0506c905983263",
+   "libmarble-9.so.1": "c3d036744325d803",
+   "libmarble-core-1.so.1": "118fc5efba3497e8",
+   "libmythes-1.2.so.0": "8b69b7accf6cf2f3",
+   "libpango-1.0.so.0": "4b3e962630ed49a7",
+   "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
+   "libpoppler-glib.so.8": "5e1225ef27375727",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "pkgconfig:gdk-pixbuf-2.0": "c650a342afe5718a",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
+   "pkgconfig:granite-9": "f90bbd4db837ef99",
+   "pkgconfig:gstreamer-1.0": "cbb15156557e01c1",
+   "pkgconfig:gstreamer-app-1.0": "64ffa08fbec60280",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libadwaita-1": "52499630798821ca",
+   "pkgconfig:marble-9": "71e47cc442adbcee",
+   "pkgconfig:marble-core-1": "3e6c43c956956168",
+   "pkgconfig:mythes": "48a60d89be74983b",
+   "pkgconfig:pangocairo": "c6d0d1b9f3d87cfd",
+   "pkgconfig:poppler-glib": "dcc2258af352dd59",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gstreamer1-devel": "1.28.10 1.fc45",
+   "rpm:gstreamer1-plugins-base-devel": "1.28.10 1.orbylis1.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:mythes-devel": "1.2.6 1.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 20.fc45",
+   "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
+   "rpm:orbylis-marble9-devel": "27.0 23.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:poppler-glib-devel": "26.08.0 2.fc45"
   },
   "org.orbylis.mail": {
    "libadwaita-1.so.0": "ea4adf30f1a35669",
@@ -3392,6 +3503,57 @@
    "pkgconfig:libraw": "e40d98cc4c077387",
    "pkgconfig:marble-9": "71e47cc442adbcee",
    "pkgconfig:sqlite3": "138380ce5c2c76fa"
+  },
+  "org.orbylis.quill": {
+   "ld-linux-x86-64.so.2": "8369872922d30be8",
+   "libadwaita-1.so.0": "ea4adf30f1a35669",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcairo.so.2": "d89988171869bc7a",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libgio-2.0.so.0": "37c62bf5440c0baf",
+   "libglib-2.0.so.0": "8133376143685423",
+   "libgobject-2.0.so.0": "eaca44cdcc68c586",
+   "libgranite-9.so.9": "4d41ba3260afb6bf",
+   "libgraphene-1.0.so.0": "29a71281a520c6ef",
+   "libgtk-4.so.1": "df072dc97a441178",
+   "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
+   "libm.so.6": "ca0506c905983263",
+   "libmarble-9.so.1": "c3d036744325d803",
+   "libmarble-core-1.so.1": "118fc5efba3497e8",
+   "libmythes-1.2.so.0": "8b69b7accf6cf2f3",
+   "libpango-1.0.so.0": "4b3e962630ed49a7",
+   "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
+   "libpoppler-glib.so.8": "5e1225ef27375727",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "pkgconfig:gdk-pixbuf-2.0": "c650a342afe5718a",
+   "pkgconfig:gio-2.0": "f82c8a7710f47420",
+   "pkgconfig:glib-2.0": "70bad9dc742c575f",
+   "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
+   "pkgconfig:granite-9": "f90bbd4db837ef99",
+   "pkgconfig:gtk4": "215c67ee933bb259",
+   "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
+   "pkgconfig:libadwaita-1": "52499630798821ca",
+   "pkgconfig:marble-9": "71e47cc442adbcee",
+   "pkgconfig:marble-core-1": "3e6c43c956956168",
+   "pkgconfig:mythes": "48a60d89be74983b",
+   "pkgconfig:pangocairo": "c6d0d1b9f3d87cfd",
+   "pkgconfig:poppler-glib": "dcc2258af352dd59",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:mythes-devel": "1.2.6 1.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 20.fc45",
+   "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
+   "rpm:orbylis-marble9-devel": "27.0 23.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:poppler-glib-devel": "26.08.0 2.fc45"
   },
   "org.orbylis.screenshot": {
    "libc.so.6": "1c4ece44dbbcedb2",
@@ -4033,20 +4195,8 @@
  },
  "failed": {
   "com.obsproject.Studio": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "5c7e065d5724090b2f13a6d271f3cc4236b8e6b8:264167905a73:1479eb066d659368"
-  },
-  "org.orbylis.cellmere": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "4da61db1b94846a880fd1e7c95565bf76536d8d4:b28d1c013396"
-  },
-  "org.orbylis.lectern": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "7538701c610a4ddd45fbf14c487de67686e4721e:b28d1c013396"
-  },
-  "org.orbylis.quill": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "eab20b519c3964c129f987504e0700849f2ab4f6:b28d1c013396"
+   "fp": "e114a9877543b2d5e5f7f8536baf993cdbbb9a40f78108dd21c955909110a507",
+   "key": "5c7e065d5724090b2f13a6d271f3cc4236b8e6b8:21cfbc2d0b25:2952bf3c36d8decc"
   }
  },
  "fedora": {
@@ -5060,6 +5210,55 @@
     "canberra": "libcanberra 0.30 52.fc45, libcanberra-devel 0.30 52.fc45"
    }
   },
+  "org.orbylis.cellmere": {
+   "modules": [
+    {
+     "name": "cellmere",
+     "sources": [
+      {
+       "path": "."
+      },
+      {
+       "url": "https://github.com/orbylis/orbylis-craft.git"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "org.orbylis.lectern": {
+   "modules": [
+    {
+     "name": "lectern",
+     "sources": [
+      {
+       "path": "."
+      },
+      {
+       "url": "https://github.com/orbylis/orbylis-craft.git"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "org.orbylis.quill": {
+   "modules": [
+    {
+     "name": "quill",
+     "sources": [
+      {
+       "path": "."
+      },
+      {
+       "url": "https://github.com/orbylis/orbylis-craft.git"
+      },
+      {}
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "org.orbylis.strata": {
    "modules": [
     {
@@ -5579,6 +5778,6 @@
   }
  },
  "pending": [],
- "runtime": "77a9e34b508240025c250d852c287109e56e61a79a5d6c8b35e30aa2337d88a2",
- "runtime_content": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa"
+ "runtime": "d418ee104dd83b48993b0c31b118eb5f5fc01b84064ed2e4dbc7ccc550f2dab4",
+ "runtime_content": "e114a9877543b2d5e5f7f8536baf993cdbbb9a40f78108dd21c955909110a507"
 }

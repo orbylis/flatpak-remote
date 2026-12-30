@@ -766,7 +766,7 @@ libgailutil-3.so.0
 libgailutil-3.so.0.0.0
 libgailutil.so.18
 libgailutil.so.18.0.1
-libgallium-26.3.2.so
+libgallium-26.3.3.so
 libgbm.so.1
 libgbm.so.1.0.0
 libgcc_s-16-20261029.so.1
