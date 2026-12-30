@@ -3590,44 +3590,7 @@
    "pkgconfig:gtk4": "215c67ee933bb259"
   }
  },
- "failed": {
-  "com.github.louis77.tuner": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "ffdebf0f566424214cd6941eec7b3f61e0fa3254:246ca4b288af"
-  },
-  "com.obsproject.Studio": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "5c7e065d5724090b2f13a6d271f3cc4236b8e6b8:264167905a73:1479eb066d659368"
-  },
-  "io.github.jhaygood86.lookout": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "197719f089c9e9b64e4a4c808188c16a3318d455:0e1ade4d1213:1dfbf231023d5af6"
-  },
-  "io.github.wivrn.wivrn": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "3778dd266340bace670be7fb35daec3839afcecf:d911a5373dc2"
-  },
-  "org.orbylis.cellmere": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "4da61db1b94846a880fd1e7c95565bf76536d8d4:b28d1c013396"
-  },
-  "org.orbylis.lectern": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "7538701c610a4ddd45fbf14c487de67686e4721e:b28d1c013396"
-  },
-  "org.orbylis.quill": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "eab20b519c3964c129f987504e0700849f2ab4f6:b28d1c013396"
-  },
-  "org.videolan.VLC": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "a0f425f6a9a8f2d11735cf6abf10c64821a50ea2:029d87f1d29e:215bd5af74434832"
-  },
-  "us.zoom.Zoom": {
-   "fp": "a5cbd5118b5fe333087a0411fb0cefe7a994c05e491977e3a77df590aa5352fa",
-   "key": "5c06a9e286a89aa99a4a2e74cf1a0d846f40d847:32de9c1ceb6c"
-  }
- },
+ "failed": {},
  "fedora": {
   "com.epicgames.launcher": {
    "modules": [
