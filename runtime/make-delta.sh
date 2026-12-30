@@ -54,6 +54,16 @@ if grep -qx libportal "$packages" && ! compgen -G "$work/rpms/libportal-[0-9]*.o
 fi
 # rpm creates a package's users even with --noscripts, which fails in this tree (samba-common): skip that too
 rpm_install() { rpm --root="$work/root" --define '__systemd_sysusers /bin/true' --nodeps --noscripts --nosignature "$@"; }
+# Whether the base has a newer build of a downloaded Fedora package: Fedora's runtime images carry rebuilds of their own
+# (release "2.fc45runtime1"), newer than the repositories' "2.fc45", which a dependency still downloads
+base_is_newer() {
+    local name arch have want
+    name=$(rpm -qp --nosignature --qf '%{NAME}' "$1") arch=$(rpm -qp --nosignature --qf '%{ARCH}' "$1")
+    have=$(rpm --root="$work/root" -q --qf '%{VERSION} %{RELEASE}\n' "$name.$arch" 2>/dev/null) || return 1
+    want=$(rpm -qp --nosignature --qf '%{VERSION} %{RELEASE}' "$1")
+    set -- $(tail -1 <<<"$have") $want
+    [ "$(rpm --eval "%{lua:local v = rpm.vercmp('$1', '$3'); print(v ~= 0 and v or rpm.vercmp('$2', '$4'))}")" = 1 ]
+}
 
 # Fedora's base images lag its repositories: update every package in them, as `dnf upgrade` would. The Pantheon
 # packages are left out by name, so Fedora's builds of them never replace ours. The updates get their own layer.
@@ -110,7 +120,11 @@ rm -f "$work"/rpms/glibc-all-langpacks-*.rpm "$work"/rpms/glibc-langpack-*.rpm
 # were left out (llvm-libs), and then the package has to be taken after all
 replace=()
 for f in "$work"/rpms/*.rpm; do
-    if rpm --root="$work/root" -q "$(rpm -qp --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' "$f")" >/dev/null 2>&1; then
+    # One of ours that the base has overtaken is left for rpm to refuse: it needs a rebuild
+    if [[ $f != *.orbylis* ]] && base_is_newer "$f"; then
+        echo "the base has a newer build: $(basename "$f")"
+        rm -f "$f"
+    elif rpm --root="$work/root" -q "$(rpm -qp --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' "$f")" >/dev/null 2>&1; then
         absent=""
         while IFS= read -r lib; do
             [ -e "$work/root$lib" ] || { absent=$lib; break; }
