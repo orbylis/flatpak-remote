@@ -66,7 +66,7 @@ apps:
   # Lookout, GitHub and Azure DevOps panel indicators. Its git, for checking out a repository, is Fedora's
   # (apps/rpm-bundles/io.github.jhaygood86.lookout.*).
   - {id: io.github.jhaygood86.lookout, repo: jhaygood86/lookout, manifest: io.github.jhaygood86.lookout.yml, ref: release,
-     default: false, native: true, rpm_bundle: true, host_service: true, reviewed_services: 9bcd7cd147dc8d321dc211abe23fa7270792def5b5ef55a02458e29965cea10c}
+     default: false, native: true, rpm_bundle: true, host_service: true, reviewed_services: 38669806d84b16e6fdcd4fc0d16528da46f32b1da04c4d1f939c5b8a5544435a}
   # Containers, a Podman manager: our own. Talks to the person's rootless Podman socket; not preinstalled until it has run on real hardware.
   - {id: org.orbylis.containers, repo: orbylis/orbylis-containers, manifest: org.orbylis.containers.yml, ref: main,
      default: false, native: true}
@@ -135,7 +135,7 @@ apps:
   # WiVRn, the OpenXR streaming server for Meta Quest and other standalone headsets, from Flathub's package, server only
   # (see apps/overlays/io.github.wivrn.wivrn.yml and docs/adr/0046). Its protocol has to match the headset app's exactly.
   - {id: io.github.wivrn.wivrn, repo: flathub/io.github.wivrn.wivrn, manifest: io.github.wivrn.wivrn.yml,
-     ref: master, default: false, host_service: true, service_overlay: true, reviewed_services: 13c8eb445a1cba7615891c4357fa2283b50501be50d860c3c8df90f9223443e1,
+     ref: master, default: false, host_service: true, service_overlay: true, reviewed_services: 83c719e08688c5b1642467c38cde8a83d8368a0e60874e9ce09ec11d3d7e6d6d,
      notes: "VR streaming server; set up in System Settings > VR Headset"}
   # Discord, taken from Flathub's package and rebuilt on the Orbylis runtime; the user's machine downloads Discord itself
   # (see apps/overlays/com.discordapp.Discord.yml and docs/adr/0019). Still the Electron client: Discord's Rust client has
