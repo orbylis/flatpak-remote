@@ -162,7 +162,7 @@
   "org.orbylis.strata": "7a8cc3133d44cca164f62bd520624cea98ba9c46:2f697cf05ea1",
   "org.orbylis.tasks": "0cb13512f4697aefd04b8c03096f14bec5e7b9fb:246ca4b288af",
   "org.orbylis.videos": "0233c3dff89b9b27b7c737ebb2b1f35323ef20e9:f53de806c259",
-  "org.orbylis.web": "db0f3ecab05dd554090f867dc6823b2fcdd2b64b:b28d1c013396",
+  "org.orbylis.web": "176c153bc91d3b59645be2e6e34815595efe604c:b28d1c013396",
   "org.quadrahq.Quadra": "45454054ad61745729122ea660fcef282b4c487c:f1b1f152fa53",
   "org.small_tech.comet": "5df0e03200984ff073685c54e5edd48e0349f5ad:246ca4b288af",
   "org.tigervnc.vncviewer": "3b85bace02501b9b2193524cd1e41ddcb3ec5ac8:ad8f071ed658:32f257b3f7841676",
@@ -3995,7 +3995,35 @@
    "pkgconfig:pwquality": "30f063c9fcb6ee55",
    "pkgconfig:sqlite3": "138380ce5c2c76fa",
    "pkgconfig:webkitgtk-6.0": "82fa2819ce0c860d",
-   "pkgconfig:webkitgtk-web-process-extension-6.0": "9cf4357342a59081"
+   "pkgconfig:webkitgtk-web-process-extension-6.0": "9cf4357342a59081",
+   "rpm:cairo-devel": "1.18.6 1.fc45",
+   "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
+   "rpm:gcr-devel": "4.4.1 1.fc45",
+   "rpm:gdk-pixbuf2-devel": "2.44.8 3.fc45",
+   "rpm:glib2-devel": "2.91.1 0.1.orbylis1.fc45",
+   "rpm:graphene-devel": "1.10.8 6.fc45",
+   "rpm:gsettings-desktop-schemas-devel": "51.0 1.fc45",
+   "rpm:gtk4-devel": "4.24.2 2.fc45",
+   "rpm:harfbuzz-devel": "15.0.0 2.fc45",
+   "rpm:javascriptcoregtk6.0-devel": "2.54.5 1.fc45",
+   "rpm:json-glib-devel": "1.10.8 11.fc45",
+   "rpm:libadwaita-devel": "1.10.0 2.fc45",
+   "rpm:libgee-devel": "0.20.8 4.fc45",
+   "rpm:libportal-devel": "0.11.0 2.orbylis1.fc45",
+   "rpm:libportal-gtk4-devel": "0.11.0 2.orbylis1.fc45",
+   "rpm:libpwquality-devel": "1.4.5 18.fc45",
+   "rpm:libsecret-devel": "0.21.8.2 2.fc45",
+   "rpm:libsoup3-devel": "3.8.2 2.fc45",
+   "rpm:libxml2-devel": "2.15.4 1.fc45",
+   "rpm:nettle-devel": "4.0 5.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 20.fc45",
+   "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
+   "rpm:orbylis-marble9-devel": "27.0 23.fc45",
+   "rpm:p11-kit-devel": "0.26.6 1.fc45",
+   "rpm:pango-devel": "1.58.3 1.fc45",
+   "rpm:sqlite-devel": "3.54.1 2.fc45",
+   "rpm:wayland-devel": "1.26.0 3.fc45",
+   "rpm:webkitgtk6.0-devel": "2.54.5 1.fc45"
   },
   "org.quadrahq.Quadra": {
    "ld-linux-x86-64.so.2": "8369872922d30be8",
@@ -7679,6 +7707,19 @@
    "modules": [
     {
      "name": "strata",
+     "sources": [
+      {
+       "path": "."
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
+  "org.orbylis.web": {
+   "modules": [
+    {
+     "name": "orbylis-web",
      "sources": [
       {
        "path": "."
