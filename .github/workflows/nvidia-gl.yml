@@ -10,8 +10,14 @@ on:
   schedule:
     # Often: a new os-image should not wait a day for its extension
     - cron: "23 */3 * * *"
+  # orbylis/os-image dispatches this with a new image's driver version and waits for the extension before it moves the
+  # image's release tags (os-image ci/wait-nvidia-gl.sh)
   workflow_dispatch:
     inputs:
+      version:
+        description: Also build this driver version (an OS image about to be released)
+        type: string
+        default: ""
       force:
         description: Rebuild every kept version
         type: boolean
@@ -41,11 +47,13 @@ jobs:
         with: {ref: "${{ github.ref }}"}
       - name: Driver version of the published OS image
         id: host
+        env:
+          REQUESTED: ${{ inputs.version }}
         run: |
           set -a; . ./config.env; set +a
           v=$(skopeo inspect --no-tags docker://ghcr.io/orbylis/os-image:latest | jq -r '.Labels["org.orbylis.nvidia.version"] // empty')
           echo "OS image ships NVIDIA driver: ${v:-none}"
-          echo "versions=$v" >> "$GITHUB_OUTPUT"
+          echo "versions=$v $REQUESTED" >> "$GITHUB_OUTPUT"
       - id: plan
         env:
           HOST_VERSIONS: ${{ steps.host.outputs.versions }}
