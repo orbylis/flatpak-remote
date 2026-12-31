@@ -150,7 +150,7 @@
   "org.orbylis.camera": "021721a0504c1e72fa3c01019116b2958be0b411:246ca4b288af",
   "org.orbylis.capnet-assist": "c49d2beb5b4df1a1194c80b99de46019c7edbdb9:246ca4b288af",
   "org.orbylis.cellmere": "002add87ec273aaff9c480aae916853ab10afa15:b28d1c013396",
-  "org.orbylis.code": "d9ebe0c597a19ccca05269f2f5a7956ffd6915a9:0b4cd87410fd",
+  "org.orbylis.code": "673da7fab053264c7875553b8e8c80ddaa877d7d:0b4cd87410fd",
   "org.orbylis.containers": "e89a966f2e36e04bbb8e68c661d671b5e8ad2c91:b28d1c013396",
   "org.orbylis.fonts": "78d86af67ef918499c9cb480604f83bff9c3f838:b28d1c013396",
   "org.orbylis.lectern": "f338a49b759942c88cbf55b57e7174c2017d4184:b28d1c013396",
@@ -5684,11 +5684,11 @@
  },
  "failed": {
   "com.anthropic.ClaudeDesktop": {
-   "fp": "dbf35373b4f4fccc3b3867c34daaa689c0d3d56180ddc1cb5b156153164005d8",
+   "fp": "c4f719ff37ddf93c1ea1e7a512b45e420c1aea1dfbe83eec8e6c201d91bb6e08",
    "key": "3d14890431173803ee235972bea00e704f5b3916:24cbc29267f2"
   },
   "com.google.AntigravityIDE": {
-   "fp": "dbf35373b4f4fccc3b3867c34daaa689c0d3d56180ddc1cb5b156153164005d8",
+   "fp": "c4f719ff37ddf93c1ea1e7a512b45e420c1aea1dfbe83eec8e6c201d91bb6e08",
    "key": "08d0c6221859d49a3534c4e640c2e2af737532c8:71eb84555bda"
   }
  },
@@ -10292,33 +10292,6 @@
      ]
     },
     {
-     "name": "git2-glib",
-     "sources": [
-      {
-       "tag": "v1.2.0",
-       "url": "https://gitlab.gnome.org/GNOME/libgit2-glib.git"
-      }
-     ]
-    },
-    {
-     "name": "ssh2",
-     "sources": [
-      {
-       "tag": "libssh2-1.11.1",
-       "url": "https://github.com/libssh2/libssh2.git"
-      }
-     ]
-    },
-    {
-     "name": "libgit2",
-     "sources": [
-      {
-       "tag": "v1.7.2",
-       "url": "https://github.com/libgit2/libgit2.git"
-      }
-     ]
-    },
-    {
      "name": "editorconfig",
      "sources": [
       {
@@ -10363,9 +10336,7 @@
    ],
    "replaced": {
     "editorconfig": "editorconfig-libs 0.12.11 2.fc45, editorconfig-devel 0.12.11 2.fc45",
-    "git2-glib": "libgit2-glib 1.2.1 18.orbylis1.fc45, libgit2-glib-devel 1.2.1 18.orbylis1.fc45",
     "libpeas": "libpeas 2.2.1 9.fc45, libpeas-devel 2.2.1 9.fc45",
-    "ssh2": "libssh2 1.11.1 10.fc45, libssh2-devel 1.11.1 10.fc45",
     "universal-ctags": "ctags 6.2.1 5.fc45"
    }
   },
@@ -11278,5 +11249,5 @@
  },
  "pending": [],
  "runtime": "b4cb38db12110f13fc425e0254d6f37b2bdbd8f2fa0af616bf04bdd447e536d7",
- "runtime_content": "dbf35373b4f4fccc3b3867c34daaa689c0d3d56180ddc1cb5b156153164005d8"
+ "runtime_content": "c4f719ff37ddf93c1ea1e7a512b45e420c1aea1dfbe83eec8e6c201d91bb6e08"
 }
