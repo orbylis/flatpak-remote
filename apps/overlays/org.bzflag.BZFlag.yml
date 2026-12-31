@@ -1,0 +1,6 @@
+# GLU and c-ares are in the Orbylis Platform, so Flathub's copies are not built. GLEW is not, so its module stays.
+# Listed here rather than in apps/fedora-modules.yml, which would bundle them again when Flathub pins newer versions.
+strict: true
+modules:
+  glu: {remove: true}
+  c-ares: {remove: true}

@@ -207,3 +207,7 @@ apps:
   # (apps/rpm-bundles/com.obsproject.Studio.*) and obs-vkcapture, without x264. Not preinstalled.
   - {id: com.obsproject.Studio, repo: obsproject/obs-studio, manifest: build-aux/com.obsproject.Studio.json,
      ref: release, default: false, rpm_bundle: true, notes: "OBS built from source; browser source on Fedora's CEF"}
+  # BZFlag, the multiplayer tank game, taken from Flathub's package and rebuilt on the Orbylis runtime, with the Platform's
+  # GLU and c-ares (see apps/overlays/org.bzflag.BZFlag.yml). Not preinstalled.
+  - {id: org.bzflag.BZFlag, repo: flathub/org.bzflag.BZFlag, manifest: org.bzflag.BZFlag.json,
+     ref: master, default: false, notes: "multiplayer 3D tank game"}

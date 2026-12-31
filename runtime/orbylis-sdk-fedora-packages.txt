@@ -144,3 +144,5 @@ qt6-qtmultimedia-devel
 qt6-qtsvg-devel
 qt6-qtwayland-devel
 qt6-linguist
+# The Platform has c-ares (libcurl uses it); this lets apps build against it instead of bundling their own (BZFlag)
+c-ares-devel
