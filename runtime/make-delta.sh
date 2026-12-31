@@ -52,6 +52,11 @@ if grep -qx libportal "$packages" && ! compgen -G "$work/rpms/libportal-[0-9]*.o
     echo "libportal isn't the Orbylis build (is it in the Pantheon repo yet?)" >&2
     exit 1
 fi
+# libgit2-glib: Fedora's build links libgit2 1.9, beside the 2.0 the runtime ships
+if grep -qx libgit2-glib "$packages" && ! compgen -G "$work/rpms/libgit2-glib-[0-9]*.orbylis*.rpm" >/dev/null; then
+    echo "libgit2-glib isn't the Orbylis build (is it in the Pantheon repo yet?)" >&2
+    exit 1
+fi
 # rpm creates a package's users even with --noscripts, which fails in this tree (samba-common): skip that too
 rpm_install() { rpm --root="$work/root" --define '__systemd_sysusers /bin/true' --nodeps --noscripts --nosignature "$@"; }
 # Whether the base has a newer build of a downloaded Fedora package: Fedora's runtime images carry rebuilds of their own

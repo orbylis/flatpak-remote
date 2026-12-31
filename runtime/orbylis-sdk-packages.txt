@@ -41,3 +41,6 @@ libportal
 libportal-devel
 libportal-gtk4
 libportal-gtk4-devel
+# Built against libgit2 2.0, with SHA-256 repositories (orbylis/packages)
+libgit2-glib
+libgit2-glib-devel

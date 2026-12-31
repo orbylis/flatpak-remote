@@ -43,8 +43,7 @@ libssh2
 gtkspell3
 editorconfig-libs
 libpeas
-libgit2_1.9
-libgit2-glib
+libgit2_2.0
 ctags
 # Apps elementary preinstalls (Papers, font-viewer, File Roller, Maps, Captive Network Assistant) and their libraries
 djvulibre

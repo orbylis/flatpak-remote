@@ -32,3 +32,5 @@ gstreamer1-plugins-base
 # portal request's callback crashes (Tasks and Mail did on close)
 libportal
 libportal-gtk4
+# Built against libgit2 2.0, with SHA-256 repositories (orbylis/packages)
+libgit2-glib

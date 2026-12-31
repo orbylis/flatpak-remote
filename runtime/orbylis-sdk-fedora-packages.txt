@@ -82,10 +82,8 @@ editorconfig-libs
 editorconfig-devel
 libpeas
 libpeas-devel
-libgit2_1.9
-libgit2_1.9-devel
-libgit2-glib
-libgit2-glib-devel
+libgit2_2.0
+libgit2_2.0-devel
 ctags
 # Apps elementary preinstalls (Papers, font-viewer, File Roller, Maps, Captive Network Assistant) and their libraries
 # (runtime + -devel), see orbylis-platform-fedora-packages.txt
