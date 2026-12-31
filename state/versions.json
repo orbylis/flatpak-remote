@@ -1,6 +1,6 @@
 {
  "apps": {
-  "com.anthropic.ClaudeDesktop": "c51c71994c0442b1709240b5bf28582fc6439d2c:24cbc29267f2",
+  "com.anthropic.ClaudeDesktop": "3d14890431173803ee235972bea00e704f5b3916:f602baafe1a2",
   "com.discordapp.Discord": "287f45fc496ac3a5df84f336abdfa19d66311d2f:64d5305800d2",
   "com.epicgames.launcher": "f1c08735ab16a15434c2c8d9ab3cc1a8b9a0c685:f26b7db6d551:67feda4c43d86743",
   "com.github.akiraux.akira": "c26a02cb649a7f8de342e57ffdef9b7a60fb128a:2a62c6ad8d77",
@@ -98,7 +98,7 @@
   "com.github.treagod.spectator": "a7fe1761c4450ea1521b0af200e3a53b5538fab0:8c58ea98fe28",
   "com.github.watsonprojects.easydocs": "23462d7ad0716606a757300ffd9381c996165788:e9c4ba043e21",
   "com.github.ztefn.haguichi": "7ec5321516525b6b7db5fb9adf157d7c9045ffcb:246ca4b288af",
-  "com.google.AntigravityIDE": "36fe2baf40e1b004d1fc99c991f11b882d655355:71eb84555bda",
+  "com.google.AntigravityIDE": "08d0c6221859d49a3534c4e640c2e2af737532c8:069dcf7ca7c8",
   "com.google.Chrome": "649b1b787e8bd82a61fee6f5ccef886e046ce191:210c30f6e114",
   "com.manexim.codecard": "01518f10faf634f2d8dd7878f1604e6a314c5577:246ca4b288af",
   "com.manexim.home": "3342e88301109815bd0714b7150490afeac29e89:246ca4b288af",
@@ -5682,16 +5682,7 @@
    "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1"
   }
  },
- "failed": {
-  "com.anthropic.ClaudeDesktop": {
-   "fp": "c4f719ff37ddf93c1ea1e7a512b45e420c1aea1dfbe83eec8e6c201d91bb6e08",
-   "key": "3d14890431173803ee235972bea00e704f5b3916:24cbc29267f2"
-  },
-  "com.google.AntigravityIDE": {
-   "fp": "c4f719ff37ddf93c1ea1e7a512b45e420c1aea1dfbe83eec8e6c201d91bb6e08",
-   "key": "08d0c6221859d49a3534c4e640c2e2af737532c8:71eb84555bda"
-  }
- },
+ "failed": {},
  "fedora": {
   "com.anthropic.ClaudeDesktop": {
    "modules": [
@@ -11248,6 +11239,6 @@
   }
  },
  "pending": [],
- "runtime": "b4cb38db12110f13fc425e0254d6f37b2bdbd8f2fa0af616bf04bdd447e536d7",
- "runtime_content": "c4f719ff37ddf93c1ea1e7a512b45e420c1aea1dfbe83eec8e6c201d91bb6e08"
+ "runtime": "bfebf45f2fa0d49ac6368e01a4b826fb2360afd2ff8ef8379bd6f98ee837cae5",
+ "runtime_content": "83a0da5d1093c4ed397613004488d2f87bacdda0a3d9b9fd7f278c5ab822efe7"
 }
