@@ -44,6 +44,12 @@ class EditDescriptionTest(unittest.TestCase):
         out = em.edit_description(SAMPLE, [{"match": "Intro", "with": "<p>A</p>\n<ul>\n  <li>b</li>\n</ul>"}])
         self.assertIn("    <p>A</p>\n    <ul>\n      <li>b</li>\n    </ul>\n", out)
 
+    def test_after_keeps_the_block_and_adds_to_it(self):
+        out = em.edit_description(SAMPLE, [{"match": "Tail", "after": "<p>More.</p>"}])
+        self.assertIn("    <p>Tail.</p>\n    <p>More.</p>\n  </description>", out)
+        out = em.edit_description(SAMPLE, [{"match": "Intro", "after": "<p>More.</p>"}])
+        self.assertIn("    <p>Intro.</p>\n    <p>More.</p>\n    <p>Uses", out)
+
     def test_a_rule_that_matches_nothing_fails(self):
         with self.assertRaises(ValueError):
             em.edit_description(SAMPLE, [{"match": "no such text", "with": ""}])

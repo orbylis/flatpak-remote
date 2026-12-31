@@ -8,6 +8,7 @@ The overlay (apps/overlays/<app-id>.yml) may carry
     description:
       - {match: "text", with: "<p>new</p>"}     replace the <p> or <ul> block of <description> that contains `match`
       - {match: "text", with: ""}               delete it
+      - {match: "text", after: "<p>new</p>"}    keep it and add the new blocks after it
 `with` may hold several blocks. A rule that matches no block (or more than one) is an error, so an upstream rewrite of
 the text fails the build instead of leaving a description that is wrong for the Orbylis build. Used where the upstream text
 describes the Flatpak as upstream builds it (SDK, permissions) and the Orbylis build differs. Does nothing without a
@@ -33,11 +34,14 @@ def edit_description(text, rules):
         hits = [b for b in BLOCK.finditer(body) if rule["match"] in b.group(0)]
         if len(hits) != 1:
             raise ValueError(f"metainfo rule {rule['match']!r} matches {len(hits)} description blocks, expected 1")
-        new = rule.get("with") or ""
+        new = rule.get("after") or rule.get("with") or ""
         indent = re.match(r"[ \t]*", hits[0].group(0)).group(0)
         if new:
             new = "".join(indent + line + "\n" for line in textwrap.dedent(new).strip("\n").splitlines())
-        body = body[:hits[0].start()] + new + body[hits[0].end():]
+        start = hits[0].end() if "after" in rule else hits[0].start()
+        if start and body[start - 1] != "\n":
+            new = "\n" + new
+        body = body[:start] + new + body[hits[0].end():]
     return text[:m.start(2)] + body.rstrip("\n") + text[m.end(2):]
 
 

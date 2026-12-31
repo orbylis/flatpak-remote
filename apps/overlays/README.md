@@ -24,7 +24,7 @@ entry upstream no longer has fails the build.
 ## metainfo
 
 `metainfo: {description: [{match: "text", with: "<p>..</p>"}]}` rewrites blocks of the upstream AppStream description
-(`scripts/edit-metainfo.py`, run by `prepare-app.sh` after the patches). Each rule replaces the one `<p>`/`<ul>` block that contains
+(`scripts/edit-metainfo.py`, run by `prepare-app.sh` after the patches). Each rule replaces (or, with `after:` in place of `with:`, adds blocks after) the one `<p>`/`<ul>` block that contains
 `match` (an empty `with` deletes it). A rule that matches nothing, or more than one block, fails the build. Used for Claude and
 Antigravity IDE, whose upstream text describes FlatPark's sandbox, not the Orbylis build.
 

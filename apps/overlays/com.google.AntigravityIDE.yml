@@ -32,20 +32,17 @@ add-modules:
       - type: file
         path: orbylis-host-exec
 
-# Upstream's description is written for FlatPark's own build (Freedesktop SDK, host access opt-in). scripts/edit-metainfo.py
-# replaces those blocks; a rule that stops matching fails the build.
+# Upstream's description says little about what the package may do; ours adds what differs here. scripts/edit-metainfo.py
+# adds the blocks after the one matched; a rule that stops matching fails the build.
 metainfo:
   description:
-    - match: "This Flatpak uses the Freedesktop SDK"
-      with: "<p>This build runs on the Orbylis Desktop runtime. Only the launcher differs from the community package: it starts the integrated terminal and git on your system, not in the sandbox.</p>"
-    - match: "Permissions: by default this package grants"
-      with: |
+    - match: "This is a community package of Antigravity IDE"
+      after: |
+        <p>This build runs on the Orbylis Desktop runtime. Only the launcher differs from the community package: it starts the integrated terminal and git on your system, not in the sandbox.</p>
         <p>Permissions: this package grants home directory access (the agents work on your project files), network, display, GPU, notifications and keyring access, and the right to run commands on your system through the Flatpak portal. That last permission means the integrated terminal, git and anything the agents run have your full access: the app is not really sandboxed. To run them in the sandbox instead (no git there):</p>
         <ul>
           <li><code>flatpak override --user --no-talk-name=org.freedesktop.Flatpak com.google.AntigravityIDE</code></li>
         </ul>
-    - match: "Host command execution:"
-      with: ""
 
 # Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
 works-on-orbylis: true
