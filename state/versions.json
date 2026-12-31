@@ -135,13 +135,14 @@
   "io.github.xchan14.larawan": "948d415b68fd6c05ca03884ed726804aa11b6350:86fc5df93a10",
   "io.github.z0o0p.alohomora": "59d8017d1c45b5b68bd139addae587d9ac00829e:246ca4b288af",
   "net.lutris.Lutris": "2f1c1e211f52bea4bb467c02c8fadfb16fb35cf6:7daeb39fbb9b:b67379547c54b774",
+  "org.bzflag.BZFlag": "a77362ae1a3e2933030f33e79eacc33d44076ce9:03ec4ee2f860",
   "org.flatpak.Builder": "7bc3e7458ebff9f664677be2bbeaf1330790755e:1b0810909ba1:d48281e86aa1e068",
   "org.gnome.Papers": "2d1517d351038563ffd9f6ccc79f7324367054cd:7261fcb7463b",
   "org.orbylis.Android": "41b523a80c280936172a7a54741f896df7d32d6a:2f697cf05ea1",
   "org.orbylis.Atelier": "63989f4df36183f9c85054db573d6fe70804a839:b28d1c013396",
   "org.orbylis.Cabinet": "32b401ee7cc64410398a9e46bb13c875a5b9fefb:b28d1c013396",
   "org.orbylis.Drift": "739e848f99e4001a396b7f126c69dfa5825c0dfc:b28d1c013396",
-  "org.orbylis.Lighting": "c4d96cc7cdba92f6224e493946e1b43c5bf393b7:b28d1c013396",
+  "org.orbylis.Lighting": "13b56dc8f97be46495a2416e94238b1c8078dac0:b28d1c013396",
   "org.orbylis.Marquee": "ce9985f8d527d33b1abe007162b745f71431c97b:b28d1c013396",
   "org.orbylis.archives": "b79aa093230eb6f69c52b8a0c7b8ca4b0af77dad:aab1841ee5df:eb511ca0f6894344",
   "org.orbylis.calculator": "9d8fdbc2ed3b04a99cd31cf2ea8d6756268d5ebc:246ca4b288af",
@@ -2596,7 +2597,7 @@
    "libglib-2.0.so.0": "8133376143685423",
    "libgnutls.so.30": "0fb6693b837fcb7b",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libmarble-9.so.1": "c3d036744325d803",
@@ -2632,7 +2633,7 @@
    "rpm:libgpg-error-devel": "1.61 2.fc45",
    "rpm:libsecret-devel": "0.21.8.2 2.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
@@ -3009,6 +3010,27 @@
    "libz.so.1": "d72b65442532bbd8",
    "libzstd.so.1": "b706a8be84f39a47"
   },
+  "org.bzflag.BZFlag": {
+   "libGL.so.1": "9c832da7174fbd2f",
+   "libGLU.so.1": "73c8b928cc9505a6",
+   "libSDL2-2.0.so.0": "5dbfbd298607428d",
+   "libc.so.6": "1c4ece44dbbcedb2",
+   "libcares.so.2": "8ee13f27d68dd7ad",
+   "libcurl.so.4": "d859f807d730e47d",
+   "libgcc_s.so.1": "91e0dd0a46dcb5ab",
+   "libm.so.6": "ca0506c905983263",
+   "libncurses.so.6": "536e3fa05f0e3755",
+   "libstdc++.so.6": "baa3610188cd93ce",
+   "libtinfo.so.6": "b67a48b0dfb951e8",
+   "libz.so.1": "d72b65442532bbd8",
+   "rpm:c-ares-devel": "1.34.9 1.fc45",
+   "rpm:libcurl-devel": "8.21.0 13.fc45",
+   "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1",
+   "rpm:mesa-libGLU-devel": "9.0.3 9.fc45",
+   "rpm:ncurses-devel": "6.6 3.fc45",
+   "rpm:sdl2-compat-devel": "2.32.76 1.fc45",
+   "rpm:zlib-ng-compat-devel": "2.3.3 7.fc45"
+  },
   "org.flatpak.Builder": {
    "libXau.so.6": "f097d73b4ad3023e",
    "libappstream.so.5": "40f5132bccf92e3d",
@@ -3091,7 +3113,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libsoup-3.0.so.0": "bd94cfb747e6277b",
@@ -3115,7 +3137,7 @@
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
    "rpm:openssl-devel": "4.0.4 1.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.Atelier": {
@@ -3123,7 +3145,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libmarble-9.so.1": "c3d036744325d803",
@@ -3149,7 +3171,7 @@
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
@@ -3159,7 +3181,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libmarble-9.so.1": "c3d036744325d803",
@@ -3188,7 +3210,7 @@
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
@@ -3200,7 +3222,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
@@ -3229,7 +3251,7 @@
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
@@ -3241,7 +3263,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libm.so.6": "ca0506c905983263",
@@ -3251,12 +3273,10 @@
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
    "pkgconfig:glib-2.0": "70bad9dc742c575f",
    "pkgconfig:gobject-2.0": "6a5c224d6fcb02bb",
-   "pkgconfig:granite-7": "b0fc788262956b15",
    "pkgconfig:granite-9": "f90bbd4db837ef99",
    "pkgconfig:gtk4": "215c67ee933bb259",
    "pkgconfig:json-glib-1.0": "402e32413d24a7f2",
    "pkgconfig:libadwaita-1": "52499630798821ca",
-   "pkgconfig:marble-7": "65b599b26fc4152b",
    "pkgconfig:marble-9": "71e47cc442adbcee",
    "rpm:cairo-devel": "1.18.6 1.fc45",
    "rpm:cairo-gobject-devel": "1.18.6 1.fc45",
@@ -3268,7 +3288,7 @@
    "rpm:json-glib-devel": "1.10.8 11.fc45",
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
@@ -3280,7 +3300,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgstapp-1.0.so.0": "c7c4aaa2fdcfdf2b",
    "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
    "libgtk-4.so.1": "df072dc97a441178",
@@ -3316,7 +3336,7 @@
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
@@ -3336,7 +3356,7 @@
    "libglib-2.0.so.0": "8133376143685423",
    "libgnutls.so.30": "0fb6693b837fcb7b",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libicui18n.so.78": "79fc9f23a04d9873",
    "libicuuc.so.78": "f3086038e7530cdd",
@@ -3369,7 +3389,7 @@
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libarchive-devel": "3.8.9 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
@@ -3379,7 +3399,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libm.so.6": "ca0506c905983263",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
@@ -3394,7 +3414,7 @@
    "rpm:gtk4-devel": "4.24.2 2.fc45",
    "rpm:harfbuzz-devel": "15.0.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.calendar": {
@@ -3411,7 +3431,7 @@
    "libglib-2.0.so.0": "8133376143685423",
    "libgmodule-2.0.so.0": "c79d6cbea0cf3945",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libical-glib.so.3": "17232937a6ad3b5c",
    "libm.so.6": "ca0506c905983263",
@@ -3456,7 +3476,7 @@
    "rpm:libshumate-devel": "1.7.1 1.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
    "rpm:libxml2-devel": "2.15.4 1.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.camera": {
@@ -3467,7 +3487,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgraphene-1.0.so.0": "29a71281a520c6ef",
    "libgstpbutils-1.0.so.0": "114c691937766e42",
    "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
@@ -3491,7 +3511,7 @@
    "rpm:harfbuzz-devel": "15.0.0 2.fc45",
    "rpm:libcanberra-devel": "0.30 52.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.capnet-assist": {
@@ -3501,7 +3521,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libwebkitgtk-6.0.so.4": "720841d88e3b07b5",
    "pkgconfig:gcr-4": "bab66802fd19c20d",
@@ -3523,7 +3543,7 @@
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:p11-kit-devel": "0.26.6 1.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
    "rpm:webkitgtk6.0-devel": "2.54.5 1.fc45"
@@ -3537,7 +3557,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgraphene-1.0.so.0": "29a71281a520c6ef",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
@@ -3573,7 +3593,7 @@
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:mythes-devel": "1.2.6 1.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
@@ -3591,7 +3611,7 @@
    "libgit2-glib-1.0.so.0": "af6601bc70305d52",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgraphene-1.0.so.0": "29a71281a520c6ef",
    "libgtk-4.so.1": "df072dc97a441178",
    "libgtksourceview-5.so.0": "4776fc7e9b527e49",
@@ -3647,7 +3667,7 @@
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
    "rpm:libspelling-devel": "0.4.10 3.fc45",
    "rpm:libvala-devel": "0.56.19 3.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
@@ -3659,7 +3679,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libmarble-9.so.1": "c3d036744325d803",
@@ -3687,7 +3707,7 @@
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libghostty-gtk-devel": "0.1.0 2.orbylis1.fc45",
    "rpm:libsecret-devel": "0.21.8.2 2.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
@@ -3699,7 +3719,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libmarble-9.so.1": "c3d036744325d803",
@@ -3733,7 +3753,7 @@
    "rpm:libarchive-devel": "3.8.9 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
@@ -3747,7 +3767,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgraphene-1.0.so.0": "29a71281a520c6ef",
    "libgstapp-1.0.so.0": "c7c4aaa2fdcfdf2b",
    "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
@@ -3789,7 +3809,7 @@
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:mythes-devel": "1.2.6 1.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
@@ -3812,7 +3832,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libical-glib.so.3": "17232937a6ad3b5c",
    "libical.so.3": "6761ea77fa5e3ef4",
@@ -3867,7 +3887,7 @@
    "rpm:libportal-gtk4-devel": "0.11.0 2.orbylis1.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
    "rpm:libxml2-devel": "2.15.4 1.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
@@ -3882,7 +3902,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libm.so.6": "ca0506c905983263",
@@ -3912,7 +3932,7 @@
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libshumate-devel": "1.7.1 1.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.music": {
@@ -3922,7 +3942,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgstpbutils-1.0.so.0": "114c691937766e42",
    "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
    "libgsttag-1.0.so.0": "f3655f5870ca4154",
@@ -3945,7 +3965,7 @@
    "rpm:harfbuzz-devel": "15.0.0 2.fc45",
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.photos": {
@@ -3961,7 +3981,7 @@
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
    "libgphoto2.so.6": "5140f56eceb5cc89",
    "libgphoto2_port.so.12": "f34f3d2f65a9f360",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgraphene-1.0.so.0": "29a71281a520c6ef",
    "libgstpbutils-1.0.so.0": "114c691937766e42",
    "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
@@ -4014,7 +4034,7 @@
    "rpm:libgudev-devel": "238 10.fc45",
    "rpm:libportal-devel": "0.11.0 2.orbylis1.fc45",
    "rpm:libportal-gtk4-devel": "0.11.0 2.orbylis1.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
@@ -4029,7 +4049,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgraphene-1.0.so.0": "29a71281a520c6ef",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
@@ -4065,7 +4085,7 @@
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:mythes-devel": "1.2.6 1.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
@@ -4077,7 +4097,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libpango-1.0.so.0": "4b3e962630ed49a7",
    "libpangocairo-1.0.so.0": "97dc8502ff0bf9c7",
@@ -4097,7 +4117,7 @@
    "rpm:harfbuzz-devel": "15.0.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libportal-devel": "0.11.0 2.orbylis1.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.strata": {
@@ -4105,7 +4125,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libmarble-9.so.1": "c3d036744325d803",
@@ -4126,7 +4146,7 @@
    "rpm:json-glib-devel": "1.10.8 11.fc45",
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
@@ -4142,7 +4162,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgtk-4.so.1": "df072dc97a441178",
    "libical-glib.so.3": "17232937a6ad3b5c",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
@@ -4183,7 +4203,7 @@
    "rpm:libshumate-devel": "1.7.1 1.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
    "rpm:libxml2-devel": "2.15.4 1.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.videos": {
@@ -4196,7 +4216,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgraphene-1.0.so.0": "29a71281a520c6ef",
    "libgstpbutils-1.0.so.0": "114c691937766e42",
    "libgstreamer-1.0.so.0": "69f27d073cc2d2ec",
@@ -4226,7 +4246,7 @@
    "rpm:harfbuzz-devel": "15.0.0 2.fc45",
    "rpm:libadwaita-devel": "1.10.0 2.fc45",
    "rpm:libgee-devel": "0.20.8 4.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45"
   },
   "org.orbylis.web": {
@@ -4239,7 +4259,7 @@
    "libgio-2.0.so.0": "37c62bf5440c0baf",
    "libglib-2.0.so.0": "8133376143685423",
    "libgobject-2.0.so.0": "eaca44cdcc68c586",
-   "libgranite-9.so.9": "29622916c0b1afd9",
+   "libgranite-9.so.9": "bd302402a6d248bf",
    "libgraphene-1.0.so.0": "29a71281a520c6ef",
    "libgtk-4.so.1": "df072dc97a441178",
    "libjavascriptcoregtk-6.0.so.1": "56a7ca65a329d903",
@@ -4302,7 +4322,7 @@
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
    "rpm:libxml2-devel": "2.15.4 1.fc45",
    "rpm:nettle-devel": "4.0 5.fc45",
-   "rpm:orbylis-granite-devel": "9.0.0 21.fc45",
+   "rpm:orbylis-granite-devel": "9.0.0 22.fc45",
    "rpm:orbylis-marble-core-devel": "27.0 23.fc45",
    "rpm:orbylis-marble9-devel": "27.0 23.fc45",
    "rpm:p11-kit-devel": "0.26.6 1.fc45",
@@ -4823,7 +4843,12 @@
    "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1"
   }
  },
- "failed": {},
+ "failed": {
+  "io.github.jhaygood86.lookout": {
+   "fp": "2ec01fd7601e1be8f5db1768240f54ab8b349d8e04d48d1b63bbbb5536dbd0c2",
+   "key": "197719f089c9e9b64e4a4c808188c16a3318d455:2792caa037e0:1dfbf231023d5af6"
+  }
+ },
  "fedora": {
   "com.anthropic.ClaudeDesktop": {
    "modules": [
@@ -7834,6 +7859,48 @@
     "libayatana-indicator": "libayatana-indicator-gtk3 0.9.5 1.fc45, libayatana-indicator-gtk3-devel 0.9.5 1.fc45"
    }
   },
+  "org.bzflag.BZFlag": {
+   "modules": [
+    {
+     "name": "glu",
+     "sources": [
+      {
+       "url": "https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz"
+      }
+     ]
+    },
+    {
+     "name": "glew",
+     "sources": [
+      {
+       "url": "https://github.com/nigels-com/glew/releases/download/glew-2.3.1/glew-2.3.1.tgz"
+      }
+     ]
+    },
+    {
+     "name": "c-ares",
+     "sources": [
+      {
+       "tag": "v1.34.9",
+       "url": "https://github.com/c-ares/c-ares"
+      }
+     ]
+    },
+    {
+     "name": "bzflag",
+     "sources": [
+      {
+       "tag": "v2.4.32",
+       "url": "https://github.com/BZFlag-Dev/bzflag"
+      },
+      {
+       "path": "org.bzflag.BZFlag.appdata.xml"
+      }
+     ]
+    }
+   ],
+   "replaced": {}
+  },
   "org.flatpak.Builder": {
    "modules": [
     {
@@ -9043,6 +9110,6 @@
   }
  },
  "pending": [],
- "runtime": "071bfc2fdc502cad8360329fe23dc9f6cc5e3e7b57285e408ad4b5dc2bb69066",
- "runtime_content": "ea083826d2acaaa747888246f71c494d0801395aa4eb2695158502f6571849a6"
+ "runtime": "cf049c48104c0b9672534fecbfc263bd05badf3d8254b3d5d131daaf74edeb70",
+ "runtime_content": "2ec01fd7601e1be8f5db1768240f54ab8b349d8e04d48d1b63bbbb5536dbd0c2"
 }
