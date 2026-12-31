@@ -1,4 +1,4 @@
-Check for the Oculus i386 extension and the 32-bit NVIDIA libraries, not freedesktop's extensions.
+Check for the Orbylis i386 extension and the 32-bit NVIDIA libraries, not freedesktop's extensions.
 
 diff --git a/steam_wrapper/steam_wrapper.py b/steam_wrapper/steam_wrapper.py
 index aaf86a6..5264acf 100644

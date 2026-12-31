@@ -1,4 +1,4 @@
-Draw the seek and volume sliders with the Oculus platform theme (Watson, Stained Glass, Tokyo), not with
+Draw the seek and volume sliders with the Orbylis platform theme (Watson, Stained Glass, Tokyo), not with
 VLC's own painting, which follows none of them.
 
 --- a/modules/gui/qt/components/controller_widget.cpp	2026-12-28 11:54:36.854767102 -0500

@@ -1,4 +1,4 @@
-Fall back to OpenH264 where there is no x264 (Oculus ships none) and no hardware H.264 encoder.
+Fall back to OpenH264 where there is no x264 (Orbylis ships none) and no hardware H.264 encoder.
 
 Fedora's 0103-UI-Add-support-for-OpenH264-as-the-worst-case-fallba.patch (Neal Gompa), its frontend part moved to OBS 33.0.3,
 which has the encoder itself.

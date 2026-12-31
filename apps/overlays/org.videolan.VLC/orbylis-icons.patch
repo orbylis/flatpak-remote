@@ -1,5 +1,5 @@
-The player's toolbar icons take the text's colour under the Oculus platform theme: VLC's grey is dim on a dark page.
-Applies on top of oculus-sliders.patch.
+The player's toolbar icons take the text's colour under the Orbylis platform theme: VLC's grey is dim on a dark page.
+Applies on top of orbylis-sliders.patch.
 
 --- a/modules/gui/qt/components/controller.hpp	2026-12-28 12:48:28.383735090 -0500
 +++ b/modules/gui/qt/components/controller.hpp	2026-12-28 12:48:39.470910099 -0500
