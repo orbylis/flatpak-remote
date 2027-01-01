@@ -39,7 +39,9 @@ jobs:
           # The site holds every version, so each deployment makes them all: each by its own branch, from its records
           generate() { (cd "$1" && . ./config.env && python3 scripts/gen-index.py "$GITHUB_WORKSPACE/site/$OS_VERSION"); }
           generate .
-          git fetch --quiet --depth 1 origin '+refs/heads/orbylis/release/*:refs/remotes/origin/orbylis/release/*'
+          # Only if there are any: git fails a fetch whose pattern matches no branch
+          releases=$(git ls-remote --heads origin 'refs/heads/orbylis/release/*')
+          [ -z "$releases" ] || git fetch --quiet --depth 1 origin '+refs/heads/orbylis/release/*:refs/remotes/origin/orbylis/release/*'
           for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/orbylis/release/); do
             dir="$RUNNER_TEMP/release-${ref##*/}"
             git worktree add --quiet --detach "$dir" "$ref"
