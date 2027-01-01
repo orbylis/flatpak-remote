@@ -28,7 +28,7 @@ resolve = load("resolve_rpm_bundle", "resolve-rpm-bundle.py")
 
 # The only places Lutris may read or write outside its own data; anything else goes through the file chooser portal
 FILESYSTEMS = {
-    "~/Games:create", "xdg-download:ro", "xdg-data/applications:create", "xdg-data/icons:create",
+    "~/Games:create", "xdg-download:ro", "xdg-data/applications/net.lutris.Lutris:create", "xdg-data/icons:create",
     "~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps:ro",
     "xdg-run/gamescope-0:ro", "~/.config/MangoHud:ro", "~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps:ro",
     "xdg-run/app/com.discordapp.Discord:create", "xdg-run/app/com.discordapp.DiscordCanary:create",
@@ -96,7 +96,7 @@ class SandboxTest(unittest.TestCase):
 
     def test_the_narrowed_filesystems_are_there(self):
         filesystems = set(finish_args(self.manifest, "--filesystem="))
-        self.assertTrue({"~/Games:create", "xdg-download:ro", "xdg-data/applications:create",
+        self.assertTrue({"~/Games:create", "xdg-download:ro", "xdg-data/applications/net.lutris.Lutris:create",
                          "xdg-data/icons:create"} <= filesystems)
         # Drives are not named: flatpak run adds the ones flagged for games (docs/adr/0025)
         self.assertFalse({"/run/media", "/media", "/var/mnt", "/var/mnt:ro"} & filesystems)
@@ -257,7 +257,7 @@ class RetargetTest(unittest.TestCase):
         lutris = next(m for m in retarget.walk_modules(self.manifest["modules"]) if m["name"] == "lutris")
         applied = sorted(pathlib.Path(s["path"]) for s in lutris["sources"] if s.get("type") == "patch")
         self.assertEqual(applied, PATCHES)
-        self.assertEqual(len(PATCHES), 4)
+        self.assertEqual(len(PATCHES), 5)
 
     def test_no_patch_asks_the_bridge_for_a_games_folder(self):
         for patch in PATCHES:

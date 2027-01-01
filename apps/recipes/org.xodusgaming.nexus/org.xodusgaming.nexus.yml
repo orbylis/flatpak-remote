@@ -31,7 +31,7 @@ finish-args:
   # Not the home folder: games live in ~/Games, and menu and desktop entries are the only other places the launcher may
   # write. Drives the user flags "Use For Games" in Disks settings are added by `flatpak run` itself (docs/adr/0025).
   - --filesystem=~/Games/Xodus Nexus:create
-  - --filesystem=xdg-data/applications:create
+  - --filesystem=xdg-data/applications/org.xodusgaming.nexus:create
   - --filesystem=xdg-desktop
   - --persist=.local/share/xodus-nexus
   - --persist=.steam

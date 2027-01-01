@@ -26,7 +26,7 @@ class SandboxTest(unittest.TestCase):
         return {a.split("=", 1)[1] for a in self.args if a.startswith(f"{flag}=")}
 
     def test_no_home_and_no_way_to_the_host(self):
-        self.assertEqual(self.values("--filesystem"), {"~/Games:create", "xdg-data/applications:create", "xdg-desktop"})
+        self.assertEqual(self.values("--filesystem"), {"~/Games:create", "xdg-data/applications/io.github.gloriouseggroll.openbnet:create", "xdg-desktop"})
         self.assertEqual(self.values("--talk-name"), {"org.freedesktop.secrets", "org.freedesktop.Notifications",
                                                       "org.kde.StatusNotifierWatcher"})
         self.assertFalse(self.values("--own-name"))

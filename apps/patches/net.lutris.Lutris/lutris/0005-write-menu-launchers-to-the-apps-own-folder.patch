@@ -1,0 +1,41 @@
+Write menu launchers into a folder of the app's own
+
+The sandbox may only write to ~/.local/share/applications/net.lutris.Lutris, so that it cannot replace other apps'
+launchers. Menus read subfolders.
+
+--- a/lutris/util/xdgshortcuts.py
++++ b/lutris/util/xdgshortcuts.py
+@@ -21,6 +21,14 @@
+     return "lutris"
+ 
+ 
++def get_menu_dir() -> str:
++    """The folder menu launchers go in. The Flatpak may write only to a folder of its own among the user's
++    applications, so that it cannot replace other apps' launchers."""
++    if LINUX_SYSTEM.is_flatpak():
++        return os.path.expanduser("~/.local/share/applications/net.lutris.Lutris")
++    return os.path.join(GLib.get_user_data_dir(), "applications")
++
++
+ def get_xdg_entry(directory: str) -> str | None:
+     """Return the path for specific user folders"""
+     special_dir = {
+@@ -106,8 +114,7 @@
+         logger.debug("Creating Desktop icon in %s", launcher_path)
+         shutil.copy(tmp_launcher_path, launcher_path)
+     if menu:
+-        user_dir = os.path.expanduser("~/.local/share") if LINUX_SYSTEM.is_flatpak() else GLib.get_user_data_dir()
+-        menu_path = os.path.join(user_dir, "applications")
++        menu_path = get_menu_dir()
+         os.makedirs(menu_path, exist_ok=True)
+         launcher_path = os.path.join(menu_path, launcher_filename)
+         logger.debug("Creating menu launcher in %s", launcher_path)
+@@ -131,7 +138,7 @@
+     """Return the path to a XDG menu launcher, prioritizing legacy paths if
+     they exist
+     """
+-    menu_dir = os.path.join(GLib.get_user_data_dir(), "applications")
++    menu_dir = get_menu_dir()
+     return os.path.join(menu_dir, get_xdg_basename(game_slug, game_id, base_dir=menu_dir))
+ 
+ 

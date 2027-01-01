@@ -32,7 +32,7 @@ finish-args:
   # (added by `flatpak run` itself, docs/adr/0025). Menu and desktop icons for games are the only other places the launcher
   # may write. Starting with the desktop goes through the Background portal.
   - --filesystem=~/Games:create
-  - --filesystem=xdg-data/applications:create
+  - --filesystem=xdg-data/applications/io.github.gloriouseggroll.openbnet:create
   - --filesystem=xdg-desktop
   # Where umu and openbnet look for Proton besides Steam's folders: the shared Proton-GE
   - --env=XDG_DATA_DIRS=/app/share:/app/lib/i386-linux-gnu/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share:/usr/lib/pressure-vessel/overrides/share

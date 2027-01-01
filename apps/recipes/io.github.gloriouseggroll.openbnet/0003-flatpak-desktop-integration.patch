@@ -88,9 +88,9 @@ index 51412e2..ac4eaa9 100644
 -        let menu = directories::BaseDirs::new().map(|dirs| dirs.data_dir().join("applications"));
 +        let menu = directories::BaseDirs::new().map(|dirs| match flatpak() {
 +            // The sandbox's data folder is its own; the desktop reads the user's
-+            Some(_) => std::env::var_os("HOST_XDG_DATA_HOME")
++            Some(id) => std::env::var_os("HOST_XDG_DATA_HOME")
 +                .map_or_else(|| dirs.home_dir().join(".local/share"), PathBuf::from)
-+                .join("applications"),
++                .join("applications").join(id),
 +            None => dirs.data_dir().join("applications"),
 +        });
          Places { desktop: desktop.map(Path::to_owned), menu }

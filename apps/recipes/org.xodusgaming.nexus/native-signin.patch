@@ -288,7 +288,7 @@ index 03dc7b7..d2a5a48 100644
          .ok_or_else(|| invalid("Desktop HOME is unavailable."))?;
      match kind {
 +        "applications" if crate::orbylis::packaged() => crate::orbylis::host_data_home()
-+            .map(|data| data.join("applications"))
++            .map(|data| data.join("applications").join("org.xodusgaming.nexus"))
 +            .ok_or_else(|| invalid("Desktop application directory unavailable")),
          "applications" => Ok(std::env::var_os("XDG_DATA_HOME")
              .map(PathBuf::from)

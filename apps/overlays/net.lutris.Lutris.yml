@@ -48,7 +48,7 @@ set:
     # (docs/adr/0025): nothing is named here.
     - --filesystem=~/Games:create
     - --filesystem=xdg-download:ro
-    - --filesystem=xdg-data/applications:create
+    - --filesystem=xdg-data/applications/net.lutris.Lutris:create
     - --filesystem=xdg-data/icons:create
     # The games of Orbylis's Steam, and nothing else of Steam's data (its login state is in config/ and userdata/)
     - --filesystem=~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps:ro
@@ -346,6 +346,7 @@ modules:
       - ../../patches/net.lutris.Lutris/lutris/0002-steam-account-from-the-orbylis-app-bridge.patch
       - ../../patches/net.lutris.Lutris/lutris/0003-follow-granite-color-scheme.patch
       - ../../patches/net.lutris.Lutris/lutris/0004-describe-the-orbylis-build-in-appstream.patch
+      - ../../patches/net.lutris.Lutris/lutris/0005-write-menu-launchers-to-the-apps-own-folder.patch
 
 add-modules:
   # The shims Lutris runs in place of host programs, the orbylis-lutris launcher, and the links the overlay tools load

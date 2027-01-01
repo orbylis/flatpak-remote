@@ -21,7 +21,7 @@ class NexusTest(unittest.TestCase):
 
     def test_no_home_and_no_way_to_the_host(self):
         filesystems = {a.split("=", 1)[1] for a in self.args if a.startswith("--filesystem=")}
-        self.assertEqual(filesystems, {"~/Games/Xodus Nexus:create", "xdg-data/applications:create", "xdg-desktop"})
+        self.assertEqual(filesystems, {"~/Games/Xodus Nexus:create", "xdg-data/applications/org.xodusgaming.nexus:create", "xdg-desktop"})
         talk = {a.split("=", 1)[1] for a in self.args if a.startswith("--talk-name=")}
         self.assertEqual(talk, {"org.freedesktop.Notifications", "org.kde.StatusNotifierWatcher"})
         self.assertFalse([a for a in self.args if a.startswith(("--socket=session-bus", "--socket=system-bus"))])
