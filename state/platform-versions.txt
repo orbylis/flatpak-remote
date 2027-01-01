@@ -822,7 +822,7 @@ libgdither 0.6 46.fc45
 libgee 0.20.8 4.fc45
 libgexiv2 0.16.2 1.fc45
 libgfortran 16.2.1 3.fc45
-libghostty-gtk 0.1.0 7.fc45
+libghostty-gtk 0.1.0 8.fc45
 libghostty-vt 1.0.2 1.orbylis1.fc45
 libgit2-glib 1.2.1 18.orbylis1.fc45
 libgit2_2.0 2.0.0 1.fc45
@@ -1092,11 +1092,11 @@ orbylis-granite 9.0.0 25.fc45
 orbylis-granite6 6.3.0 3.fc45
 orbylis-granite7 7.9.0 7.fc45
 orbylis-icons 27.0 10.fc45
-orbylis-marble-core 27.0 31.fc45
-orbylis-marble6 27.0 31.fc45
-orbylis-marble7 27.0 31.fc45
-orbylis-marble9 27.0 31.fc45
-orbylis-panel 27.0 33.fc45
+orbylis-marble-core 27.0 33.fc45
+orbylis-marble6 27.0 33.fc45
+orbylis-marble7 27.0 33.fc45
+orbylis-marble9 27.0 33.fc45
+orbylis-panel 27.0 34.fc45
 orbylis-qt-quick 27.0 3.fc45
 orbylis-qt-theme 27.0 3.fc45
 orbylis-stylesheet 27.0 11.fc45
