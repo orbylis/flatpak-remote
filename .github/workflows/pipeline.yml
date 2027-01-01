@@ -3,11 +3,16 @@ name: Orbylis Flatpak remote
 on:
   schedule:
     - cron: "17 5 * * *"
-  # Sent by a component's CI after a green merge to main (docs/release-pipeline.md): rebuilds the apps whose source moved
+  # A component's CI starts a run with workflow_dispatch and `repo` after a green merge (docs/release-pipeline.md):
+  # it rebuilds the apps whose source moved. repository_dispatch is what they sent before: remove it once all have moved.
   repository_dispatch:
     types: [app-updated]
   workflow_dispatch:
     inputs:
+      repo:
+        description: The component that asked for this run
+        type: string
+        default: ""
       force:
         description: Rebuild the runtime and every app
         type: boolean
@@ -94,7 +99,7 @@ jobs:
     steps:
       # The branch as it is when this job starts its turn, not the commit that queued the run
       - uses: actions/checkout@v4
-        with: {ref: "${{ github.ref }}"}
+        with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
       - name: Build the ${{ matrix.kind }} runtime in a Fedora container
         run: |
           set -a; . ./config.env; set +a
@@ -173,7 +178,7 @@ jobs:
     steps:
       # The branch as it is now, not the commit that queued this run: an earlier run may have recorded its results since
       - uses: actions/checkout@v4
-        with: {ref: "${{ github.ref }}"}
+        with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
       - run: pip install pyyaml
       - uses: actions/download-artifact@v4
         with: {name: runtime-hash-platform, path: platform-runtime}
@@ -346,7 +351,7 @@ jobs:
       queue: max
     steps:
       - uses: actions/checkout@v4
-        with: {ref: "${{ github.ref }}"}
+        with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
       - uses: actions/download-artifact@v4
         with: {name: apps-plan, path: .}
       - uses: actions/download-artifact@v4
@@ -424,7 +429,7 @@ jobs:
       queue: max
     steps:
       - uses: actions/checkout@v4
-        with: {ref: "${{ github.ref }}"}
+        with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
       # The newest commit of it that passed its tests
       - name: Find the green app-services commit
         id: services
@@ -480,9 +485,13 @@ jobs:
     needs: [detect, runtime, i386, plan-apps, apps, publish, service-apps-build, service-apps]
     if: always() && needs.plan-apps.result == 'success' && needs.apps.result != 'cancelled' && (needs.plan-apps.outputs.any == 'true' || needs.plan-apps.outputs.services == 'true' || needs.detect.outputs.runtime == 'true' || needs.i386.outputs.changed == 'true')
     runs-on: ubuntu-24.04
+    environment: publish
+    concurrency:
+      group: publish-state
+      queue: max
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main}
+        with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
       - run: pip install pyyaml
       - uses: actions/download-artifact@v4
         with: {pattern: "published*", merge-multiple: true, path: results}
@@ -530,10 +539,10 @@ jobs:
           [ -s rpm-bundles/i386-sonames.txt ] && cp rpm-bundles/i386-sonames.txt state/compat-i386-sonames.txt
           git add state/versions.json state/runtime-versions.txt state/platform-versions.txt state/compat-i386-sonames.txt
           if ! git diff --cached --quiet; then
-            git commit -m "Record published Flatpak versions"
+            git commit -m "Record published Flatpak versions" -m "[skip ci]"
             # main moves while a run is in progress (people push); rebase our state commit onto it and retry
             for attempt in 1 2 3 4 5; do
-              git pull --rebase -X theirs origin main && git push && break
+              git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push && break
               [ "$attempt" = 5 ] && exit 1
               sleep $((attempt * 5))
             done

@@ -18,6 +18,7 @@ jobs:
     environment: publish
     steps:
       - uses: actions/checkout@v4
+        with: {ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
       - name: Sign
         env:
           ORBYLIS_SIGNING_KEY: ${{ secrets.ORBYLIS_SIGNING_KEY }}

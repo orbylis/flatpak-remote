@@ -77,7 +77,7 @@ jobs:
         version: ${{ fromJSON(needs.plan.outputs.todo) }}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: "${{ github.ref }}"}
+        with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
       - name: Build org.fedoraproject.Platform.GL.nvidia for ${{ matrix.version }}
         run: |
           set -a; . ./config.env; set +a
@@ -107,11 +107,12 @@ jobs:
     needs: [plan, build]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.any == 'true' && needs.build.result != 'cancelled'
     runs-on: ubuntu-24.04
+    environment: publish
     outputs:
       changed: ${{ steps.state.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: "${{ github.ref }}"}
+        with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
       - uses: actions/download-artifact@v4
         with: {name: nvidia-gl-plan, path: .}
       - uses: actions/download-artifact@v4
@@ -138,9 +139,9 @@ jobs:
           git add state/nvidia-gl.json
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
-          git commit -m "Record published NVIDIA GL extensions"
+          git commit -m "Record published NVIDIA GL extensions" -m "[skip ci]"
           for attempt in 1 2 3 4 5; do
-            git pull --rebase -X theirs origin main && git push && break
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push && break
             [ "$attempt" = 5 ] && exit 1
             sleep $((attempt * 5))
           done

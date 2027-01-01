@@ -1,5 +1,5 @@
 #!/bin/bash
-# Commit new signatures from publish-oci.sh to main, where pages.yml picks them up, and what publish-lanes.py noted
+# Commit new signatures from publish-oci.sh to the run's branch, where pages.yml picks them up, and what publish-lanes.py noted
 # in state/published.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -9,10 +9,11 @@ done
 git diff --cached --quiet && exit 0
 git config user.name "orbylis-flatpak-bot"
 git config user.email "noreply@orbylis-desktop.invalid"
-git commit --quiet -m "Record image signatures"
+git commit --quiet -m "Record image signatures" -m "[skip ci]"
 # Other publishing jobs push at the same time
 for attempt in 1 2 3 4 5 6 7 8; do
-    git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main && exit 0
+    branch=${GITHUB_REF_NAME:-main}
+    git pull --rebase --autostash -X theirs origin "$branch" && git push origin "HEAD:$branch" && exit 0
     sleep $((attempt * 5))
 done
 exit 1

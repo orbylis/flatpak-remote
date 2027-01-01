@@ -43,7 +43,7 @@ jobs:
       FORCE_REBUILD: ${{ inputs.force }}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: "${{ github.ref }}"}
+        with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
       - name: Resolve the packages
         id: plan
         env:
@@ -84,9 +84,9 @@ jobs:
           git config user.name "orbylis-flatpak-bot"
           git config user.email "noreply@orbylis-desktop.invalid"
           git add "state/extension-${{ matrix.ext }}.json"
-          git commit -m "Record published ${{ matrix.ext }} extension"
+          git commit -m "Record published ${{ matrix.ext }} extension" -m "[skip ci]"
           for attempt in 1 2 3 4 5; do
-            git pull --rebase --autostash -X theirs origin main && git push && break
+            git pull --rebase --autostash -X theirs origin "$GITHUB_REF_NAME" && git push && break
             [ "$attempt" = 5 ] && exit 1
             sleep $((attempt * 5))
           done

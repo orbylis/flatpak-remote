@@ -891,7 +891,7 @@ class PublishRaceTest(unittest.TestCase):
     def test_publishing_jobs_take_turns_and_none_is_dropped(self):
         jobs = self.workflow("pipeline")["jobs"]
         groups = {"runtime": "publish-runtime-${{ matrix.kind }}", "i386": "publish-i386", "publish": "publish-apps",
-                  "service-apps": "publish-service-apps"}
+                  "service-apps": "publish-service-apps", "finish": "publish-state"}
         self.assertEqual({n for n, j in jobs.items() if j.get("environment") == "publish"}, set(groups))
         for name, group in groups.items():
             self.assertEqual(jobs[name]["concurrency"], {"group": group, "queue": "max"}, name)
