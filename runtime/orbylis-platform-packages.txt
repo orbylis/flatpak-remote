@@ -34,3 +34,5 @@ libportal
 libportal-gtk4
 # Built against libgit2 2.0, with SHA-256 repositories (orbylis/packages)
 libgit2-glib
+# AV1 over RTP (packages/specs/gstreamer1-plugin-rsrtp): Porthole's video from Orbylis computers. Fedora has no package.
+gstreamer1-plugin-rsrtp

@@ -1,0 +1,15 @@
+# The RDP and VNC libraries Porthole is built and run with. Installed by org.orbylis.Porthole.sh; what else they need
+# that the Platform lacks comes in as dependencies (scripts/resolve-rpm-bundle.py).
+freerdp-libs
+libwinpr
+libvncserver
+# Headers and the linker names, for the build
+freerdp-devel
+libwinpr-devel
+libvncserver-devel
+
+# What -devel needs is in the SDK already
+-*-devel
+-bash
+-filesystem
+-cmake-filesystem
