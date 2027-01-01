@@ -433,6 +433,7 @@ gstreamer1-plugin-gif 0.15.4 1.fc45
 gstreamer1-plugin-gtk4 0.15.2 2.fc45
 gstreamer1-plugin-libav 1.28.10 1.fc45
 gstreamer1-plugin-openh264 1.28.10 1.fc45
+gstreamer1-plugin-rsrtp 0.15.4 1.orbylis1.fc45
 gstreamer1-plugins-bad-free 1.28.10 1.fc45
 gstreamer1-plugins-bad-free-extras 1.28.10 1.fc45
 gstreamer1-plugins-bad-free-libs 1.28.10 1.fc45
@@ -913,9 +914,9 @@ libsamplerate 0.2.2 13.fc45
 libsbc 2.2 1.fc45
 libseccomp 2.6.1 3.fc45
 libsecret 0.21.8.2 2.fc45
-libselinux 3.11 5.fc45
-libsemanage 3.11 4.fc45
-libsepol 3.11 2.fc45
+libselinux 3.12.1 1.fc45
+libsemanage 3.12.1 1.fc45
+libsepol 3.12.1 1.fc45
 libshaderc 2026.4 2.fc45
 libshout 2.4.6 12.fc45
 libshumate 1.7.1 1.fc45
@@ -1091,11 +1092,11 @@ orbylis-granite 9.0.0 25.fc45
 orbylis-granite6 6.3.0 3.fc45
 orbylis-granite7 7.9.0 7.fc45
 orbylis-icons 27.0 10.fc45
-orbylis-marble-core 27.0 29.fc45
-orbylis-marble6 27.0 29.fc45
-orbylis-marble7 27.0 29.fc45
-orbylis-marble9 27.0 29.fc45
-orbylis-panel 27.0 32.fc45
+orbylis-marble-core 27.0 30.fc45
+orbylis-marble6 27.0 30.fc45
+orbylis-marble7 27.0 30.fc45
+orbylis-marble9 27.0 30.fc45
+orbylis-panel 27.0 33.fc45
 orbylis-qt-quick 27.0 3.fc45
 orbylis-qt-theme 27.0 3.fc45
 orbylis-stylesheet 27.0 11.fc45
