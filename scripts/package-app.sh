@@ -60,5 +60,5 @@ if python3 -c 'import sys, yaml; sys.exit(not any(a["id"] == sys.argv[2] and a.g
 fi
 
 flatpak build-bundle --oci --arch="$ARCH" "$repo" "$out" "$id" stable
-python3 "$here/mark-oci.py" "$id" "$out"
+python3 "$here/mark-oci.py" "$id" "$out" "$tmp/app/files"
 echo "built $out"

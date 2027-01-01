@@ -268,14 +268,11 @@ def add_signature(app, files, key):
                        capture_output=True)
 
 
-def mark(image, app_id, facts):
+def mark(image, app_id, facts, files):
     spec = importlib.util.spec_from_file_location("mark_oci", HERE / "mark-oci.py")
     mark_oci = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mark_oci)
-    overlay = ROOT / "apps" / "overlays" / f"{app_id}.yml"
-    config = (yaml.safe_load(overlay.read_text()) or {}) if overlay.exists() else {}
-    mark_oci.mark(image, bool(config.get("bypasses-parental-controls")), bool(config.get("works-on-orbylis")),
-                  {APPSTREAM_KEY: facts})
+    mark_oci.mark(image, **mark_oci.decide(app_id, files), values={APPSTREAM_KEY: facts})
 
 
 def sign_app(app, lane, key):
@@ -295,7 +292,7 @@ def sign_app(app, lane, key):
                        check=True)
         subprocess.run(["flatpak", "build-bundle", "--oci", "--arch=x86_64", str(work / "repo"), str(image), app_id,
                         "stable"], check=True)
-        mark(image, app_id, facts)
+        mark(image, app_id, facts, files)
 
 
 def sign(plan, lane, key, signer=sign_app):

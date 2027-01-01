@@ -32,7 +32,7 @@ class ChromeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             image = pathlib.Path(tmp) / "image.oci"
             make_image(image)
-            self.assertEqual(mark_oci.main(["", APP, str(image)]), 0)
+            self.assertEqual(mark_oci.main(["", APP, str(image), tmp]), 0)
             bl = ra.bl
             digest = json.loads((image / "index.json").read_text())["manifests"][0]["digest"]
             config = json.loads(bl.blob_path(image, digest).read_text())["config"]["digest"]
@@ -41,22 +41,26 @@ class ChromeTest(unittest.TestCase):
                 ".//custom/value[@key='org.orbylis.bypasses-parental-controls']")
             self.assertEqual([v.text for v in values], ["web"])
 
-    def test_the_built_image_says_it_works_on_orbylis(self):
-        # Chrome doesn't use the system toolkit, so Software shows "Works on Orbylis" instead of "Made for Orbylis"
+    def test_the_built_image_is_not_called_made_for_orbylis(self):
+        # Chrome's overlay says works-on-orbylis, so not even a Granite library in it would earn the mark
         with tempfile.TemporaryDirectory() as tmp:
             image = pathlib.Path(tmp) / "image.oci"
             make_image(image)
-            self.assertEqual(mark_oci.main(["", APP, str(image)]), 0)
+            (pathlib.Path(tmp) / "tool.py").write_text("gi.require_version('Granite', '7.0')\n")
+            self.assertEqual(mark_oci.main(["", APP, str(image), tmp]), 0)
             bl = ra.bl
             digest = json.loads((image / "index.json").read_text())["manifests"][0]["digest"]
             config = json.loads(bl.blob_path(image, digest).read_text())["config"]["digest"]
             appdata = json.loads(bl.blob_path(image, config).read_text())["config"]["Labels"]
+            self.assertNotIn("org.orbylis.made-for-orbylis", appdata["org.freedesktop.appstream.appdata"])
+            # what Software from before the change reads
             values = ET.fromstring(appdata["org.freedesktop.appstream.appdata"]).findall(
                 ".//custom/value[@key='org.orbylis.works-on-orbylis']")
             self.assertEqual([v.text for v in values], ["true"])
 
     def test_other_apps_are_left_alone(self):
-        self.assertEqual(mark_oci.main(["", "org.orbylis.calculator", "/nonexistent"]), 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(mark_oci.main(["", "org.example.Plain", "/nonexistent", tmp]), 0)
 
     def test_flatpak_binds_a_policy_for_it(self):
         patch = (ROOT.parent / "packages" / "specs" / "orbylis-flatpak" / "orbylis-flatpak-browser-policy.patch")
