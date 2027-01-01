@@ -1091,10 +1091,10 @@ orbylis-granite 9.0.0 25.fc45
 orbylis-granite6 6.3.0 3.fc45
 orbylis-granite7 7.9.0 7.fc45
 orbylis-icons 27.0 10.fc45
-orbylis-marble-core 27.0 27.fc45
-orbylis-marble6 27.0 27.fc45
-orbylis-marble7 27.0 27.fc45
-orbylis-marble9 27.0 27.fc45
+orbylis-marble-core 27.0 29.fc45
+orbylis-marble6 27.0 29.fc45
+orbylis-marble7 27.0 29.fc45
+orbylis-marble9 27.0 29.fc45
 orbylis-panel 27.0 32.fc45
 orbylis-qt-quick 27.0 3.fc45
 orbylis-qt-theme 27.0 3.fc45
