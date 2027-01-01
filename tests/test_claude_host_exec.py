@@ -18,6 +18,9 @@ case "$*" in
     *getent*) printf '%s\\n' "${FAKE_LOGIN_SHELL:-/bin/bash}"; exit 0 ;;
 esac
 printf '%s\\n' "$@" > "$FAKE_SPAWN_LOG"
+for arg; do
+    case $arg in --env-fd=9) cat <&9 > "$FAKE_SPAWN_LOG.env" ;; esac
+done
 """
 
 
@@ -52,21 +55,25 @@ class HostExecTest(unittest.TestCase):
     def spawned(self):
         return self.log.read_text().splitlines()
 
+    def environment(self):
+        data = pathlib.Path(f"{self.log}.env").read_bytes().decode()
+        return dict(entry.split("=", 1) for entry in data.split("\0") if entry)
+
     def test_git_runs_on_the_host_in_the_same_directory_with_its_arguments(self):
         proc = self.run_helper("git", "status", "--porcelain", env={"GIT_INDEX_FILE": "/home/tester/idx"}, cwd=str(ROOT))
         self.assertEqual(proc.returncode, 0, proc.stderr)
         lines = self.spawned()
         self.assertEqual(lines[:3], ["--host", "--watch-bus", f"--directory={ROOT}"])
-        self.assertIn("--env=GIT_INDEX_FILE=/home/tester/idx", lines)
+        self.assertEqual(self.environment()["GIT_INDEX_FILE"], "/home/tester/idx")
         self.assertEqual(lines[-3:], ["git", "status", "--porcelain"])
 
     def test_sandbox_specific_variables_are_not_sent_to_the_host(self):
-        env = {"XDG_RUNTIME_DIR": "/run/user/1000", "LD_PRELOAD": "/app/lib/x.so", "ZYPAK_LD_PRELOAD": "x",
+        env = {"XDG_RUNTIME_DIR": str(self.tmp), "LD_PRELOAD": "/app/lib/x.so", "ZYPAK_LD_PRELOAD": "x",
                "SSH_AUTH_SOCK": "/run/flatpak/ssh-auth", "ELECTRON_RUN_AS_NODE": "1", "WAYLAND_DISPLAY": "wayland-0",
                "FLATPAK_ID": "x", "NODE_OPTIONS": "--require /app/x.js", "ANTHROPIC_API_KEY": "k", "TERM": "xterm",
                "TMPDIR": "/run/user/1000/app/com.anthropic.ClaudeDesktop", "CLAUDE_CODE_ENTRYPOINT": "claude-desktop"}
         self.run_helper("git", "log", env=env)
-        sent = {line.split("=", 2)[1] for line in self.spawned() if line.startswith("--env=")}
+        sent = set(self.environment())
         for name in ("XDG_RUNTIME_DIR", "LD_PRELOAD", "ZYPAK_LD_PRELOAD", "SSH_AUTH_SOCK", "ELECTRON_RUN_AS_NODE",
                      "WAYLAND_DISPLAY", "FLATPAK_ID", "NODE_OPTIONS", "PATH", "HOME"):
             self.assertNotIn(name, sent)
@@ -75,7 +82,15 @@ class HostExecTest(unittest.TestCase):
 
     def test_values_with_spaces_and_equals_signs_arrive_whole(self):
         self.run_helper("git", "x", env={"GIT_CONFIG_PARAMETERS": "'a=b c'"})
-        self.assertIn("--env=GIT_CONFIG_PARAMETERS='a=b c'", self.spawned())
+        self.assertEqual(self.environment()["GIT_CONFIG_PARAMETERS"], "'a=b c'")
+
+    def test_secrets_are_never_arguments_and_leave_no_file(self):
+        runtime = self.tmp / "runtime"
+        runtime.mkdir()
+        self.run_helper("git", "x", env={"ANTHROPIC_API_KEY": "s3cret\nsecond line", "XDG_RUNTIME_DIR": str(runtime)})
+        self.assertNotIn("s3cret", self.log.read_text())
+        self.assertEqual(self.environment()["ANTHROPIC_API_KEY"], "s3cret\nsecond line")
+        self.assertEqual(list(runtime.iterdir()), [])
 
     def test_the_shell_is_resolved_on_the_host_and_gets_the_apps_arguments(self):
         self.run_helper("orbylis-host-bash", "-c", "-l", "echo $HOME && pwd -P >| /x")

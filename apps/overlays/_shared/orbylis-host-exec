@@ -58,16 +58,20 @@ host_directory() {
 }
 
 # exec_on_host <host program...>: replace this process with the program, run on the host in the working directory,
-# with the environment the app set (minus the sandbox-specific variables)
+# with the environment the app set (minus the sandbox-specific variables). The environment holds tokens and keys, and
+# every program on the computer can read another's arguments, so it goes through a file only this process has: created
+# private, opened, and removed before anything is started.
 exec_on_host() {
-    # Collect --env options in front of the command, which stays in "$@" untouched
+    environment=$(umask 077 && mktemp "${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/orbylis-env.XXXXXX") || exit 126
     for name in $(env | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p'); do
         skip_variable "$name" && continue
         eval "value=\${$name-}"
-        set -- "--env=$name=$value" "$@"
-    done
+        printf '%s=%s\0' "$name" "$value"
+    done > "$environment"
+    exec 9< "$environment"
+    rm -f "$environment"
     dir=$(host_directory)
-    exec flatpak-spawn --host --watch-bus --directory="$dir" "$@"
+    exec flatpak-spawn --host --watch-bus --directory="$dir" --env-fd=9 "$@"
 }
 
 # A terminal session on the host: python3 runs this relay, which starts the shell on a pty of the host's own. The terminal we were
