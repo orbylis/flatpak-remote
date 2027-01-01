@@ -38,7 +38,7 @@ apps:
   - {id: org.orbylis.mail, repo: orbylis/orbylis-mail, manifest: org.orbylis.mail.yml, ref: main, default: true, native: true,
      notes: "Orbylis Mail: from elementary Mail, on Granite 9 with Ask for the local model"}
   - {id: org.orbylis.maps,      repo: orbylis/orbylis-maps,       manifest: org.orbylis.maps.yml,       ref: b9b78f61d28a658e2b719caac1c5d584b0487df0, default: true}
-  - {id: org.orbylis.music,      repo: orbylis/orbylis-music,      manifest: org.orbylis.music.yml,      ref: 6c411da11b4a3dc5b9d626ef1f2a1fdce6ea12fc, default: true, file_exec: true}
+  - {id: org.orbylis.music,      repo: orbylis/orbylis-music,      manifest: org.orbylis.music.yml,      ref: df968efb65467e83e2db3e3dbfb70dfbaa637fbc, default: true, file_exec: true}
   - {id: org.orbylis.screenshot, repo: orbylis/orbylis-screenshot, manifest: org.orbylis.screenshot.yml, ref: 5e3a8f6f4a02ffb0eb4366b05b27eabeaf2881de, default: true}
   - {id: org.orbylis.tasks,      repo: orbylis/orbylis-tasks,      manifest: org.orbylis.tasks.json,     ref: e54647b06375cb35e14b8ee9f4a1aaa35dc95506, default: true}
   - {id: org.orbylis.videos,     repo: orbylis/orbylis-videos,     manifest: org.orbylis.videos.yml,     ref: 0233c3dff89b9b27b7c737ebb2b1f35323ef20e9, default: true, file_exec: true}
