@@ -4200,8 +4200,8 @@
    "libgtk-4.so.1": "df072dc97a441178",
    "libjson-glib-1.0.so.0": "ea2c5b5c4a24824b",
    "libm.so.6": "ca0506c905983263",
-   "libmarble-9.so.1": "70f87cc21114470e",
-   "libmarble-core-1.so.1": "71a74b5af17e88f4",
+   "libmarble-9.so.1": "77a7d1f3a1ed230d",
+   "libmarble-core-1.so.1": "76fb450304ee0a35",
    "libsoup-3.0.so.0": "bd94cfb747e6277b",
    "libwebkitgtk-6.0.so.4": "720841d88e3b07b5",
    "pkgconfig:gio-2.0": "f82c8a7710f47420",
@@ -4233,8 +4233,8 @@
    "rpm:libgee-devel": "0.20.8 4.fc45",
    "rpm:libsoup3-devel": "3.8.2 2.fc45",
    "rpm:orbylis-granite-devel": "9.0.0 25.fc45",
-   "rpm:orbylis-marble-core-devel": "27.0 33.fc45",
-   "rpm:orbylis-marble9-devel": "27.0 33.fc45",
+   "rpm:orbylis-marble-core-devel": "27.0 34.fc45",
+   "rpm:orbylis-marble9-devel": "27.0 34.fc45",
    "rpm:pango-devel": "1.58.3 1.fc45",
    "rpm:webkitgtk6.0-devel": "2.54.5 1.fc45"
   },
@@ -5888,12 +5888,7 @@
    "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1"
   }
  },
- "failed": {
-  "org.orbylis.Marquee": {
-   "fp": "29ed4b625956f35a7848d589045e2b2651c30c37e3c6e80e8449e703bf5a8d8a",
-   "key": "06c2ac8219791b5c33312041c2ae9110a42980d0:b28d1c013396"
-  }
- },
+ "failed": {},
  "fedora": {
   "com.anthropic.ClaudeDesktop": {
    "modules": [
@@ -12081,5 +12076,5 @@
  },
  "pending": [],
  "runtime": "fccc12d6c3a8b7832084304977d6f26fa57e61564911ec9b894cf4e7f65fc11d",
- "runtime_content": "29ed4b625956f35a7848d589045e2b2651c30c37e3c6e80e8449e703bf5a8d8a"
+ "runtime_content": "d332123c3903c121bba62f7b9657787c0523af8b63a4ab8eda8dc63df64c5c34"
 }
