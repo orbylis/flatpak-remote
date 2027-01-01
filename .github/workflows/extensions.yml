@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]
+    branches: [main, "orbylis/release/**"]
     paths: [wine/**, mono/**, vlc/**, gtk2/**, cef/**, runtime/cef-branch.env, java/**, scripts/extension-lib.sh, scripts/resolve-extension.sh, scripts/resolve-rpm-bundle.py,
             umu/**, compat-i386/packages.txt, runtime/build-layered.py, nvidia-gl/make-extension.py, config.env,
             .github/workflows/extensions.yml]
@@ -44,6 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
+      - run: scripts/check-branch.sh
       - name: Resolve the packages
         id: plan
         env:

@@ -18,7 +18,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]
+    branches: [main, "orbylis/release/**"]
     paths: [apps/**, compat-i386/**, runtime/**, scripts/**, config.env]
 
 permissions:
@@ -32,7 +32,7 @@ permissions:
 # Push and scheduled runs overlap, so no job may publish what an older run has: every checkout takes the branch as it
 # is now (never the commit that queued the run), and the jobs that publish take turns, in a concurrency group each.
 concurrency:
-  group: flatpak-remote-${{ github.event_name == 'push' && 'push' || 'scheduled' }}
+  group: flatpak-remote-${{ github.ref }}-${{ github.event_name == 'push' && 'push' || 'scheduled' }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
@@ -44,6 +44,7 @@ jobs:
       # The branch as it is now, not the commit that queued this run: an earlier run may have recorded its results since
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}"}
+      - run: scripts/check-branch.sh
       - run: pip install pyyaml
       - name: Pantheon repo digest
         id: digest
@@ -100,6 +101,7 @@ jobs:
       # The branch as it is when this job starts its turn, not the commit that queued the run
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
+      - run: scripts/check-branch.sh
       - name: Build the ${{ matrix.kind }} runtime in a Fedora container
         run: |
           set -a; . ./config.env; set +a
@@ -179,6 +181,7 @@ jobs:
       # The branch as it is now, not the commit that queued this run: an earlier run may have recorded its results since
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
+      - run: scripts/check-branch.sh
       - run: pip install pyyaml
       - uses: actions/download-artifact@v4
         with: {name: runtime-hash-platform, path: platform-runtime}
@@ -352,6 +355,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
+      - run: scripts/check-branch.sh
       - uses: actions/download-artifact@v4
         with: {name: apps-plan, path: .}
       - uses: actions/download-artifact@v4
@@ -430,6 +434,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
+      - run: scripts/check-branch.sh
       # The newest commit of it that passed its tests
       - name: Find the green app-services commit
         id: services
@@ -437,7 +442,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install pyyaml
-          echo "ref=$(python3 scripts/check-upstream.py green orbylis/orbylis-app-services main)" >> "$GITHUB_OUTPUT"
+          branch=main
+          case $GITHUB_REF_NAME in orbylis/release/*) branch=$GITHUB_REF_NAME ;; esac
+          echo "ref=$(python3 scripts/check-upstream.py green orbylis/orbylis-app-services "$branch")" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with: {repository: orbylis/orbylis-app-services, ref: "${{ steps.services.outputs.ref }}", path: app-services, persist-credentials: false}
       - name: Build the tool that reads the apps' policies
@@ -455,7 +462,8 @@ jobs:
       - name: What the published Orbylis release has
         run: |
           mkdir provides
-          label=$(skopeo inspect --config docker://ghcr.io/orbylis/os-image:latest | jq -r '.config.Labels["org.orbylis.provides"] // empty')
+          . ./config.env
+          label=$(skopeo inspect --config "docker://ghcr.io/orbylis/os-image:$OS_VERSION" | jq -r '.config.Labels["org.orbylis.provides"] // empty')
           if [ -n "$label" ]; then base64 -d <<<"$label" | gunzip >provides/latest
           else echo "::warning::the published image doesn't say what it has, so apps' requirements are not checked against it"; fi
       - name: Sign
@@ -492,6 +500,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
+      - run: scripts/check-branch.sh
       - run: pip install pyyaml
       - uses: actions/download-artifact@v4
         with: {pattern: "published*", merge-multiple: true, path: results}

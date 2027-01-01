@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]
+    branches: [main, "orbylis/release/**"]
     paths: [apps/fedora-apps.txt, scripts/retarget-app.py, scripts/mirror-fedora-apps.sh, runtime/build-layered.py, config.env]
 
 permissions:
@@ -37,6 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
+      - run: scripts/check-branch.sh
       - run: sudo apt-get update -qq && sudo apt-get install -y skopeo
       - name: Build
         run: scripts/mirror-fedora-apps.sh out

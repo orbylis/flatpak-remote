@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]
+    branches: [main, "orbylis/release/**"]
     paths: [nvidia-gl/**, scripts/nvidia-gl-plan.py, runtime/build-layered.py, config.env]
 
 permissions:
@@ -78,6 +78,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
+      - run: scripts/check-branch.sh
       - name: Build org.fedoraproject.Platform.GL.nvidia for ${{ matrix.version }}
         run: |
           set -a; . ./config.env; set +a
@@ -113,6 +114,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}", ssh-key: "${{ secrets.ORBYLIS_DEPLOY_KEY }}"}
+      - run: scripts/check-branch.sh
       - uses: actions/download-artifact@v4
         with: {name: nvidia-gl-plan, path: .}
       - uses: actions/download-artifact@v4
