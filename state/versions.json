@@ -130,7 +130,7 @@
   "io.github.phase1geo.textshine": "3e56a093630007ed09e1a3d85dc82c8319c1afd1:b0f2c2ef48c7",
   "io.github.ryonakano.louper": "5408e03125be08ed4ff95e38b94291c867b50151:246ca4b288af",
   "io.github.stsdc.gadget_clock": "90d4b3ecd2b8bba9eebb40777eaf2ba908d7b197:519c40fa5ddc",
-  "io.github.wivrn.wivrn": "3778dd266340bace670be7fb35daec3839afcecf:852f56ee535e",
+  "io.github.wivrn.wivrn": "3778dd266340bace670be7fb35daec3839afcecf:4c1de7102a13",
   "io.github.wpkelso.slate": "3ec9c75d1e47cf5e000cdb12475aa01cf2bdb71f:246ca4b288af",
   "io.github.xchan14.larawan": "948d415b68fd6c05ca03884ed726804aa11b6350:86fc5df93a10",
   "io.github.z0o0p.alohomora": "59d8017d1c45b5b68bd139addae587d9ac00829e:246ca4b288af",
@@ -144,7 +144,7 @@
   "org.orbylis.Drift": "739e848f99e4001a396b7f126c69dfa5825c0dfc:b28d1c013396",
   "org.orbylis.Lighting": "13b56dc8f97be46495a2416e94238b1c8078dac0:b28d1c013396",
   "org.orbylis.Marquee": "06c2ac8219791b5c33312041c2ae9110a42980d0:b28d1c013396",
-  "org.orbylis.Porthole": "2dfd76bc82ffdc4c8cdfc4fb6cc9e3d3050c167b:90406aea7db8:3fb44f2b274a846e",
+  "org.orbylis.Porthole": "1a649b70b0049c69f61515becc331c7e00d76be8:90406aea7db8:3fb44f2b274a846e",
   "org.orbylis.archives": "b79aa093230eb6f69c52b8a0c7b8ca4b0af77dad:aab1841ee5df:77beec1bbff88b0c",
   "org.orbylis.calculator": "9d8fdbc2ed3b04a99cd31cf2ea8d6756268d5ebc:246ca4b288af",
   "org.orbylis.calendar": "913b3c4530b3895bdd18da3a721437a5251eee7c:d58da2232f4a",
@@ -5879,12 +5879,7 @@
    "rpm:libglvnd-devel": "1.7.0 10.fc45runtime1"
   }
  },
- "failed": {
-  "io.github.wivrn.wivrn": {
-   "fp": "324b87c306ebbfc933a526a7b45412c59cc4a5eaee73a9c09275fb3d6fc1128e",
-   "key": "3778dd266340bace670be7fb35daec3839afcecf:852f56ee535e"
-  }
- },
+ "failed": {},
  "fedora": {
   "com.anthropic.ClaudeDesktop": {
    "modules": [
@@ -12071,6 +12066,6 @@
   }
  },
  "pending": [],
- "runtime": "0994e7aab988dc036b552e50937275dac98fbb810535edd3543ae5655600f09e",
- "runtime_content": "324b87c306ebbfc933a526a7b45412c59cc4a5eaee73a9c09275fb3d6fc1128e"
+ "runtime": "2a063a884fabbfb9ddf0a4dc5fc3d70bbcac55e4ce6857aed45d3a04802eb951",
+ "runtime_content": "f98dff14a663b75274dd31d0e2a69918c11a932477731040c6ebd95e973abecc"
 }
