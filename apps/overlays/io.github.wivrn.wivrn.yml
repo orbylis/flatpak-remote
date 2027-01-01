@@ -93,6 +93,15 @@ modules:
           x86_64:
             ldflags: -L/usr/lib64 -Wl,--warn-unresolved-symbols
   wivrn-library:
+    # GitLab regenerated this archive of Monado, so it no longer has the checksum Flathub's manifest pins. Git takes the
+    # same commit and checks its contents itself. Applies only while upstream pins this commit
+    replace-sources:
+      - match: monado/-/archive/8b259763fdd23c46592fd4cdd30b4eea997d4b70/
+        with:
+          type: git
+          url: https://gitlab.freedesktop.org/monado/monado.git
+          commit: 8b259763fdd23c46592fd4cdd30b4eea997d4b70
+          dest: deps/monado-src
     set:
       build-options:
         # Only these: the SDK's own flags load plugins of its compiler, which the old toolchain doesn't have
@@ -109,6 +118,15 @@ modules:
 
   wivrn:
     patches: [battery-dbus.patch, input-service.patch]
+    # GitLab regenerated this archive of Monado, so it no longer has the checksum Flathub's manifest pins. Git takes the
+    # same commit and checks its contents itself. Applies only while upstream pins this commit
+    replace-sources:
+      - match: monado/-/archive/8b259763fdd23c46592fd4cdd30b4eea997d4b70/
+        with:
+          type: git
+          url: https://gitlab.freedesktop.org/monado/monado.git
+          commit: 8b259763fdd23c46592fd4cdd30b4eea997d4b70
+          dest: deps/monado-src
     remove-config-opts:
       - -DWIVRN_BUILD_DASHBOARD=ON
       - -DWIVRN_USE_X264=ON
