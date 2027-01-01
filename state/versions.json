@@ -153,7 +153,7 @@
   "org.orbylis.code": "673da7fab053264c7875553b8e8c80ddaa877d7d:0b4cd87410fd",
   "org.orbylis.containers": "e89a966f2e36e04bbb8e68c661d671b5e8ad2c91:b28d1c013396",
   "org.orbylis.fonts": "240312fb72fe0fc53de089c0489eb66c0e288937:b28d1c013396",
-  "org.orbylis.lectern": "b7c58f70afce029250ddc0fdadd685e5b36016c3:b28d1c013396",
+  "org.orbylis.lectern": "20c7491fe07948a9d90b0c884d4cecc0642a8bdf:b28d1c013396",
   "org.orbylis.mail": "37ed9755b5ce1dd95076ec94b09c9ae32c665f81:b28d1c013396",
   "org.orbylis.maps": "b9b78f61d28a658e2b719caac1c5d584b0487df0:47d292618e66",
   "org.orbylis.music": "6c411da11b4a3dc5b9d626ef1f2a1fdce6ea12fc:f53de806c259",
@@ -11242,6 +11242,6 @@
   }
  },
  "pending": [],
- "runtime": "5b9b624d5e26fc217eb55307ac27e5ff087a72522df1bab6c9d1e434c4693eca",
- "runtime_content": "9d7f4277e0e39532911b53355d9be57103fdbae1c4257d755a2eee9509d95605"
+ "runtime": "d270ac4e527916ad2322ed6f2fe2546178cde29cab8dd2efc0d00841687afb81",
+ "runtime_content": "a8d7dabc5a728a7ff9ff724884e7a955b3f50654a6da354cb545f26159831147"
 }
