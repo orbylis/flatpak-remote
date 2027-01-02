@@ -1,6 +1,6 @@
 {
  "apps": {
-  "com.anthropic.ClaudeDesktop": "1f8dc5f19421115d972cc77d656950f0f3e8c875:437dbd105972",
+  "com.anthropic.ClaudeDesktop": "94d4329fa58ac85da9b298223ada357cfbba6af3:437dbd105972",
   "com.discordapp.Discord": "287f45fc496ac3a5df84f336abdfa19d66311d2f:64d5305800d2",
   "com.epicgames.launcher": "f1c08735ab16a15434c2c8d9ab3cc1a8b9a0c685:f26b7db6d551:67feda4c43d86743",
   "com.github.akiraux.akira": "c26a02cb649a7f8de342e57ffdef9b7a60fb128a:2a62c6ad8d77",
@@ -98,7 +98,7 @@
   "com.github.treagod.spectator": "a7fe1761c4450ea1521b0af200e3a53b5538fab0:8c58ea98fe28",
   "com.github.watsonprojects.easydocs": "23462d7ad0716606a757300ffd9381c996165788:e9c4ba043e21",
   "com.github.ztefn.haguichi": "7ec5321516525b6b7db5fb9adf157d7c9045ffcb:246ca4b288af",
-  "com.google.AntigravityIDE": "08d0c6221859d49a3534c4e640c2e2af737532c8:52fb009029ea",
+  "com.google.AntigravityIDE": "55a489a060f2f77747a68cc6554342692fb1a094:52fb009029ea",
   "com.google.Chrome": "649b1b787e8bd82a61fee6f5ccef886e046ce191:210c30f6e114",
   "com.manexim.codecard": "01518f10faf634f2d8dd7878f1604e6a314c5577:246ca4b288af",
   "com.manexim.home": "3342e88301109815bd0714b7150490afeac29e89:246ca4b288af",
@@ -158,7 +158,7 @@
   "org.orbylis.mail": "deba74763c30412b0394c5751df6462ab7849717:b28d1c013396",
   "org.orbylis.maps": "b9b78f61d28a658e2b719caac1c5d584b0487df0:47d292618e66",
   "org.orbylis.music": "df968efb65467e83e2db3e3dbfb70dfbaa637fbc:f53de806c259",
-  "org.orbylis.photos": "cf334485c1bc0c821569b1c046c6f0ad9a6d5090:b7a734af5d6d",
+  "org.orbylis.photos": "79275fd008bd6163b7d88c933126c16b58aa567e:b7a734af5d6d",
   "org.orbylis.quill": "9e0c7c07e463cab0a31132a0fe578f13a7990fc0:b28d1c013396",
   "org.orbylis.screenshot": "5e3a8f6f4a02ffb0eb4366b05b27eabeaf2881de:246ca4b288af",
   "org.orbylis.strata": "7a8cc3133d44cca164f62bd520624cea98ba9c46:2f697cf05ea1",
