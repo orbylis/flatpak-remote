@@ -20,6 +20,24 @@ metainfo:
         Create shared playlists or share individual songs with your friends with just a click of a button.
         Follow your favorite artists or friends to know what they are listening to, and then save the songs to your own playlists.</p>
         <p>This package is not made by Spotify. Your computer downloads Spotify's Linux app from the Snap Store when you install it.</p>
+        <p>Orby can play songs and your playlists here by name. A song that Spotify has not stored on this computer is looked up
+        by its title and artist at MetaBrainz.</p>
+
+# Offers Orby a tool that plays music by name, without Spotify's Web API (docs/adr/0024): a D-Bus service of the app's own
+# name, which Flatpak exports, and the line in the desktop file that the assistant looks for
+append-modules:
+  - name: orbylis-spotify-tools
+    buildsystem: meson
+    config-opts:
+      - -Dtests=false
+    post-install:
+      - sed -i '/^\[Desktop Entry\]/a Implements=org.orbylis.AssistantTools1' /app/share/applications/com.spotify.Client.desktop
+      - grep -q '^Implements=org.orbylis.AssistantTools1$' /app/share/applications/com.spotify.Client.desktop
+    sources:
+      - type: git
+        url: https://github.com/orbylis/orbylis-spotify-tools
+        tag: 27.0-1
+        commit: 1726a23096c7879e1d0bc3e01b178f96fdde1810
 
 # Not built on the system toolkit: Software shows "Works on Orbylis", not "Made for Orbylis" (scripts/mark-oci.py)
 works-on-orbylis: true

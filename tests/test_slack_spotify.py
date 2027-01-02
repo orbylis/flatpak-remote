@@ -71,7 +71,7 @@ class TrayLibraryTest(unittest.TestCase):
                 names.append(m["name"])
                 walk(m.get("modules", []))
         walk(retarget.build(spotify(), "27.0", SPOTIFY)[0]["modules"])
-        self.assertEqual(names, ["squashfs-tools", "ffmpeg-4.4", "spotify"])
+        self.assertEqual(names, ["squashfs-tools", "ffmpeg-4.4", "spotify", "orbylis-spotify-tools"])
 
     def test_lutris_does_not_bundle_its_own(self):
         bundle = {l.strip() for l in (ROOT / "apps" / "rpm-bundles" / "net.lutris.Lutris.txt").read_text().splitlines()}
