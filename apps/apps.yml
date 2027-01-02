@@ -26,7 +26,7 @@
 # Apps that Orbylis ships as RPMs (Files, Terminal, ...) are not listed.
 apps:
   - {id: org.orbylis.calculator, repo: orbylis/orbylis-calculator, manifest: org.orbylis.calculator.yml, ref: 9d8fdbc2ed3b04a99cd31cf2ea8d6756268d5ebc, default: true}
-  - {id: org.orbylis.calendar,   repo: orbylis/orbylis-calendar,   manifest: org.orbylis.calendar.yml,   ref: 0a974884f6ee52c431a845ab30d62fd79cb651b8, default: true, file_exec: true}
+  - {id: org.orbylis.calendar,   repo: orbylis/orbylis-calendar,   manifest: org.orbylis.calendar.yml,   ref: ad9ed48b570f0a513932d926f30e304adb094ad9, default: true, file_exec: true}
   - {id: org.orbylis.camera,     repo: orbylis/orbylis-camera,     manifest: org.orbylis.camera.yml,     ref: 021721a0504c1e72fa3c01019116b2958be0b411, default: true}
   - {id: org.orbylis.capnet-assist, repo: orbylis/orbylis-capnet-assist, manifest: org.orbylis.capnet-assist.yml, ref: c49d2beb5b4df1a1194c80b99de46019c7edbdb9, default: true}
   # Originated as elementary Code (GTK 4 port of the 8.4.0 base), with developer integration; maintained by Orbylis, never built from upstream.
@@ -40,7 +40,7 @@ apps:
   - {id: org.orbylis.maps,      repo: orbylis/orbylis-maps,       manifest: org.orbylis.maps.yml,       ref: b9b78f61d28a658e2b719caac1c5d584b0487df0, default: true}
   - {id: org.orbylis.music,      repo: orbylis/orbylis-music,      manifest: org.orbylis.music.yml,      ref: df968efb65467e83e2db3e3dbfb70dfbaa637fbc, default: true, file_exec: true}
   - {id: org.orbylis.screenshot, repo: orbylis/orbylis-screenshot, manifest: org.orbylis.screenshot.yml, ref: 5e3a8f6f4a02ffb0eb4366b05b27eabeaf2881de, default: true}
-  - {id: org.orbylis.tasks,      repo: orbylis/orbylis-tasks,      manifest: org.orbylis.tasks.json,     ref: e54647b06375cb35e14b8ee9f4a1aaa35dc95506, default: true}
+  - {id: org.orbylis.tasks,      repo: orbylis/orbylis-tasks,      manifest: org.orbylis.tasks.json,     ref: 8321bd740705d3925ab7df0fa4a307f5b8dcf6bf, default: true}
   - {id: org.orbylis.videos,     repo: orbylis/orbylis-videos,     manifest: org.orbylis.videos.yml,     ref: 0233c3dff89b9b27b7c737ebb2b1f35323ef20e9, default: true, file_exec: true}
   # Archives, the archive tool: our own, over Fedora's 7zip, unar, brotli and lzop (apps/rpm-bundles/org.orbylis.archives.*)
   - {id: org.orbylis.archives,   repo: orbylis/orbylis-archives, manifest: org.orbylis.archives.yml, ref: main, default: true,
